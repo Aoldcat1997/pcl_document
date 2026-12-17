@@ -1,0 +1,6 @@
+# group__octree.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_octree library provides efficient methods for creating a hierarchical tree data structure from point cloud data. This enables spatial partitioning, downsampling and search operations on the point data set. Each octree node has either eight children or no children. The root node describes a cubic bounding box which encapsulates all points. At every tree level, this space becomes subdivided by a factor of 2 which results in an increased voxel resolution.	<b>pcl_octree</b> 库提供从点云数据构建层次树数据结构的高效方法，可对点数据集进行空间划分、降采样与搜索操作。每个八叉树节点要么有八个子节点，要么没有子节点。根节点描述一个包住所有点的立方体包围盒。每下降一层，该空间按因子 2 细分，从而获得更高的体素分辨率。
+Octree double buffer class	<b>Octree</b> 双缓冲类
+Octree class.	八叉树类。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

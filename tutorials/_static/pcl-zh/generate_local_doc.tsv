@@ -1,0 +1,23 @@
+# generate_local_doc.html 中文翻译
+__title__	为 PCL 生成本地文档 — Point Cloud Library 1.15.1-dev 文档
+Generate a local documentation for PCL	为 PCL 生成本地文档
+For practical reasons you might want to have a local documentation which corresponds to your PCL version. In this tutorial you will learn how to generate it and how to set up Apache so that the search bar works.	出于实际原因，你可能希望拥有与你的 PCL 版本相对应的本地文档。在本教程中，你将学习如何生成它以及如何设置 Apache 以使搜索栏正常工作。
+This tutorial was written for Ubuntu 12.04 and 14.04, feel free to edit it on GitHub to add your platform.	本教程是为 Ubuntu 12.04 和 14.04 编写的，欢迎在 GitHub 上编辑它以添加你的平台。
+Dependencies	依赖项
+You need to install a few dependencies in order to be able to generate the documentation:	为了能够生成文档，你需要安装一些依赖项：
+Generate the documentation	生成文档
+Go into the build folder of PCL where you’ve configured it (see tutorial) and enter:	进入你配置过 PCL 的构建文件夹（<a class="reference external" href="http://www.pointclouds.org/downloads/source.html">参见教程</a>）并输入：
+Then you can open the documentation with your browser, for example:	然后你可以用浏览器打开文档，例如：
+The documentation has been generated in your PCL build directory but it is not installed; if you wish to install it just do:	文档已在你的 PCL 构建目录中生成，但尚未安装；如果你希望安装它，只需执行：
+The default PCL CMAKE_INSTALL_PREFIX is /usr/local, this means the documentation will be located in /usr/local/share/doc/pcl-1.7/html/index.html	默认的 PCL <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> 是 <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code>，这意味着文档将位于 <code class="docutils literal notranslate"><span class="pre">/usr/local/share/doc/pcl-1.7/html/index.html</span></code>
+Note	注意
+You will quickly notice that the search bar doesn’t work! (searching opens “search.php” instead of searching)	你会很快注意到搜索栏不起作用！（搜索会打开 “search.php” 而不是进行搜索）
+Installing and configuring Apache	安装和配置 Apache
+Apache (The Apache HTTP Server) is a web server application, in this section you will learn how to configure Apache in order to be able to use the search feature within your offline documentation.	Apache（<a class="reference external" href="https://en.wikipedia.org/wiki/Apache_HTTP_Server">The Apache HTTP Server</a>）是一个 Web 服务器应用程序，在本节中你将学习如何配置 Apache，以便能够在离线文档中使用搜索功能。
+First you need to install Apache and php:	首先你需要安装 Apache 和 php：
+Then you need to edit the default website location:	然后你需要编辑默认网站位置：
+Change DocumentRoot (default = /var/www/html) to /usr/local/share/doc/pcl-1.7/html/ (or your local PCL doc build path)	将 <code class="docutils literal notranslate"><span class="pre">DocumentRoot</span></code>（默认 = <code class="docutils literal notranslate"><span class="pre">/var/www/html</span></code>）更改为 <code class="docutils literal notranslate"><span class="pre">/usr/local/share/doc/pcl-1.7/html/</span></code>（或你本地的 PCL 文档构建路径）
+After that change the Apache directory options:	之后更改 Apache 目录选项：
+Replace the paragraph at line 153 with:	将第 153 行的段落替换为：
+Restart Apache and the search bar will now work if you open localhost:	重启 Apache，如果你打开 <code class="docutils literal notranslate"><span class="pre">localhost</span></code>，搜索栏现在将正常工作：
+© Copyright .	© 版权所有。

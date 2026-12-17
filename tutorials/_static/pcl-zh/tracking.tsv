@@ -1,0 +1,37 @@
+# tracking.html 中文翻译
+__title__	实时跟踪物体 — Point Cloud Library 1.15.1-dev 文档
+Tracking object in real time	实时跟踪物体
+This tutorial explains 6D object tracking and show example code(tracking_sample.cpp) using pcl::tracking libraries. Implementing this example code, you can see the segment track the target object even if you move tracked object or your sensor device. In example, first, you should initialize tracker and you have to pass target object’s point cloud to tracker so that tracker should know what to track. So, before this tutorial, you need to make segmented model with PCD file beforehand. Setting the model to tracker, it starts tracking the object.	本教程介绍 6D 物体跟踪，并展示使用 pcl::tracking 库的示例代码（tracking_sample.cpp）。实现这个示例代码后，即使你移动被跟踪的物体或传感器设备，你也可以看到该分割段跟踪目标物体。在示例中，首先需要初始化跟踪器，并且必须将目标物体的点云传递给跟踪器，让跟踪器知道要跟踪什么。因此，在学习本教程之前，你需要事先准备好一个以 PCD 文件形式保存的分割模型。将模型设置到跟踪器后，它就开始跟踪物体。
+Following figure shows how looks like when tracking works successfully.	下图展示了跟踪成功运行时的效果。
+fig1: The blue model tracks the cup successfully with red particles.	<span class="caption-text">图 1：蓝色模型通过红色粒子成功跟踪杯子。</span>
+Details	详细信息
+The pcl_tracking library contains data structures and mechanism for 3D tracking which uses Particle Filter Algorithm. This tracking will enable you to implement 6D-pose (position and rotation) tracking which is optimized to run in real time.	pcl_tracking 库包含用于 3D 跟踪的数据结构和机制，它使用粒子滤波算法。这种跟踪方式使你能够实现 6D 位姿（位置和旋转）跟踪，并针对实时运行进行了优化。
+At each loop, tracking program proceeds along with following algorithm.(see fig2)	在每个循环中，跟踪程序按照以下算法进行。（见图 2）
+(At t = t - 1) At first, using previous Pariticle’s information about position and rotation, it will predict each position and rotation of them at the next frame.	（在 t = t - 1 时）首先，利用之前粒子的位置和旋转信息，预测它们下一帧的各个位置和旋转。
+Next, we calculate weights of those particles with the likelihood formula below.(you can select which likelihood function you use)	接下来，我们使用下面的似然公式计算这些粒子的权重。（你可以选择使用的似然函数）
+Finally, we use the evaluate function which compares real point cloud data from depth sensor with the predicted particles, and resample particles.	最后，我们使用 evaluate 函数，将来自深度传感器的真实点云数据与预测的粒子进行比较，并对粒子进行重采样。
+fig2: The process of tracking Particle Filter	<span class="caption-text">图 2：跟踪粒子滤波的过程</span>
+The code	代码
+Create three files, paste following code with your editor and save it as tracking_sample.cpp.	创建三个文件，用你的编辑器粘贴以下代码，并将其保存为 tracking_sample.cpp。
+tracking_sample.cpp	tracking_sample.cpp
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，让我们逐段分析这段代码。
+First, in main function, these lines set the parameters for tracking.	首先，在 main 函数中，以下几行设置了跟踪的参数。
+Here, we set likelihood function which tracker use when calculate weights. You can add more likelihood function as you like. By default, there are normals likelihood and color likelihood functions. When you want to add other likelihood function, all you have to do is initialize new Coherence Class and add the Coherence instance to coherence variable with addPointCoherence function.	这里，我们设置跟踪器在计算权重时使用的似然函数。你可以按需添加更多似然函数。默认情况下，有法线似然函数和颜色似然函数。当你想要添加其他似然函数时，只需初始化新的 Coherence 类，并使用 addPointCoherence 函数将 Coherence 实例添加到 coherence 变量中即可。
+In this part, we set the point cloud loaded from pcd file as reference model to tracker and also set model’s transform values.	在这一部分中，我们将从 pcd 文件加载的点云作为参考模型设置到跟踪器，并设置模型的变换值。
+Until the counter variable become equal to 10, we ignore the input point cloud, because the point cloud at first few frames often have noise. After counter variable reach to 10 frame, at each loop, we set downsampled input point cloud to tracker and the tracker will compute particles movement.	在 counter 变量达到 10 之前，我们忽略输入点云，因为前几帧的点云通常带有噪声。当 counter 变量达到第 10 帧后，在每个循环中，我们将降采样后的输入点云设置到跟踪器，跟踪器将计算粒子的运动。
+In drawParticles function, you can get particles’s positions by calling getParticles().	在 drawParticles 函数中，你可以通过调用 getParticles() 获取粒子的位置。
+In drawResult function, you can get model information about position and rotation.	在 drawResult 函数中，你可以获取模型的位置和旋转信息。
+Compiling and running the program	编译并运行程序
+Create a CMakeLists.txt file and add the following lines into it.	创建一个 CMakeLists.txt 文件，并将以下代码行添加到其中。
+If you finish saving CMakeLists.txt, let’s prepare for running.	保存好 CMakeLists.txt 后，让我们准备运行。
+Put the target object on a plane where there is nothing.	将目标物体放在一个没有其他东西的平面上。
+Put sensor device about 1 meter away from target.	将传感器设备放在距离目标约 1 米的位置。
+Don’t move the target and the device until you launch tracking program.	在启动跟踪程序之前，不要移动目标和设备。
+Output only target point cloud with your other code (See Plane model segmentation tutorial) and save as tracking_target.pcd	使用其他代码仅输出目标点云（参见<a class="reference internal" href="planar_segmentation.html#planar-segmentation"><span class="std std-ref">平面模型分割</span></a>教程），并将其保存为 tracking_target.pcd
+After you created model point cloud and the executable, you can then launch tracking_sample. Set device_id as second argument and pcd file’s name you made in above 4 as third.	创建好模型点云和可执行文件后，你就可以启动 tracking_sample 了。将 device_id 作为第二个参数，将你在上述第 4 步中制作的 pcd 文件名作为第三个参数。
+$ ./tracking_sample “#1” tracking_target.pcd	<code>$ ./tracking_sample “#1” tracking_target.pcd</code>
+After few seconds, tracking will start working and you can move tracking object around. As you can see in following pictures, the blue point cloud is reference model segmentation’s cloud and the red one is particles’ cloud.	几秒之后，跟踪将开始工作，你可以四处移动被跟踪的物体。如下面的图片所示，蓝色点云是参考模型分割出的点云，红色点云是粒子的点云。
+More Advanced	更多高级内容
+If you want to see more flexible and useful tracking code which starts tracking without preparing to make segmented model beforehand, you should refer a tracking code https://github.com/PointCloudLibrary/pcl/blob/master/apps/src/openni_tracking.cpp. It will show you better and more legible code. The above Figures are windows when you implement that code.	如果你想查看更灵活、更有用的跟踪代码（无需事先准备分好模型的点云即可开始跟踪），你应该参考跟踪代码 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/apps/src/openni_tracking.cpp">https://github.com/PointCloudLibrary/pcl/blob/master/apps/src/openni_tracking.cpp</a> 。它会向你展示更好、更易读的代码。上面的图片就是实现该代码时的窗口。
+© Copyright .	© 版权所有。

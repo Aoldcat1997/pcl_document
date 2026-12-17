@@ -1,0 +1,9 @@
+# classpcl_1_1_feature_with_local_reference_frames.html 中文翻译（页面专属条目）
+Default virtual destructor.	默认虚析构函数。
+Provide a pointer to the input dataset that contains the local reference frames of the XYZ dataset.	设置指向包含 XYZ 数据集局部参考系的输入数据集的指针。
+Get a pointer to the local reference frames.	获取指向局部参考系的指针。
+Check if frames_ has been correctly initialized and compute it if needed.	检查 frames_ 是否正确初始化，必要时进行计算。
+A boost shared pointer to the local reference frames.	指向局部参考系的 boost 共享指针。
+The user has never set the frames.	用户从未设置参考系。
+Attention	注意
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

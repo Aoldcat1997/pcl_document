@@ -1,0 +1,25 @@
+# benchmark_filters.html 中文翻译
+__title__	滤波器基准测试 — Point Cloud Library 1.15.1-dev 文档
+Filter Benchmarking	滤波器基准测试
+This document introduces benchmarking concepts for filtering algorithms. By benchmarking here we refer to the possibility of testing different parameters for each filter algorithm on a specific point cloud in an easy manner. The goal is to find the best parameters of a certain filter that best describe the original point cloud without removing useful data.	本文档介绍滤波算法的基准测试概念。这里的<em>基准测试</em>是指以<strong>简单的方式</strong>在特定点云上测试每种滤波算法的不同参数的可能性。目标是找到某个滤波器的最佳参数，尽可能地描述原始点云而不移除有用数据。
+Benchmarking Filter Algorithms	滤波算法基准测试
+To get rid of noisy data in a scan of a 3D scene or object, many filters could be applied to obtain the cleanest representation possible of the object or scene. These filters need to be tuned according to the characteristics of the raw data. A filter evaluation class can be implemented, similar to the FeatureEvaluationFramework to find these parameters.	为了去除三维场景或物体扫描中的噪声数据，可以应用许多滤波器来获得物体或场景尽可能<em>干净</em>的表示。这些滤波器需要根据原始数据的特性进行调优。可以像 <strong>FeatureEvaluationFramework</strong> 一样实现一个滤波器评估类来查找这些参数。
+1. Functionality	1. 功能
+The FilterEvaluationFramework object could be initialized by the following functions:	<strong>FilterEvaluationFramework</strong> 对象可以通过以下函数进行初始化：
+setInputCloud: Load test cloud from .pcd file;	setInputCloud：<em>从 .pcd 文件加载测试点云</em>；
+setFilterTest: Choose the filter algorithm to be tested;	setFilterTest：<em>选择要测试的滤波算法</em>；
+setParameters: Specific to the Filter Algorithm;	setParameters：<em>特定于滤波算法</em>；
+setThreshold: A single or a range of threshold values for the evaluation metric;	setThreshold：<em>评估度量的单个阈值或阈值范围</em>；
+2. Filter Types and Parameters	2. 滤波器类型和参数
+Provide test classes for all the existing filters implemented in PCL.	为 PCL 中实现的所有现有滤波器提供测试类。
+StatisticalOutlierRemoval: meanK and StddevMulThresh;	StatisticalOutlierRemoval：<em>meanK 和 StddevMulThresh</em>；
+RadiusOutlierRemoval: radiusSearch and MinNeighborsInRadius;	RadiusOutlierRemoval：<em>radiusSearch 和 MinNeighborsInRadius</em>；
+VoxelGrid: LeafSize;	VoxelGrid：<em>LeafSize</em>；
+etc..	等等。
+Users should be able to add their custom filter implementations to the framework.	用户应该能够向框架中添加自定义的滤波器实现。
+3. Evaluation	3. 评估
+This benchmark should be able to evaluate the filter’s performance with the specified parameters. The Evaluation metrics should answer the following questions:	该基准测试应能够评估滤波器在指定参数下的性能。评估指标应回答以下问题：
+Did the filter remove useful data? (new holes)	滤波器是否移除了有用数据？（产生新孔洞）
+Is the new filtered cloud a clear representation of the original? (same surface)	新的滤波后的点云是否是原始点云的清晰表示？（同一表面）
+Computation Time?	计算时间？
+© Copyright .	© 版权所有。

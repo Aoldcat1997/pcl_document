@@ -1,0 +1,24 @@
+# progressive_morphological_filtering.html 中文翻译
+__title__	使用 ProgressiveMorphologicalFilter 分割识别地面回波 — Point Cloud Library 1.15.1-dev 文档
+Identifying ground returns using ProgressiveMorphologicalFilter segmentation	使用 ProgressiveMorphologicalFilter 分割识别地面回波
+Implements the Progressive Morphological Filter for segmentation of ground points.	实现渐进式形态学滤波器，用于分割地面点。
+Background	背景
+A complete description of the algorithm can be found in the article “A Progressive Morphological Filter for Removing Nonground Measurements from Airborne LIDAR Data” by K. Zhang, S. Chen, D. Whitman, M. Shyu, J. Yan, and C. Zhang.	该算法的完整描述见 K. Zhang、S. Chen、D. Whitman、M. Shyu、J. Yan 和 C. Zhang 的文章 <a class="reference external" href="http://users.cis.fiu.edu/~chens/PDF/TGRS.pdf">“A Progressive Morphological Filter for Removing Nonground Measurements from Airborne LIDAR Data”</a>。
+The code	代码
+First, download the dataset samp11-utm.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/terrain/samp11-utm.pcd">samp11-utm.pcd</a> 并将其保存到磁盘上的某个位置。
+Then, create a file, let’s say, bare_earth.cpp in your favorite editor, and place the following inside it:	然后，在你喜欢的编辑器中创建一个文件，比如 <code class="docutils literal notranslate"><span class="pre">bare_earth.cpp</span></code>，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+The following lines of code will read the point cloud data from disk.	以下代码行将从磁盘读取点云数据。
+Then, a pcl::ProgressiveMorphologicalFilter filter is created. The output (the indices of ground returns) is computed and stored in ground.	然后，创建一个 <em>pcl::ProgressiveMorphologicalFilter</em> 滤波器。计算输出（地面回波的索引）并存储在 <em>ground</em> 中。
+To extract the ground points, the ground indices are passed into a pcl::ExtractIndices filter.	为了提取地面点，将地面索引传入 <em>pcl::ExtractIndices</em> 滤波器。
+The ground returns are written to disk for later inspection.	地面回波被写入磁盘以供后续检查。
+Then, the filter is called with the same parameters, but with the output negated, to obtain the non-ground (object) returns.	然后，使用相同的参数调用该滤波器，但将输出取反，以获得非地面（物体）回波。
+And the data is written back to disk.	随后将数据写回磁盘。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+You can also look at your outputs samp11-utm_inliers.pcd and samp11-utm_outliers.pcd:	你还可以查看输出文件 samp11-utm_inliers.pcd 和 samp11-utm_outliers.pcd：
+You are now able to see both the ground and object returns in one viewer. You should see something similar to this:	现在你可以在一个可视化器中同时查看地面回波和物体回波。你应该会看到类似以下的内容：
+© Copyright .	© 版权所有。

@@ -1,0 +1,6 @@
+# classpcl_1_1_p_x_c_grabber.html 中文翻译（页面专属条目）
+Constructor. More...	构造函数。<a href="#a6ca50657aeb5624e3f3986b5c48b634f">More...</a>
+virtual Destructor inherited from the Grabber interface.	继承自 <a class="el" href="classpcl_1_1_grabber.html" title="Grabber interface for PCL 1.x device drivers. ">Grabber</a> 接口的虚析构函数。
+It never throws.	该函数不会抛出异常。
+Implements pcl::Grabber.	实现 <a class="el" href="classpcl_1_1_grabber.html#a1138d8eceb226dfe00daede422a9d941">pcl::Grabber</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

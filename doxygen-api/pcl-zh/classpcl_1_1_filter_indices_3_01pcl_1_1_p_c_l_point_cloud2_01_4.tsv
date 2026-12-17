@@ -1,0 +1,9 @@
+# classpcl_1_1_filter_indices_3_01pcl_1_1_p_c_l_point_cloud2_01_4.html 中文翻译（页面专属条目）
+Set whether the filtered points should be kept and set to the value given through setUserFilterValue (default: NaN), or removed from the PointCloud, thus potentially breaking its organized structure.	设置被滤除的点是保留并赋为 <em>setUserFilterValue</em> 给定的值（默认：NaN），还是从 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 中移除（可能破坏其有序结构）。
+Get whether the filtered points should be kept and set to the value given through setUserFilterValue (default = NaN), or removed from the PointCloud, thus potentially breaking its organized structure.	获取被滤除的点是保留并赋为 <em>setUserFilterValue</em> 给定的值（默认 = NaN），还是从 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 中移除（可能破坏其有序结构）。
+Abstract filter method for point cloud.	点云的抽象滤波方法。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+The size of each individual field.	各字段的大小。
+The x-y-z fields indices.	x-y-z 字段的索引。
+The desired x-y-z field names.	期望的 x-y-z 字段名称。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

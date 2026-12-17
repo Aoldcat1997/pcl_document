@@ -1,0 +1,12 @@
+# group__surface.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_surface library deals with reconstructing the original surfaces from 3D scans. Depending on the task at hand, this can be for example the hull, a mesh representation or a smoothed/resampled surface with normals.	<b>pcl_surface</b> 库负责从三维扫描重建原始曲面。视任务而定，重建结果可以是凸包，可以是网格表示，也可以是带有法线的平滑/重采样曲面。
+Smoothing and resampling can be important if the cloud is noisy, or if it is composed of multiple scans that are not aligned perfectly. The complexity of the surface estimation can be adjusted, and normals can be estimated in the same step if needed.	当点云含噪或由多次未完全对齐的扫描组成时，平滑与重采样可能很重要。曲面估计的复杂度可调，必要时可在同一步中估计法线。
+Meshing is a general way to create a surface out of points, and currently there are two algorithms provided: a very fast triangulation of the original points, and a slower meshing that does smoothing and hole filling as well.	网格化是从点生成曲面的一般方法，目前提供两种算法：对原始点做非常快速的三角化，以及较慢但同时做平滑与补洞的网格化。
+Creating a convex or concave hull is useful for example when there is a need for a simplified surface representation or when boundaries need to be extracted.	当需要简化的曲面表示或需要提取边界时，构建凸包或凹包很有用。
+Please visit the tutorials on http://www.pointclouds.org for more information.	更多信息请参阅关于 <a href="http://www.pointclouds.org">http://www.pointclouds.org</a> 的教程。
+Requirements	要求
+ConcaveHull (alpha shapes) using libqhull library.	基于 libqhull 库的 <b><a class="el" href="classpcl_1_1_concave_hull.html" title="ConcaveHull (alpha shapes) using libqhull library.">ConcaveHull</a></b>（alpha shapes）。
+ConvexHull using libqhull library.	基于 libqhull 库的 <b><a class="el" href="classpcl_1_1_convex_hull.html" title="ConvexHull using libqhull library.">ConvexHull</a></b>。
+The ear clipping triangulation algorithm.	耳切三角化算法。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

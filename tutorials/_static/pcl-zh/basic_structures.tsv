@@ -1,0 +1,30 @@
+# basic_structures.html 中文翻译
+__title__	入门 / 基本结构 — Point Cloud Library 1.15.1-dev 文档
+Getting Started / Basic Structures	入门 / 基本结构
+The basic data type in PCL 1.x is a PointCloud. A PointCloud is a C++ class which contains the following data fields:	PCL 1.x 中的基本数据类型是 <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html">PointCloud</a>。PointCloud 是一个 C++ 类，包含以下数据字段：
+width (int)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a644dc7161c2e3f23bc4d36d36c58e7b4">width</a>（int）
+Specifies the width of the point cloud dataset in the number of points. width has two meanings:	以点数指定点云数据集的宽度。<em>width</em> 有两种含义：
+it can specify the total number of points in the cloud (equal with the number of elements in points – see below) for unorganized datasets;	对于无组织数据集，它可以指定点云中点的总数（与 <strong>points</strong> 中的元素个数相等——见下文）；
+it can specify the width (total number of points in a row) of an organized point cloud dataset.	它可以指定有组织点云数据集的宽度（一行中点的总数）。
+Note	注意
+An organized point cloud dataset is the name given to point clouds that resemble an organized image (or matrix) like structure, where the data is split into rows and columns. Examples of such point clouds include data coming from stereo cameras or Time Of Flight cameras. The advantages of an organized dataset is that by knowing the relationship between adjacent points (e.g. pixels), nearest neighbor operations are much more efficient, thus speeding up the computation and lowering the costs of certain algorithms in PCL.	<strong>有组织点云</strong>数据集是指类似于有组织图像（或矩阵）结构的点云，其中数据按行和列划分。这类点云的例子包括来自立体相机或飞行时间（Time Of Flight）相机的数据。有组织数据集的优势在于，通过了解相邻点（例如像素）之间的关系，最近邻操作的效率要高得多，从而加速计算并降低 PCL 中某些算法的开销。
+An projectable point cloud dataset is the name given to point clouds that have a correlation according to a pinhole camera model between the (u,v) index of a point in the organized point cloud and the actual 3D values. This correlation can be expressed in it’s easiest form as: u = f*x/z and v = f*y/z	<strong>可投影点云</strong>数据集是指这样的点云：其有组织点云中点的 (u,v) 索引与实际三维值之间符合针孔相机模型的相关性。该相关性最简单的形式可表示为：u = f*x/z 和 v = f*y/z
+Examples:	示例：
+height (int)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a917b6eb0ef204836c56a2334ddd703fe">height</a>（int）
+Specifies the height of the point cloud dataset in the number of points. height has two meanings:	以点数指定点云数据集的高度。<em>height</em> 有两种含义：
+it can specify the height (total number of rows) of an organized point cloud dataset;	它可以指定有组织点云数据集的高度（总行数）；
+it is set to 1 for unorganized datasets (thus used to check whether a dataset is organized or not).	对于无组织数据集，它被设置为 <strong>1</strong>（<em>因此可用于检查数据集是否有组织</em>）。
+Example:	示例：
+points (std::vector<PointT>)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#af16a62638198313b9c093127c492c884">points</a>（std::vector&lt;PointT&gt;）
+Contains the data array where all the points of type PointT are stored. For example, for a cloud containing XYZ data, points contains a vector of pcl::PointXYZ elements:	存储所有类型为 <strong>PointT</strong> 的点的数据数组。例如，对于包含 XYZ 数据的点云，<strong>points</strong> 包含一个 <em>pcl::PointXYZ</em> 元素的 vector：
+is_dense (bool)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a3ca88d8ebf6f4f35acbc31cdfb38aa94">is_dense</a>（bool）
+Specifies if all the data in points is finite (true), or whether the XYZ values of certain points might contain Inf/NaN values (false).	指定 <strong>points</strong> 中的所有数据是否都是有限的（true），或者某些点的 XYZ 值是否可能包含 Inf/NaN 值（false）。
+sensor_origin_ (Eigen::Vector4f)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#aad7c2cd4b0d1c7f0fbc096276b5e2230">sensor_origin_</a>（Eigen::Vector4f）
+Specifies the sensor acquisition pose (origin/translation). This member is usually optional, and not used by the majority of the algorithms in PCL.	指定传感器的采集位姿（原点/平移）。该成员通常是可选的，PCL 中的大多数算法都不使用它。
+sensor_orientation_ (Eigen::Quaternionf)	<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a5de17e88bdf15e1c4fd1bcc6b85b1941">sensor_orientation_</a>（Eigen::Quaternionf）
+Specifies the sensor acquisition pose (orientation). This member is usually optional, and not used by the majority of the algorithms in PCL.	指定传感器的采集位姿（朝向）。该成员通常是可选的，PCL 中的大多数算法都不使用它。
+To simplify development, the PointCloud class contains a number of helper member functions. For example, users don’t have to check if height equals 1 or not in their code in order to see if a dataset is organized or not, but instead use PointCloud:	为了简化开发，<a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html">PointCloud</a> 类包含许多辅助成员函数。例如，用户无需在代码中检查 <strong>height</strong> 是否等于 1 来判断数据集是否有组织，而是使用 <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a914dbcef25abdb46f32991ac112002e7">PointCloud</a>：
+The PointT type is the primary point data type and describes what each individual element of points holds. PCL comes with a large variety of different point types, most explained in the Adding your own custom PointT type tutorial.	<strong>PointT</strong> 类型是主要的点数据类型，描述了 <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#af16a62638198313b9c093127c492c884">points</a> 的每个元素所存储的内容。PCL 提供了多种不同的点类型，其中大多数在<a class="reference internal" href="adding_custom_ptype.html#adding-custom-ptype"><span class="std std-ref">添加自定义 PointT 类型</span></a>教程中进行了说明。
+Compiling your first code example	编译你的第一个代码示例
+Until we find the right minimal code example, please take a look at the Using PCL in your own project and Writing a new PCL class tutorials to see how to compile and write code for or using PCL.	在我们找到合适的最小代码示例之前，请查看<a class="reference internal" href="using_pcl_pcl_config.html#using-pcl-pcl-config"><span class="std std-ref">在你自己的项目中使用 PCL</span></a>和<a class="reference internal" href="writing_new_classes.html#writing-new-classes"><span class="std std-ref">编写新的 PCL 类</span></a>教程，了解如何为 PCL 或使用 PCL 编译和编写代码。
+© Copyright .	© 版权所有。

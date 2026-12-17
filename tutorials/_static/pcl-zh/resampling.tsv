@@ -1,0 +1,23 @@
+# resampling.html 中文翻译
+__title__	基于多项式重建的平滑与法线估计 — Point Cloud Library 1.15.1-dev 文档
+Smoothing and normal estimation based on polynomial reconstruction	基于多项式重建的平滑与法线估计
+This tutorial explains how a Moving Least Squares (MLS) surface reconstruction method can be used to smooth and resample noisy data. Please see an example in the video below:	本教程解释如何使用移动最小二乘（MLS）曲面重建方法来平滑和重采样含噪声的数据。请看下面视频中的示例：
+Some of the data irregularities (caused by small distance measurement errors) are very hard to remove using statistical analysis. To create complete models, glossy surfaces as well as occlusions in the data must be accounted for. In situations where additional scans are impossible to acquire, a solution is to use a resampling algorithm, which attempts to recreate the missing parts of the surface by higher order polynomial interpolations between the surrounding data points. By performing resampling, these small errors can be corrected and the “double walls” artifacts resulted from registering multiple scans together can be smoothed.	某些数据不规则性（由微小的距离测量误差引起）很难使用统计分析去除。要创建完整的模型，必须考虑光滑表面以及数据中的遮挡。在无法获取更多扫描的情况下，一种解决方案是使用重采样算法，该算法尝试通过在周围数据点之间进行高阶多项式插值来重建曲面的缺失部分。通过进行重采样，可以纠正这些小误差，并且将多个扫描配准在一起产生的“双墙”伪影也可以被平滑掉。
+On the left side of the figure above, we see the effect of estimating surface normals in a dataset comprised of two registered point clouds together. Due to alignment errors, the resultant normals are noisy. On the right side we see the effects of surface normal estimation in the same dataset after it has been smoothed with a Moving Least Squares algorithm. Plotting the curvatures at each point as a measure of the eigenvalue relationship before and after resampling, we obtain:	在上图左侧，我们看到在由两个一起配准的点云组成的数据集中估计表面法线的效果。由于对齐误差，得到的法线含有噪声。在右侧，我们看到同一数据集使用移动最小二乘算法平滑后进行表面法线估计的效果。将每个点处的曲率作为特征值关系的度量，在重采样前后进行绘制，我们得到：
+To approximate the surface defined by a local neighborhood of points p1, p2 … pk at a point q we use a bivariate polynomial height function defined on a robustly computed reference plane.	为了近似由点 <strong>q</strong> 处的局部邻域点 <strong>p1</strong>、<strong>p2</strong> … <strong>pk</strong> 所定义的曲面，我们使用定义在稳健计算出的参考平面上的双变量多项式高度函数。
+The code	代码
+First, download the dataset bun0.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.githubusercontent.com/PointCloudLibrary/pcl/master/test/bun0.pcd">bun0.pcd</a> 并将其保存到磁盘上的某个位置。
+Then, create a file, let’s say, resampling.cpp in your favorite editor, and place the following inside it:	然后，在你喜欢的编辑器中创建一个文件，比如 <code class="docutils literal notranslate"><span class="pre">resampling.cpp</span></code>，并在其中放入以下内容：
+You should be able to find the input file at pcl/test/bun0.pcd.	你应该能够在 <em>pcl/test/bun0.pcd</em> 找到输入文件。
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，让我们逐段分解代码。
+as the example PCD has only XYZ coordinates, we load it into a PointCloud<PointXYZ>. These fields are mandatory for the method, other ones are allowed and will be preserved.	由于示例 PCD 只有 XYZ 坐标，我们将其加载到 PointCloud<PointXYZ> 中。这些字段是该方法的必需字段，其他字段是允许的，并且将被保留。
+if normal estimation is not required, this step can be skipped.	如果不需要法线估计，可以跳过此步骤。
+the first template type is used for the input and output cloud. Only the XYZ dimensions of the input are smoothed in the output.	第一个模板类型用于输入和输出点云。输出中仅对输入的 XYZ 维度进行平滑。
+polynomial fitting could be disabled for speeding up smoothing. Please consult the code API (MovingLeastSquares) for default values and additional parameters to control the smoothing process.	可以禁用多项式拟合以加快平滑速度。有关默认值以及用于控制平滑过程的其他参数，请查阅代码 API（<a class="reference external" href="../doxygen-api/classpcl_1_1_moving_least_squares.html">MovingLeastSquares</a>）。
+if the normals and the original dimensions need to be in the same cloud, the fields have to be concatenated.	如果法线和原始维度需要位于同一点云中，则必须拼接这些字段。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You can view the smoothed cloud for example by executing:	例如，你可以通过执行以下命令来查看平滑后的点云：
+© Copyright .	© 版权所有。

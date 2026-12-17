@@ -1,0 +1,121 @@
+# building_pcl.html 中文翻译
+__title__	自定义 PCL 构建过程 — Point Cloud Library 1.15.1-dev 文档
+Customizing the PCL build process	自定义 PCL 构建过程
+This tutorial explains how to modify the PCL cmake options and tweak your building process to better fit the needs of your project and/or your system’s requirements.	本教程介绍如何修改 PCL 的 cmake 选项，并调整构建过程，使其更好地满足你的项目需求和/或系统要求。
+Audience	读者
+This tutorial targets users with a basic knowledge of CMake, C++ compilers, linkers, flags and make.	本教程面向具备 CMake、C++ 编译器、链接器、编译标志和 make 基础知识的用户。
+Prerequisites	先决条件
+We assume you have checked out the last available revision of PCL.	我们假设你已经检出了 PCL 的最新可用修订版本。
+PCL basic settings	PCL 基本设置
+Let’s say PCL is placed under /PATH/TO/PCL, which we will refer to as PCL_ROOT:	假设 PCL 位于 /PATH/TO/PCL，我们将它称为 PCL_ROOT：
+This will cause cmake to create a file called CMakeCache.txt in the build directory with the default options.	这将使 <cite>cmake</cite> 在 build 目录中创建一个名为 CMakeCache.txt 的文件，其中包含默认选项。
+Let’s have a look at what cmake options got enabled:	让我们看看启用了哪些 <cite>cmake</cite> 选项：
+You should see something like the following on screen:	你应该会在屏幕上看到类似以下的内容：
+The explanation	说明
+BUILD_common: option to enable/disable building of common library	<cite>BUILD_common</cite>：启用/禁用构建 common 库的选项
+BUILD_features: option to enable/disable building of features library	<cite>BUILD_features</cite>：启用/禁用构建 features 库的选项
+BUILD_filters: option to enable/disable building of filters library	<cite>BUILD_filters</cite>：启用/禁用构建 filters 库的选项
+BUILD_global_tests: option to enable/disable building of global unit tests	<cite>BUILD_global_tests</cite>：启用/禁用构建全局单元测试的选项
+BUILD_io: option to enable/disable building of io library	<cite>BUILD_io</cite>：启用/禁用构建 io 库的选项
+BUILD_kdtree: option to enable/disable building of kdtree library	<cite>BUILD_kdtree</cite>：启用/禁用构建 kdtree 库的选项
+BUILD_keypoints: option to enable/disable building of keypoints library	<cite>BUILD_keypoints</cite>：启用/禁用构建 keypoints 库的选项
+BUILD_octree: option to enable/disable building of octree library	<cite>BUILD_octree</cite>：启用/禁用构建 octree 库的选项
+BUILD_range_image: option to enable/disable building of range_image library	<cite>BUILD_range_image</cite>：启用/禁用构建 range_image 库的选项
+BUILD_registration: option to enable/disable building of registration library	<cite>BUILD_registration</cite>：启用/禁用构建 registration 库的选项
+BUILD_sample_consensus: option to enable/disable building of sample_consensus library	<cite>BUILD_sample_consensus</cite>：启用/禁用构建 sample_consensus 库的选项
+BUILD_segmentation: option to enable/disable building of segmentation library	<cite>BUILD_segmentation</cite>：启用/禁用构建 segmentation 库的选项
+BUILD_surface: option to enable/disable building of surface library	<cite>BUILD_surface</cite>：启用/禁用构建 surface 库的选项
+BUILD_visualization: option to enable/disable building of visualization library	<cite>BUILD_visualization</cite>：启用/禁用构建 visualization 库的选项
+CMAKE_BUILD_TYPE: here you specify the build type. In CMake, a CMAKE_BUILD_TYPE corresponds to a set of options and flags passed to the compiler to activate/deactivate a functionality and to constrain the building process.	<cite>CMAKE_BUILD_TYPE</cite>：这里指定构建类型。在 CMake 中，CMAKE_BUILD_TYPE 对应传递给编译器的一组选项和标志，用于激活/停用某种功能并约束构建过程。
+CMAKE_INSTALL_PREFIX: where the headers and the built libraries will be installed	<cite>CMAKE_INSTALL_PREFIX</cite>：头文件和构建出的库将被安装到的位置
+PCL_SHARED_LIBS: option to enable building of shared libraries. Default is yes.	<cite>PCL_SHARED_LIBS</cite>：启用构建共享库的选项。默认为 yes。
+PCL_VERSION: this is the PCL library version. It affects the built libraries names.	<cite>PCL_VERSION</cite>：这是 PCL 库的版本。它会影响构建出的库的名称。
+VTK_DIR: directory of VTK library if found	<cite>VTK_DIR</cite>：VTK 库的目录（如果找到）
+The above are called cmake cached variables. At this level we only looked at the basic ones.	以上这些被称为 <cite>cmake</cite> 缓存变量。在当前阶段，我们只查看了基本变量。
+Tweaking basic settings	调整基本设置
+Depending on your project/system, you might want to enable/disable certain options. For example, you can prevent the building of:	根据你的项目/系统，你可能希望启用/禁用某些选项。例如，你可以阻止构建：
+tests: setting BUILD_global_tests to OFF	测试：将 <cite>BUILD_global_tests</cite> 设置为 <cite>OFF</cite>
+a library: setting BUILD_LIBRARY_NAME to OFF	某个库：将 <cite>BUILD_LIBRARY_NAME</cite> 设置为 <cite>OFF</cite>
+Note that if you disable a XXX library that is required for building YYY then XXX will be built but won’t appear in the cache.	请注意，如果你禁用了构建 YYY 所需的某个 XXX 库，那么 XXX 仍会被构建，但不会出现在缓存中。
+You can also change the build type:	你也可以更改构建类型：
+Debug: means that no optimization is done and all the debugging symbols are embedded into the libraries file. This is platform and compiler dependent. On Linux with gcc this is equivalent to running gcc with -O0 -g -ggdb -Wall	<strong>Debug</strong>：表示不进行优化，所有调试符号都会嵌入到库文件中。这取决于平台和编译器。在 Linux 上使用 gcc 时，这等价于以 <cite>-O0 -g -ggdb -Wall</cite> 运行 gcc
+Release: the compiled code is optimized and no debug information will be printed out. This will lead to -O3 for gcc and -O5 for clang	<strong>Release</strong>：编译后的代码经过优化，不会输出调试信息。对于 gcc 这将导致使用 <cite>-O3</cite>，对于 clang 则是 <cite>-O5</cite>
+RelWithDebInfo: the compiled code is optimized but debugging data is also embedded in the libraries. This is a tradeoff between the two former ones.	<strong>RelWithDebInfo</strong>：编译后的代码经过优化，但调试数据也会嵌入到库中。这是前两者之间的折中。
+MinSizeRel: this, normally, results in the smallest libraries you can build. This is interesting when building for Android or a restricted memory/space system.	<strong>MinSizeRel</strong>：通常会产生你能构建出的最小的库。在为 Android 或内存/空间受限的系统构建时这很有意义。
+A list of available CMAKE_BUILD_TYPEs can be found typing:	可以通过输入以下命令查看可用的 CMAKE_BUILD_TYPE 列表：
+Tweaking advanced settings	调整高级设置
+Now we are done with all the basic stuff. To turn on advanced cache options hit t while in ccmake. Advanced options become especially useful when you have dependencies installed in unusual locations and thus cmake hangs with XXX_NOT_FOUND this can even prevent you from building PCL although you have all the dependencies installed. In this section we will discuss each dependency entry so that you can configure/build or update/build PCL according to your system.	现在我们已经完成了所有基本内容。要在 ccmake 中开启高级缓存选项，请按 <cite>t</cite>。当依赖安装在非标准位置时，高级选项变得特别有用，此时 cmake 会因 <cite>XXX_NOT_FOUND</cite> 而卡住，这甚至可能阻止你构建 PCL，即使你已经安装了所有依赖项。在本节中，我们将讨论每个依赖项条目，以便你根据自己的系统配置/构建或更新/构建 PCL。
+Building unit tests	构建单元测试
+If you want to contribute to PCL, or are modifying the code, you need to turn on building of unit tests. This is accomplished by setting the BUILD_global_tests option to ON, with a few caveats. If you’re using ccmake and you find that BUILD_global_tests is reverting to OFF when you configure, you can move the cursor up to the BUILD_global_tests line to see the error message.	如果你想为 PCL 做贡献，或者正在修改代码，就需要开启单元测试的构建。这可以通过将 <cite>BUILD_global_tests</cite> 选项设置为 <cite>ON</cite> 来完成，但有一些注意事项。如果你使用 <cite>ccmake</cite> 并发现配置时 <cite>BUILD_global_tests</cite> 又恢复为 <cite>OFF</cite>，你可以将光标上移到 <cite>BUILD_global_tests</cite> 行以查看错误信息。
+Two options which will need to be turned ON before BUILD_global_tests are BUILD_outofcore and BUILD_people. Your mileage may vary.	在 <cite>BUILD_global_tests</cite> 之前需要开启的两个选项是 <cite>BUILD_outofcore</cite> 和 <cite>BUILD_people</cite>。具体情况可能有所不同。
+Also required for unit tests is the source code for the Google C++ Testing Framework. That is usually as simple as downloading the source, extracting it, and pointing the GTEST_SRC_DIR and GTEST_INCLUDE_DIR options to the applicable source locations. On Ubuntu, you can simply run apt-get install libgtest-dev.	单元测试还需要 Google C++ Testing Framework 的源代码。通常只需下载源代码、解压，并将 <cite>GTEST_SRC_DIR</cite> 和 <cite>GTEST_INCLUDE_DIR</cite> 选项指向相应的源代码位置即可。在 Ubuntu 上，你只需运行 <cite>apt-get install libgtest-dev</cite>。
+These steps enable the tests make target, so you can use make tests to run tests.	这些步骤会启用 <cite>tests</cite> make 目标，因此你可以使用 <cite>make tests</cite> 来运行测试。
+General remarks	一般说明
+Under ${PCL_ROOT}/cmake/Modules there is a list of FindXXX.cmake files used to locate dependencies and set their related variables. They have a list of default searchable paths where to look for them. In addition, if pkg-config is available then it is triggered to get hints on their locations. If all of them fail, then we look for a CMake entry or environment variable named XXX_ROOT to find headers and libraries. We recommend setting an environment variable since it is independent from CMake and lasts over the changes you can make to your configuration.	在 ${PCL_ROOT}/cmake/Modules 下有一系列 FindXXX.cmake 文件，用于定位依赖并设置其相关变量。它们有一系列默认搜索路径可供查找。此外，如果 pkg-config 可用，则会被触发以获取有关其位置的提示。如果所有这些都失败了，我们会查找名为 <strong>XXX_ROOT</strong> 的 CMake 条目或环境变量来寻找头文件和库。我们建议设置环境变量，因为它独立于 CMake，并且在你更改配置后仍然保留。
+The available ROOTs you can set are as follow:	你可以设置的可用 ROOT 变量如下：
+BOOST_ROOT: for boost libraries with value C:/Program Files/boost-1.4.6 for instance	<strong>BOOST_ROOT</strong>：用于 boost 库，例如值为 <cite>C:/Program Files/boost-1.4.6</cite>
+CMINPACK_ROOT: for cminpack with value C:/Program Files/CMINPACK 1.1.13 for instance	<strong>CMINPACK_ROOT</strong>：用于 cminpack，例如值为 <cite>C:/Program Files/CMINPACK 1.1.13</cite>
+QHULL_ROOT: for qhull with value C:/Program Files/qhull 6.2.0.1373 for instance	<strong>QHULL_ROOT</strong>：用于 qhull，例如值为 <cite>C:/Program Files/qhull 6.2.0.1373</cite>
+FLANN_ROOT: for flann with value C:/Program Files/flann 1.6.8 for instance	<strong>FLANN_ROOT</strong>：用于 flann，例如值为 <cite>C:/Program Files/flann 1.6.8</cite>
+To ensure that all the dependencies were correctly found, beside the message you get from CMake, you can check or edit each dependency specific variables and give it the value that best fits your needs.	为了确保所有依赖项都被正确找到，除了 CMake 给出的消息之外，你还可以检查或编辑每个依赖项的特定变量，并为其设置最符合你需要的值。
+UNIX users generally don’t have to bother with debug vs release versions they are fully compliant. You would just loose debug symbols if you use release libraries version instead of debug while you will end up with much more verbose output and slower execution. This said, Windows MSVC users and Apple iCode ones can build debug/release from the same project, thus it will be safer and more coherent to fill them accordingly.	UNIX 用户通常不必担心 debug 与 release 版本，它们完全兼容。如果你使用 release 库版本而不是 debug 版本，你只会丢失调试符号，但会得到更加详细的输出和更慢的执行速度。话虽如此，Windows MSVC 用户和 Apple iCode 用户可以从同一个项目构建 debug/release，因此相应地填写这些项会更安全、更一致。
+Detailed description	详细说明
+Below, each dependency variable is listed, its meaning is explained then a sample value is given for reference.	下面列出了每个依赖变量，解释了其含义，并给出了一个示例值以供参考。
+Boost	Boost
+cache variable	缓存变量
+meaning	含义
+sample value	示例值
+Boost_SERIALIZATION_LIBRARY	<code>Boost_SERIALIZATION_LIBRARY</code>
+full path to boost_serialization.[so,lib,a]	boost_serialization.[so,lib,a] 的完整路径
+/usr/local/lib/libboost_serialization.so	<code>/usr/local/lib/libboost_serialization.so</code>
+Boost_SERIALIZATION_LIBRARY_DEBUG	<code>Boost_SERIALIZATION_LIBRARY_DEBUG</code>
+full path to boost_serialization.[so,lib,a] (debug version)	boost_serialization.[so,lib,a] 的完整路径（调试版本）
+/usr/local/lib/libboost_serialization-gd.so	<code>/usr/local/lib/libboost_serialization-gd.so</code>
+Boost_SERIALIZATION_LIBRARY_RELEASE	<code>Boost_SERIALIZATION_LIBRARY_RELEASE</code>
+full path to boost_serialization.[so,lib,a] (release version)	boost_serialization.[so,lib,a] 的完整路径（发布版本）
+Boost_FILESYSTEM_LIBRARY	<code>Boost_FILESYSTEM_LIBRARY</code>
+full path to boost_filesystem.[so,lib,a]	boost_filesystem.[so,lib,a] 的完整路径
+/usr/local/lib/libboost_filesystem.so	<code>/usr/local/lib/libboost_filesystem.so</code>
+Boost_FILESYSTEM_LIBRARY_DEBUG	<code>Boost_FILESYSTEM_LIBRARY_DEBUG</code>
+full path to boost_filesystem.[so,lib,a] (debug version)	boost_filesystem.[so,lib,a] 的完整路径（调试版本）
+/usr/local/lib/libboost_filesystem-gd.so	<code>/usr/local/lib/libboost_filesystem-gd.so</code>
+Boost_FILESYSTEM_LIBRARY_RELEASE	<code>Boost_FILESYSTEM_LIBRARY_RELEASE</code>
+full path to boost_filesystem.[so,lib,a] (release version)	boost_filesystem.[so,lib,a] 的完整路径（发布版本）
+Boost_INCLUDE_DIR	<code>Boost_INCLUDE_DIR</code>
+path to boost headers directory	boost 头文件目录的路径
+/usr/local/include	<code>/usr/local/include</code>
+Boost_LIBRARY_DIRS	Boost_LIBRARY_DIRS
+path to boost libraries directory	boost 库目录的路径
+/usr/local/lib	<code>/usr/local/lib</code>
+Boost_SYSTEM_LIBRARY	<code>Boost_SYSTEM_LIBRARY</code>
+full path to boost_system.[so,lib,a]	boost_system.[so,lib,a] 的完整路径
+/usr/local/lib/libboost_system.so	<code>/usr/local/lib/libboost_system.so</code>
+Boost_SYSTEM_LIBRARY_DEBUG	<code>Boost_SYSTEM_LIBRARY_DEBUG</code>
+full path to boost_system.[so,lib,a] (debug version)	boost_system.[so,lib,a] 的完整路径（调试版本）
+/usr/local/lib/libboost_system-gd.so	<code>/usr/local/lib/libboost_system-gd.so</code>
+Boost_SYSTEM_LIBRARY_RELEASE	<code>Boost_SYSTEM_LIBRARY_RELEASE</code>
+full path to boost_system.[so,lib,a] (release version)	boost_system.[so,lib,a] 的完整路径（发布版本）
+CMinpack	CMinpack
+CMINPACK_INCLUDE_DIR	<code>CMINPACK_INCLUDE_DIR</code>
+path to cminpack headers directory	cminpack 头文件目录的路径
+/usr/local/include/cminpack-1	<code>/usr/local/include/cminpack-1</code>
+CMINPACK_LIBRARY	<code>CMINPACK_LIBRARY</code>
+full path to cminpack.[so,lib,a] (release version)	cminpack.[so,lib,a] 的完整路径（发布版本）
+/usr/local/lib/libcminpack.so	<code>/usr/local/lib/libcminpack.so</code>
+CMINPACK_LIBRARY_DEBUG	<code>CMINPACK_LIBRARY_DEBUG</code>
+full path to cminpack.[so,lib,a] (debug version)	cminpack.[so,lib,a] 的完整路径（调试版本）
+/usr/local/lib/libcminpack-gd.so	<code>/usr/local/lib/libcminpack-gd.so</code>
+FLANN	FLANN
+FLANN_INCLUDE_DIR	<code>FLANN_INCLUDE_DIR</code>
+path to flann headers directory	flann 头文件目录的路径
+FLANN_LIBRARY	<code>FLANN_LIBRARY</code>
+full path to libflann_cpp.[so,lib,a] (release version)	libflann_cpp.[so,lib,a] 的完整路径（发布版本）
+/usr/local/lib/libflann_cpp.so	<code>/usr/local/lib/libflann_cpp.so</code>
+FLANN_LIBRARY_DEBUG	<code>FLANN_LIBRARY_DEBUG</code>
+full path to libflann_cpp.[so,lib,a] (debug version)	libflann_cpp.[so,lib,a] 的完整路径（调试版本）
+/usr/local/lib/libflann_cpp-gd.so	<code>/usr/local/lib/libflann_cpp-gd.so</code>
+Eigen	Eigen
+Eigen3_DIR	<code>Eigen3_DIR</code>
+path to eigen cmake directory	eigen 的 cmake 目录路径
+/usr/local/share/eigen3/cmake	<code>/usr/local/share/eigen3/cmake</code>
+© Copyright .	© 版权所有。

@@ -1,0 +1,68 @@
+# pcd_file_format.html 中文翻译
+__title__	PCD（点云数据）文件格式 — Point Cloud Library 1.15.1-dev 文档
+The PCD (Point Cloud Data) file format	PCD（<strong>P</strong>oint <strong>C</strong>loud <strong>D</strong>ata）文件格式
+This document describes the PCD (Point Cloud Data) file format, and the way it is used inside Point Cloud Library (PCL).	本文档介绍 PCD（Point Cloud Data）文件格式，以及它在点云库（PCL）中的使用方式。
+Why a new file format?	为什么需要新的文件格式？
+The PCD file format is not meant to reinvent the wheel, but rather to complement existing file formats that for one reason or another did not/do not support some of the extensions that PCL brings to n-D point cloud processing.	PCD 文件格式并非要重复造轮子，而是为了补充现有的文件格式，这些格式由于种种原因过去没有/现在不支持 PCL 为 n 维点云处理带来的一些扩展。
+PCD is not the first file type to support 3D point cloud data. The computer graphics and computational geometry communities in particular, have created numerous formats to describe arbitrary polygons and point clouds acquired using laser scanners. Some of these formats include:	PCD 并不是第一种支持 3D 点云数据的文件类型。特别是计算机图形学和计算几何社区已经创建了大量格式来描述任意多边形以及使用激光扫描仪获取的点云。其中一些格式包括：
+PLY - a polygon file format, developed at Stanford University by Turk et al	<a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">PLY</a> - 由斯坦福大学的 Turk 等人开发的多边形文件格式
+STL - a file format native to the stereolithography CAD software created by 3D Systems	<a class="reference external" href="https://en.wikipedia.org/wiki/STL_(file_format)">STL</a> - 3D Systems 创建的立体光刻 CAD 软件的原生文件格式
+OBJ - a geometry definition file format first developed by Wavefront Technologies	<a class="reference external" href="https://en.wikipedia.org/wiki/Wavefront_.obj_file">OBJ</a> - 最早由 Wavefront Technologies 开发的几何定义文件格式
+X3D - the ISO standard XML-based file format for representing 3D computer graphics data	<a class="reference external" href="https://en.wikipedia.org/wiki/X3D">X3D</a> - 用于表示 3D 计算机图形数据的 ISO 标准基于 XML 的文件格式
+and many others	<a class="reference external" href="https://en.wikipedia.org/wiki/Category:Graphics_file_formats">以及许多其他格式</a>
+All the above file formats suffer from several shortcomings, as explained in the next sections – which is natural, as they were created for a different purpose and at different times, before today’s sensing technologies and algorithms had been invented.	上述所有文件格式都存在一些缺点，如下一节所述——这是很自然的，因为它们是为不同的目的、在不同的时代创建的，那时今天的传感技术和算法尚未发明。
+PCD versions	PCD 版本
+PCD file formats might have different revision numbers, prior to the release of Point Cloud Library (PCL) version 1.0. These are numbered with PCD_Vx (e.g., PCD_V5, PCD_V6, PCD_V7, etc) and represent version numbers 0.x for the PCD file.	在点云库（PCL）1.0 版本发布之前，PCD 文件格式可能具有不同的修订号。它们以 PCD_Vx 编号（例如 PCD_V5、PCD_V6、PCD_V7 等），代表 PCD 文件的 0.x 版本号。
+The official entry point for the PCD file format in PCL however should be version 0.7 (PCD_V7).	不过，PCL 中 PCD 文件格式的官方入口应是版本 <strong>0.7 (PCD_V7)</strong>。
+File format header	文件格式文件头
+Each PCD file contains a header that identifies and declares certain properties of the point cloud data stored in the file. The header of a PCD must be encoded in ASCII.	每个 PCD 文件都包含一个文件头，用于标识和声明文件中存储的点云数据的某些属性。PCD 的文件头必须以 ASCII 编码。
+Note	注意
+Each header entry as well as ascii point data (see below) specified in a PCD file, is separated using new lines (\n).	PCD 文件中指定的每个文件头条目以及 ascii 点数据（见下文）都使用换行符（\n）分隔。
+As of version 0.7, the PCD header contains the following entries:	自版本 0.7 起，PCD 文件头包含以下条目：
+VERSION - specifies the PCD file version	<strong>VERSION</strong> - 指定 PCD 文件版本
+FIELDS - specifies the name of each dimension/field that a point can have. Examples:	<strong>FIELDS</strong> - 指定点可以具有的每个维度/字段的名称。示例：
+SIZE - specifies the size of each dimension in bytes. Examples:	<strong>SIZE</strong> - 指定每个维度的大小（以字节为单位）。示例：
+unsigned char/char has 1 byte	<em>unsigned char</em>/<em>char</em> 占 1 个字节
+unsigned short/short has 2 bytes	<em>unsigned short</em>/<em>short</em> 占 2 个字节
+unsigned int/int/float has 4 bytes	<em>unsigned int</em>/<em>int</em>/<em>float</em> 占 4 个字节
+double has 8 bytes	<em>double</em> 占 8 个字节
+TYPE - specifies the type of each dimension as a char. The current accepted types are:	<strong>TYPE</strong> - 将每个维度的类型指定为一个字符。当前接受的类型有：
+I - represents signed types int8 (char), int16 (short), and int32 (int)	<strong>I</strong> - 表示有符号类型 int8（<em>char</em>）、int16（<em>short</em>）和 int32（<em>int</em>）
+U - represents unsigned types uint8 (unsigned char), uint16 (unsigned short), uint32 (unsigned int)	<strong>U</strong> - 表示无符号类型 uint8（<em>unsigned char</em>）、uint16（<em>unsigned short</em>）、uint32（<em>unsigned int</em>）
+F - represents float types	<strong>F</strong> - 表示浮点类型
+COUNT - specifies how many elements does each dimension have. For example, x data usually has 1 element, but a feature descriptor like the VFH has 308. Basically this is a way to introduce n-D histogram descriptors at each point, and treating them as a single contiguous block of memory. By default, if COUNT is not present, all dimensions’ count is set to 1.	<strong>COUNT</strong> - 指定每个维度有多少个元素。例如，<em>x</em> 数据通常有 1 个元素，但像 <em>VFH</em> 这样的特征描述子有 308 个。基本上，这是一种在每个点引入 n 维直方图描述子，并将其视为单个连续内存块的方式。默认情况下，如果不存在 <em>COUNT</em>，则所有维度的 count 都设为 1。
+WIDTH - specifies the width of the point cloud dataset in the number of points. WIDTH has two meanings:	<strong>WIDTH</strong> - 指定点云数据集的宽度（以点数计）。<em>WIDTH</em> 有两种含义：
+it can specify the total number of points in the cloud (equal with POINTS see below) for unorganized datasets;	对于无序数据集，它可以指定点云中的总点数（与下面的 <strong>POINTS</strong> 相等）；
+it can specify the width (total number of points in a row) of an organized point cloud dataset.	它可以指定有序点云数据集的宽度（一行中的总点数）。
+Also see HEIGHT.	另请参见 <strong>HEIGHT</strong>。
+An organized point cloud dataset is the name given to point clouds that resemble an organized image (or matrix) like structure, where the data is split into rows and columns. Examples of such point clouds include data coming from stereo cameras or Time Of Flight cameras. The advantages of a organized dataset is that by knowing the relationship between adjacent points (e.g. pixels), nearest neighbor operations are much more efficient, thus speeding up the computation and lowering the costs of certain algorithms in PCL.	<strong>组织化点云</strong>数据集是指类似于组织化图像（或矩阵）结构的点云，其中数据被划分为行和列。此类点云的示例包括来自立体相机或飞行时间（Time Of Flight）相机的数据。组织化数据集的优势在于，通过了解相邻点（例如像素）之间的关系，最近邻操作会高效得多，从而加快计算速度并降低 PCL 中某些算法的成本。
+Examples:	示例：
+HEIGHT - specifies the height of the point cloud dataset in the number of points. HEIGHT has two meanings:	<strong>HEIGHT</strong> - 指定点云数据集的高度（以点数计）。<em>HEIGHT</em> 有两种含义：
+it can specify the height (total number of rows) of an organized point cloud dataset;	它可以指定有序点云数据集的高度（总行数）；
+it is set to 1 for unorganized datasets (thus used to check whether a dataset is organized or not).	对于无序数据集，它被设置为 <strong>1</strong>（<em>因此用于检查数据集是否为组织化数据集</em>）。
+Example:	示例：
+VIEWPOINT - specifies an acquisition viewpoint for the points in the dataset. This could potentially be later on used for building transforms between different coordinate systems, or for aiding with features such as surface normals, that need a consistent orientation.	<strong>VIEWPOINT</strong> - 指定数据集中点的采集视点。它以后可能会用于在不同坐标系之间构建变换，或用于辅助需要一致方向的特征，例如表面法线。
+The viewpoint information is specified as a translation (tx ty tz) + quaternion (qw qx qy qz). The default value is:	视点信息指定为平移 (tx ty tz) + 四元数 (qw qx qy qz)。默认值为：
+POINTS - specifies the total number of points in the cloud. As of version 0.7, its purpose is a bit redundant, so we’re expecting this to be removed in future versions.	<strong>POINTS</strong> - 指定点云中的总点数。自版本 0.7 起，它的作用有些冗余，因此我们预计它将在未来版本中被移除。
+DATA - specifies the data type that the point cloud data is stored in. As of version 0.7, three data types are supported: ascii, binary, and binary_compressed. See the next section for more details.	<strong>DATA</strong> - 指定存储点云数据的数据类型。自版本 0.7 起，支持三种数据类型：<em>ascii</em>、<em>binary</em> 和 <em>binary_compressed</em>。详见下一节。
+The next bytes directly after the header’s last line (DATA) are considered part of the point cloud data, and will be interpreted as such.	紧跟在文件头最后一行（<strong>DATA</strong>）之后的字节被视为点云数据的一部分，并将按此解释。
+Warning	警告
+The header entries must be specified precisely in the above order, that is:	文件头条目必须<strong>严格</strong>按照上述顺序指定，即：
+Data storage types	数据存储类型
+As of version 0.7, the .PCD file format uses three different modes for storing data:	自版本 0.7 起，<strong>.PCD</strong> 文件格式使用三种不同的模式存储数据：
+in ASCII form, with each point on a new line:	以 <strong>ASCII</strong> 形式，每个点占一行：
+Starting with PCL version 1.0.1 the string representation for NaN is “nan”.	从 PCL 1.0.1 版本开始，NaN 的字符串表示为“nan”。
+in binary form, where the data is a complete memory copy of the pcl::PointCloud.points array/vector. On Linux systems, we use mmap/munmap operations for the fastest possible read/write access to the data.	以 <strong>binary</strong> 形式，其中数据是 <cite>pcl::PointCloud.points</cite> 数组/向量的完整内存拷贝。在 Linux 系统上，我们使用 <cite>mmap</cite>/<cite>munmap</cite> 操作以获得对数据最快的读写访问。
+in binary_compressed form. The body (everything after the header) starts with a 32 bit unsigned binary number which specifies the size in bytes of the data in compressed form. Next is another 32 bit unsigned binary number which specifies the size in bytes of the data in uncompressed form. Then follows the compressed data. The compression and decompression is done using Marc Lehmann’s LZF algorithm. It is mediocre in terms of size reduction, but very fast. For typical point clouds, the compressed data has 30 to 60 percent of the original size. Before compressing, the data is reordered to improve compression, from the standard array-of-structures layout to a structure-of-arrays layout. So for example a cloud with three points and fields x, y, z would be reordered from xyzxyzxyz to xxxyyyzzz.	以 <strong>binary_compressed</strong> 形式。主体（文件头之后的所有内容）以一个 32 位无符号二进制数开始，指定<em>压缩</em>形式数据的字节大小。接下来是另一个 32 位无符号二进制数，指定<em>未压缩</em>形式数据的字节大小。然后是压缩数据。压缩和解压缩使用 Marc Lehmann 的 LZF 算法完成。它在大小缩减方面表现一般，但速度非常快。对于典型的点云，压缩数据的大小是原始大小的 30% 到 60%。在压缩之前，数据会被重新排序以改善压缩效果，从标准的结构数组（array-of-structures）布局转换为数组结构（structure-of-arrays）布局。因此，例如具有三个点及字段 x、y、z 的点云会从 xyzxyzxyz 重新排序为 xxxyyyzzz。
+Storing point cloud data in both a simple ascii form with each point on a line, space or tab separated, without any other characters on it, as well as in a binary dump format, allows us to have the best of both worlds: simplicity and speed, depending on the underlying application. The ascii format allows users to open up point cloud files and plot them using standard software tools like gnuplot or manipulate them using tools like sed, awk, etc.	以简单的 ascii 形式（每行一个点，用空格或制表符分隔，不含其他字符）以及二进制转储格式存储点云数据，使我们能够兼得两者的优点：简单和速度，具体取决于底层应用。ascii 格式允许用户打开点云文件并使用 <cite>gnuplot</cite> 等标准软件工具绘制它们，或使用 <cite>sed</cite>、<cite>awk</cite> 等工具处理它们。
+Advantages over other file formats	相对于其他文件格式的优势
+Having PCD as (yet another) file format can be seen as PCL suffering from the not invented here syndrome. In reality, this is not the case, as none of the above mentioned file formats offers the flexibility and speed of PCD files. Some of the clearly stated advantages include:	将 PCD 作为（又一个）文件格式可能会被视为 PCL 患上了“<cite>非我发明（not invented here）</cite>”综合征。实际上并非如此，因为上述文件格式都无法提供 PCD 文件的灵活性和速度。明确列出的优势包括：
+the ability to store and process organized point cloud datasets – this is of extreme importance for real time applications, and research areas such as augmented reality, robotics, etc;	能够存储和处理组织化点云数据集——这对于实时应用以及增强现实、机器人学等研究领域极其重要；
+binary mmap/munmap data types are the fastest possible way of loading and saving data to disk.	二进制 <cite>mmap</cite>/<cite>munmap</cite> 数据类型是加载和保存数据到磁盘最快的方式。
+storing different data types (all primitives supported: char, short, int, float, double) allows the point cloud data to be flexible and efficient with respect to storage and processing. Invalid point dimensions are usually stored as NAN types.	存储不同的数据类型（支持所有基本类型：char、short、int、float、double）使点云数据在存储和处理方面灵活且高效。无效的点维度通常存储为 NAN 类型。
+n-D histograms for feature descriptors – very important for 3D perception/computer vision applications	用于特征描述子的 n 维直方图——对于 3D 感知/计算机视觉应用非常重要
+An additional advantage is that by controlling the file format, we can best adapt it to PCL, and thus obtain the highest performance with respect to PCL applications, rather than adapting a different file format to PCL as the native type and inducing additional delays through conversion functions.	另一个优势是，通过控制文件格式，我们可以最好地使其适应 PCL，从而在 PCL 应用程序方面获得最高性能，而不是将其他文件格式改编为 PCL 的原生类型并通过转换函数引入额外的延迟。
+Though PCD (Point Cloud Data) is the native file format in PCL, the pcl_io library should offer the possibility to save and load data in all the other aforementioned file formats too.	尽管 PCD（Point Cloud Data）是 PCL 中的<em>原生</em>文件格式，但 <cite>pcl_io</cite> 库也应提供以所有其他上述文件格式保存和加载数据的可能性。
+Example	示例
+A snippet of a PCD file is attached below. It is left to the reader to interpret the data and see what it means. :) Have fun!:	下面附有一个 PCD 文件的片段。留给读者自行解读数据并理解其含义。:) 祝玩得开心！
+© Copyright .	© 版权所有。

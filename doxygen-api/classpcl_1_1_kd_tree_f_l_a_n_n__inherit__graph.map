@@ -1,0 +1,7 @@
+<map id="pcl::KdTreeFLANN&lt; PointT, Dist &gt;" name="pcl::KdTreeFLANN&lt; PointT, Dist &gt;">
+<area shape="rect" id="Node000001" title="KdTreeFLANN is a generic type of 3D spatial locator using kD&#45;tree structures." alt="" coords="5,80,204,120"/>
+<area shape="rect" id="Node000003" href="$classpcl_1_1_kd_tree_f_l_a_n_n.html" title=" " alt="" coords="19,183,191,223"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,134,107,183,102,183,102,134"/>
+<area shape="rect" id="Node000002" href="$classpcl_1_1_kd_tree.html" title="KdTree represents the base spatial locator class for kd&#45;tree implementations." alt="" coords="23,5,187,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,44,107,80,102,80,102,44"/>
+</map>

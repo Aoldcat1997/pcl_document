@@ -1,0 +1,108 @@
+# vertical_sse.html 中文翻译
+__title__	面向 PCL2.0 的垂直 SSE — Point Cloud Library 1.15.1-dev 文档
+Vertical SSE for PCL2.0	面向 PCL2.0 的垂直 SSE
+Note	注意
+All code is available from https://kforge.ros.org/projects/mihelich/services/pcl_simd/.	所有代码可从 <a class="reference external" href="https://kforge.ros.org/projects/mihelich/services/pcl_simd/">https://kforge.ros.org/projects/mihelich/services/pcl_simd/</a> 获取。
+Representing point data	点数据的表示方式
+In PCL currently, points are stored with their fields interleaved. For the simplest PointXYZ type, this looks like:	目前，在 PCL 中，点是以其字段交错的方式存储的。对于最简单的 <a class="reference external" href="../doxygen-api/structpcl_1_1_point_x_y_z.html">PointXYZ</a> 类型，其布局如下：
+where _ denotes an extra padding float so that each point is 16-byte aligned. Operating on XYZ_ data efficiently often requires the use of horizontal SSE instructions, which perform computations using multiple elements of the same SSE register.	其中 <code class="docutils literal notranslate"><span class="pre">_</span></code> 表示一个额外的填充 <code class="docutils literal notranslate"><span class="pre">float</span></code>，使每个点按 16 字节对齐。要高效地处理 <code class="docutils literal notranslate"><span class="pre">XYZ_</span></code> 数据，通常需要使用<em>水平</em> SSE 指令，这类指令利用同一个 SSE 寄存器中的多个元素进行计算。
+This representation is also known as Array-of-Structures (AoS). PointXYZ is defined as a struct, and all fields for an individual point are stored together in memory.	这种表示也称为<em>结构体数组</em>（Array-of-Structures，AoS）。<code class="docutils literal notranslate"><span class="pre">PointXYZ</span></code> 被定义为一个结构体，单个点的所有字段一起存储在内存中。
+Instead a vertical representation, aka Structure-of-Arrays (SoA), can be used:	也可以改用<em>垂直</em>表示，即<em>数组结构体</em>（Structure-of-Arrays，SoA）：
+This layout fits traditional vertical SSE processing better. Most arithmetic SSE instructions are binary operations on corresponding elements of two SSE registers.	这种布局更适合传统的垂直 SSE 处理。大多数 SSE 算术指令都是对两个 SSE 寄存器中对应元素的二元运算。
+Why does PCL use AoS?	为什么 PCL 使用 AoS？
+PCL’s use of AoS, normally non-optimal, does have its logic. In PCL, frequently we wish to process only some (indexed / valid) subset of a point cloud. Besides dense processing of all points, we then have two other cases.	PCL 使用 AoS 虽然通常并非最优，但确有其道理。在 PCL 中，我们经常只希望处理点云的某个（按索引指定的 / 有效的）子集。除了对所有点进行稠密处理外，我们还有另外两种情况。
+Indexed subsets	索引子集
+PCL operators routinely provide a setIndices() method, ordering them to use only certain points identified by index. With the AoS representation, each individual point can be used in an SSE register via a simple aligned load. Indexed access therefore does not much complicate an SSE-optimized implementation.	PCL 算子通常会提供 <a class="reference external" href="../doxygen-api/classpcl_1_1_p_c_l_base.html#ab219359de6eb34c9d51e2e976dd1a0d1">setIndices()</a> 方法，指定它们仅使用由索引标识的某些点。在 AoS 表示下，每个单独的点都可以通过简单的对齐加载装入 SSE 寄存器。因此，索引访问并不会使 SSE 优化的实现过于复杂。
+Vertical SSE (in the dense case) processes four adjacent points simultaneously, and indexed access breaks the adjacency requirement. Instead of an aligned load, the implementation must “gather” the data for the next four indexed points (spread out in memory).	垂直 SSE（在稠密情况下）同时处理四个相邻的点，而索引访问破坏了相邻性要求。实现不能再使用对齐加载，而必须“聚集”接下来四个带索引的点（在内存中分散）的数据。
+Organized point clouds	有序点云
+PCL permits point clouds with missing data. For imager-based 3D sensors, this allows point clouds to retain their 2D structure, making it trivial to identify nearby points. Invalid points have each field set to NaN, so that it is clear when invalid data is accidentally used in a computation.	PCL 允许存在缺失数据的点云。对于基于成像的 3D 传感器，这使点云能够保留其 2D 结构，从而很容易识别邻近的点。无效点的每个字段都设为 NaN，这样一旦在计算中意外使用了无效数据就能清楚地发现。
+Handling invalid points in PCL (with AoS) is again rather simple. For each point, check if X is NaN; if so, ignore it.	在 PCL 中（使用 AoS 时）处理无效点也相当简单。对每个点，检查 <code class="docutils literal notranslate"><span class="pre">X</span></code> 是否为 NaN；若是，则忽略它。
+The SoA situation is much more complicated. Since we operate on four points at a time, we have to check if any of the four points are invalid. If so, it becomes very tricky to use SSE at all without destroying our result. Masking tricks are possible, but imply some overhead over the simple dense code.	SoA 的情况要复杂得多。由于我们一次操作四个点，必须检查这四个点中是否有无效点。如果有，要在不破坏计算结果的前提下使用 SSE 就变得非常棘手。掩码技巧是可行的，但相比简单的稠密代码会带来一些额外开销。
+Horizontal or vertical?	水平还是垂直？
+Both representations have pros and cons.	两种表示各有优缺点。
+Horizontal	<strong>水平</strong>
+Pros	优点
+More intuitive, easier to write code for	更直观，更易于编写代码
+Handling indexed subsets is simple - can still use aligned loads	处理索引子集很简单 —— 仍可使用对齐加载
+Handling NaNs also simple	处理 NaN 也很简单
+Cons	缺点
+Clearly slower at dense processing	稠密处理时明显较慢
+Waste space and computation on padding elements	在填充元素上浪费空间和计算
+Vertical	<strong>垂直</strong>
+Clearly faster at dense processing	稠密处理时明显更快
+No wasted space - only 3/4 as many loads required	没有空间浪费 —— 只需 3/4 的加载次数
+No wasted computation	没有多余计算
+May have less loop overhead, since you process 4 points per iteration instead of 1	循环开销可能更小，因为每次迭代处理 4 个点而不是 1 个
+Less intuitive	不够直观
+Indexed subsets require gathering data for non-adjacent points	索引子集需要聚集非相邻点的数据
+Handling NaNs is complicated	处理 NaN 较复杂
+Data structures	数据结构
+For benchmarking, we define two very simple point cloud representations:	为了进行基准测试，我们定义了两个非常简单的点云表示：
+Computations considered	所考虑的计算
+We benchmark two basic operations:	我们对两种基本操作进行基准测试：
+Compute the dot product of every point in a cloud with a given point	计算点云中每个点与给定点的点积
+Compute the centroid of a point cloud	计算点云的质心
+For both operations, we implemented several versions covering the space of:	对这两种操作，我们实现了若干版本，涵盖以下组合：
+Horizontal (AoS) or vertical (SoA)	水平（AoS）或垂直（SoA）
+Dense or indexed	稠密或索引
+SSE instruction set	SSE 指令集
+Representative examples are listed below.	下面列出具有代表性的示例。
+Dot product	点积
+Vertical (SoA), SSE2-optimized:	垂直（SoA），SSE2 优化：
+Horizontal (AoS), SSE4.1-optimized (with horizontal DPPS instruction):	水平（AoS），SSE4.1 优化（使用水平 DPPS 指令）：
+Centroid	质心
+Horizontal (AoS), SSE2-optimized:	水平（AoS），SSE2 优化：
+Indexed	索引
+When using point indices, the vertical implementation can no longer use aligned loads. Instead it’s best to use the _mm_set_ps intrinsic to gather the next four points.	使用点索引时，垂直实现不能再使用对齐加载。此时最好使用 <code class="docutils literal notranslate"><span class="pre">_mm_set_ps</span></code> 内建函数来聚集接下来的四个点。
+Vertical (SoA) dot product, SSE2-optimized:	垂直（SoA）点积，SSE2 优化：
+Benchmarks (random data)	基准测试（随机数据）
+The test point cloud is randomly generated, 640x480, dense. Each operation is repeated 1000 times.	测试点云随机生成，大小为 640x480，稠密。每种操作重复 1000 次。
+For indexed tests, the indices list every 4th point. More random index patterns would change execution time by affecting caching and prefetching, but I’d expect such effects to be similar for horizontal and vertical code.	在索引测试中，索引列出每第 4 个点。更随机的索引模式会通过影响缓存和预取而改变执行时间，但我预计这种影响对水平和垂直代码是相似的。
+“Scalar” code uses no vector instructions, otherwise the instruction set is listed. A trailing u# means the code was unrolled by factor #.	“标量”（Scalar）代码不使用向量指令，否则会列出所用的指令集。末尾的 u# 表示代码被展开 # 倍。
+Dense	稠密
+The vertical SSE2 code is the clear winner, more than twice as fast as horizontal code even with the special horizontal dot product from SSE4.1.	垂直 SSE2 代码是明显的赢家，即使使用 SSE4.1 专用的水平点积指令，其速度仍是水平代码的两倍以上。
+On the first i7 I used, horizontal SSE4.1 was actually the slowest implementation. Unrolling it x4 helped significantly, although it was still much worse than vertical SSE2. I attributed this to the very high latency of the DPPS instruction; it takes 11 cycles before the result can be stored. Unrolling helps hide the latency by providing more computation to do during that time. I don’t know why the results from my office i7 (shown above) are so different.	在我使用的第一台 i7 上，水平 SSE4.1 实际上是最<em>慢</em>的实现。将其展开 4 倍有显著帮助，尽管仍远逊于垂直 SSE2。我认为这归因于 DPPS 指令的延迟非常高；需要 11 个周期才能存储结果。展开能在那段时间里提供更多计算，从而帮助隐藏延迟。我不明白为什么我办公室那台 i7（如上所示）的结果如此不同。
+SSE optimization actually gives meager benefits in both the horizontal and vertical cases. However vertical SSE2 is still the winner.	实际上，在水平和垂直两种情况下，SSE 优化带来的收益都很有限。不过垂直 SSE2 仍然是胜出者。
+The story for centroid is similar; vertical SSE2 is fastest, significantly so for dense data.	质心的情况类似；垂直 SSE2 最快，对稠密数据尤为明显。
+Vertical SSE for organized point clouds	面向有序点云的垂直 SSE
+We still need a way to effectively use vertical SSE for organized point clouds (containing NaNs). A promising approach is to compute a run-length encoding (RLE) of the valid points as a preprocessing step. The data structure is very simple:	我们仍然需要一种方法，对有序点云（包含 NaN）有效地使用垂直 SSE。一种有前景的做法是在预处理阶段计算有效点的<em>游程编码</em>（run-length encoding，RLE）。该数据结构非常简单：
+The RLE counts the length of alternating runs of valid and invalid points. Once computed, it allows us to process only valid points without explicitly checking each one for NaNs. In fact, operations become O(#valid points) instead of O(#total points), which can itself be a win if many points are invalid.	RLE 统计有效点和无效点交替游程的长度。一旦计算完成，它就能让我们只处理有效点，而无需显式检查每个点是否为 NaN。实际上，操作复杂度变为 <code class="docutils literal notranslate"><span class="pre">O(#valid</span> <span class="pre">points)</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">O(#total</span> <span class="pre">points)</span></code>，如果存在大量无效点，这本身就是一种优势。
+In real scenes, valid points are clustered together (into objects), so valid (and invalid) runs should be lengthy on average. A long run of valid points can be split into <4 beginning points, <4 final points, and a run of aligned, valid point data which can be safely processed with vertical SSE.	在真实场景中，有效点聚集在一起（形成物体），因此有效（和无效）游程平均而言应该较长。一段较长的有效点游程可以拆分为少于 4 个开头的点、少于 4 个末尾的点，以及一段对齐的有效点数据，后者可以安全地用垂直 SSE 处理。
+Abstracting point iteration	抽象点迭代
+We are still left with three distinct cases for processing point clouds, requiring different methods of iterating over point data:	处理点云仍然存在三种不同的情况，需要以不同的方式迭代点数据：
+Dense (no NaNs)	稠密（无 NaN）
+Organized (contains NaNs)	有序（包含 NaN）
+Writing and maintaining three copies of each PCL algorithm is a huge burden. The RLE for organized data in particular imposes a relatively complicated iteration method. Ideally we should be able to write the computational core of an algorithm only once, and have it work efficiently in each of the three cases.	为每个 PCL 算法编写并维护三份副本是巨大的负担。尤其是有序数据所需的 RLE 带来了相对复杂的迭代方式。理想情况下，我们应该只编写一次算法的计算核心，并让它在这三种情况下都能高效工作。
+Currently PCL does not meet this goal. In fact, core algorithms tend to have four near-identical implementations:	目前 PCL 尚未达到这一目标。事实上，核心算法往往有四个几乎相同的实现：
+Dense indexed	稠密索引
+Organized	有序
+Organized indexed	有序索引
+I think it’s unnecessary to distinguish between “dense indexed” and “organized indexed”, if we require that indices point to valid data.	我认为，如果要求索引都指向有效数据，就没有必要区分“稠密索引”和“有序索引”。
+Writing algorithms as computational kernels	将算法编写为计算内核
+As an experiment, I rewrote the vertical centroid as a kernel class. This implements only the computation, without worrying about the memory layout of the whole cloud:	作为实验，我将垂直质心重写为一个<em>内核</em>类。它只实现计算，而不关心整个点云的内存布局：
+Kernel applicators	内核应用器
+We can then define applicator functions that apply a kernel to a particular case of point cloud. The dense version simply uses aligned loads:	然后我们可以定义<em>应用器</em>函数，将内核应用于特定情况的点云。稠密版本只需使用对齐加载：
+The indexed version performs the necessary data gathering:	索引版本执行必要的数据聚集：
+The organized version is most complicated, and uses the RLE to vectorize as much of the computation as possible:	有序版本最为复杂，它使用 RLE 尽可能多地将计算向量化：
+The kernel + applicator combinations for the dense and indexed cases were added to the centroid benchmark for random point data, and show identical performance to the hand-written vertical SSE2 code.	针对稠密和索引情况的“内核 + 应用器”组合已被加入随机点数据的质心基准测试，其性能与手写的垂直 SSE2 代码相同。
+The above code is written with simplicity in mind. The biggest improvement would be to combine the scalar and SSE operator() (...) functions; this could possibly be achieved by using Eigen::Array as an SSE backend (similar to how Eigen::Matrix maps are currently used), something like:	上述代码以简洁为出发点编写。最大的改进空间是将标量版和 SSE 版的 <code class="docutils literal notranslate"><span class="pre">operator()</span> <span class="pre">(...)</span></code> 函数合并；这或许可以通过使用 <code class="docutils literal notranslate"><span class="pre">Eigen::Array</span></code> 作为 SSE 后端来实现（类似于目前使用 <code class="docutils literal notranslate"><span class="pre">Eigen::Matrix</span></code> 映射的方式），大致如下：
+Benchmarks (real point clouds)	基准测试（真实点云）
+Finally, we compare CentroidKernel + applicator to pcl::compute3DCentroid() for several real organized (and one dense) point clouds.	最后，我们在若干个真实的有关序点云（以及一个稠密点云）上比较 <code class="docutils literal notranslate"><span class="pre">CentroidKernel</span></code> + 应用器与 <code class="docutils literal notranslate"><span class="pre">pcl::compute3DCentroid()</span></code>。
+The point clouds used are:	使用的点云包括：
+capture000X.pcd	<a class="reference external" href="https://github.com/PointCloudLibrary/data/tree/master/tutorials/pairwise">capture000X.pcd</a>
+table_scene_mug_stereo_textured.pcd	<a class="reference external" href="https://github.com/PointCloudLibrary/data/blob/master/tutorials/table_scene_lms400.pcd?raw=true">table_scene_mug_stereo_textured.pcd</a>
+table_scene_lms400.pcd	<a class="reference external" href="https://github.com/PointCloudLibrary/data/blob/master/tutorials/table_scene_lms400.pcd?raw=true">table_scene_lms400.pcd</a>
+capture0001.pcd (organized, 640x480, 57553 NaNs):	<code class="docutils literal notranslate"><span class="pre">capture0001.pcd</span></code>（有序，640x480，57553 个 NaN）：
+capture0002.pcd (organized, 640x480, 57269 NaNs):	<code class="docutils literal notranslate"><span class="pre">capture0002.pcd</span></code>（有序，640x480，57269 个 NaN）：
+Even if you include the RLE computation time (which could be amortized over several operations, and perhaps optimized) in the total, the vertical kernel beats the current PCL implementation. Discounting RLE, it’s more than 5x faster.	即使把 RLE 的计算时间（它可以在多次操作间分摊，或许还能进一步优化）计入总时间，垂直内核仍优于当前的 PCL 实现。不计 RLE 的话，速度提升超过 5 倍。
+table_scene_mug_stereo_textured.pcd (organized, 640x480, 97920 NaNs):	<code class="docutils literal notranslate"><span class="pre">table_scene_mug_stereo_textured.pcd</span></code>（有序，640x480，97920 个 NaN）：
+The very poor performance of PCL on the mug scene is a mystery to me. Perhaps the larger number of NaNs has an effect?	PCL 在马克杯场景上的表现非常差，这对我来说是个谜。也许是 NaN 数量较多所致？
+table_scene_lms400.pcd (dense, 460400 pts):	<code class="docutils literal notranslate"><span class="pre">table_scene_lms400.pcd</span></code>（稠密，460400 个点）：
+Conclusions	结论
+For the simple operations considered here, vertical SSE is a huge win. In the best case, this suggests that much of PCL could get at least a 3x speedup by switching to the more SSE-friendly memory layout.	对于这里考虑的简单操作，垂直 SSE 带来了巨大收益。在最理想的情况下，这意味着 PCL 的大部分代码只要改用对 SSE 更友好的内存布局，就能获得至少 3 倍的速度提升。
+Vertical SSE presents some complications in usage and implementation for PCL, but good solutions (RLE, kernel abstraction) are possible.	垂直 SSE 在 PCL 的使用和实现上会带来一些复杂问题，但存在良好的解决方案（RLE、内核抽象）。
+Looking at instruction sets, vertical SSE is especially advantageous both on older and very new processors. On older processors, because it makes excellent use of SSE2 instructions, whereas horizontal SSE may require horizontal instructions (introduced in SSE3 and later) for good performance. On new processors, because the latest AVX extensions expand SSE register to 256 bits, allowing 8 floating point operations at a time instead of 4. The vertical SSE techniques shown here trivially extend to AVX, and future instruction sets will likely expand SSE registers even further. The upcoming AVX2 extensions add dedicated gather instructions, which should improve performance with indices.	从指令集的角度看，垂直 SSE 在较旧和很新的处理器上都具有优势。在较旧的处理器上，因为它能出色地利用 SSE2 指令，而水平 SSE 可能需要水平指令（自 SSE3 起引入）才能获得良好性能。在较新的处理器上，因为最新的 AVX 扩展将 SSE 寄存器扩展到 256 位，一次可执行 8 个浮点运算而不是 4 个。这里展示的垂直 SSE 技术可以轻松扩展到 AVX，而未来的指令集很可能会进一步扩展 SSE 寄存器。即将推出的 AVX2 扩展增加了专用的<em>聚集</em>指令，应能改善带索引时的性能。
+Remaining questions	遗留问题
+Are there PCL algorithms that aren’t easily implementable in the proposed kernel style?	是否存在难以用所提出的内核风格实现的 PCL 算法？
+How to handle nearest neighbor searches? These may be hard to vectorize.	如何处理最近邻搜索？这些可能难以向量化。
+© Copyright .	© 版权所有。

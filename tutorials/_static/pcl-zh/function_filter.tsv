@@ -1,0 +1,18 @@
+# function_filter.html 中文翻译
+__title__	使用自定义非破坏性条件去除离群点 — Point Cloud Library 1.15.1-dev 文档
+Removing outliers using a custom non-destructive condition	使用自定义非破坏性条件去除离群点
+This document demonstrates how to use the FunctionFilter class to remove points from a PointCloud that do not satisfy a custom criteria. This is a cleaner and faster approach compared to ConditionalRemoval filter or a custom Condition class.	本文档演示如何使用 FunctionFilter 类从 PointCloud 中移除不满足自定义条件的点。与 ConditionalRemoval 滤波器或<a class="reference external" href="https://cpp-optimizations.netlify.app/pcl_filter/">自定义 Condition 类</a>相比，这种方法更简洁、更快速。
+Note	注意
+Advanced users can use the FunctorFilter class that can provide a small but measurable speedup when used with a lambda.	高级用户可以使用 FunctorFilter 类，与 <a class="reference external" href="https://en.cppreference.com/w/cpp/language/lambda">lambda</a> 一起使用时，它能够带来少量但可观的加速。
+The code	代码
+First, create a file, let’s say, sphere_removal.cpp in you favorite editor, and place the following inside it:	首先，在你常用的编辑器中创建一个文件，例如命名为 sphere_removal.cpp，并将以下内容放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段分析代码。
+In the following lines, we define the PointCloud structures, fill in the input cloud, and display its content to screen.	在以下几行中，我们定义 PointCloud 结构，填充输入点云，并将其内容显示到屏幕上。
+Then, we create the condition which a given point must satisfy so that it remains in our PointCloud. To do this we create a std::function which accepts a PointCloud by const reference and an index, and returns true only if the point lies inside a sphere. This is then used to build the filter	然后，我们创建给定点必须满足才能保留在 PointCloud 中的条件。为此，我们创建一个 <cite>std::function</cite>，它通过 const 引用接受一个 PointCloud 和一个索引，并且仅当该点位于球体内时返回 true。然后使用它来构建滤波器
+This last bit of code just applies the filter to our original PointCloud, and removes all of the points that do not satisfy the conditions we specified. Then it outputs all of the points remaining in the PointCloud.	最后这段代码只是将滤波器应用于原始 PointCloud，并移除所有不满足我们所指定条件的点。然后输出 PointCloud 中剩余的所有点。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have compiled the executable, you can run it. Simply do:	编译生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

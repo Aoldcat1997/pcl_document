@@ -1,0 +1,6 @@
+# classpcl_1_1octree_1_1_octree_container_point_indices.html 中文翻译（页面专属条目）
+Equal comparison operator.	相等比较运算符。
+Inequal comparison operator.	不等比较运算符。
+Empty getPointIndex implementation as this leaf node does not store any point indices.	空的 getPointIndex 实现，因为该叶节点不保存任何点索引。
+Implements pcl::octree::OctreeContainerBase.	实现 <a class="el" href="classpcl_1_1octree_1_1_octree_container_base.html#a7220e2906c1000b73c77005d922637d1">pcl::octree::OctreeContainerBase</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

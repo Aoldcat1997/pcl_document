@@ -1,0 +1,19 @@
+# minimal_example.html 中文翻译
+__title__	如何构建最小示例 — Point Cloud Library 1.15.1-dev 文档
+How to build a minimal example	如何构建最小示例
+First of all make a backup of your current state or start a new project for the minimal example. Than there are basically two ways: strip down your program or start from scratch.	首先，备份当前状态，或为最小示例启动一个新项目。然后基本上有两种方法：精简你的程序或从头开始。
+Method 1: Strip down your program	方法 1：精简你的程序
+This method has the advantage that you start with your actual problem and you can test all the time if you are on the right track. First make sure that the program actually compiles without the problematic code by commenting it. Then start removing unneeded code until the bare minimum and make sure that it’s still showing the error by compiling it with and without the problematic line (make sure it still emits the same error message).	这种方法的好处是你从实际的问题开始，并且可以随时测试自己是否走在正确的道路上。首先通过注释问题代码，确保程序在没有问题代码的情况下确实可以编译。然后开始删除不需要的代码，直到只剩最小代码，并确保在包含和不包含问题行的情况下编译时仍显示该错误（确保它仍然发出相同的错误消息）。
+Method 2: Start from scratch	方法 2：从头开始
+If your program is to big to strip it down, it’s maybe easier to start from scratch by building a small project that only includes the problematic code. Again make sure that it actually compiles without the erroneous code and emits the same error with it.	如果你的程序太大而无法精简，那么从头开始构建一个只包含问题代码的小项目可能更容易。同样，确保它在没有错误代码时确实可以编译，并在包含错误代码时发出相同的错误。
+How to deal with input data (e.g. point clouds)	如何处理输入数据（例如点云）
+If you fear that your problem is connected to the input data (either if you have a problem with pcl/io or the error depends on the input data) you should include the input with your minimal example. If the file is to big and a stripped down version doesn’t work, you should upload it somewhere and only provide a link to the data. If you can’t include the data or don’t know a way to provide it, add a remark to your mail and we will contact you to find a solution.	如果你担心问题与输入数据有关（要么是 pcl/io 有问题，要么是错误取决于输入数据），你应该将输入包含在最小示例中。如果文件太大且精简版本不起作用，你应将其上传到某处，并仅提供数据的链接。如果你无法包含数据或不知道如何提供，请在邮件中添加备注，我们将与你联系以寻找解决方案。
+If the input data is not so important it is best to generate fake data:	如果输入数据不是那么重要，最好生成伪造数据：
+I’m linking against other libraries, what to do?	我链接了其他库，该怎么办？
+Normally other libraries should not interfere, so try to build a minimal example using PCL (and it’s dependencies) first. If your problems is gone without the other library please make sure that it’s not actually a problem with one of the other libraries and add a comment in your minimal example.	通常其他库不应该干扰，所以先尝试仅使用 PCL（及其依赖项）构建最小示例。如果去掉其他库后你的问题消失了，请确保它实际上不是其他某个库的问题，并在最小示例中添加注释。
+Final Make	最终的 Make
+Please put only one error into the minimal example as well as include all necessary files to build it.	请在最小示例中只放入一个错误，并包含构建它所需的所有文件。
+References	参考资料
+Latex minimal example	<a class="reference external" href="http://www.minimalbeispiel.de/mini-en.html">LaTeX 最小示例</a>
+How to Report Bugs Effectively	<a class="reference external" href="http://www.chiark.greenend.org.uk/~sgtatham/bugs.html">如何有效地报告错误</a>
+© Copyright .	© 版权所有。

@@ -1,0 +1,23 @@
+# classpcl_1_1cuda_1_1_multi_random_sample_consensus.html 中文翻译（页面专属条目）
+Compute the actual model and find the inliers.	计算实际模型并查找内点。
+Return the model coefficients of the best model found so far.	返回目前找到的最佳模型的模型系数。
+Constructor for base SAC.	基类 SAC 的构造函数。
+Destructor for base SAC.	基类 SAC 的析构函数。
+Set the distance to model threshold.	设置到模型的距离阈值。
+Get the distance to model threshold, as set by the user.	获取用户设置的到模型的距离阈值。
+Set the maximum number of iterations.	设置最大迭代次数。
+Get the maximum number of iterations, as set by the user.	获取用户设置的最大迭代次数。
+Set the desired probability of choosing at least one sample free from outliers.	设置期望至少选到一个不含外点样本的概率。
+Obtain the probability of choosing at least one sample free from outliers, as set by the user.	获取用户设置的至少选到一个不含外点样本的概率。
+Return the best model found so far.	返回目前找到的最佳模型。
+Return the best set of inliers found so far for this model.	返回该模型目前找到的最佳内点集合。
+The model found after the last computeModel () as point cloud indices.	上次 computeModel() 后找到的模型（以点云索引表示）。
+The coefficients of our model computed directly from the model found.	由所找到模型直接计算得到的模型系数。
+Desired probability of choosing at least one sample free from outliers.	期望至少选到一个不含外点样本的概率。
+Total number of internal loop iterations that we've done so far.	目前已完成的内层循环迭代总数。
+Distance to model threshold.	到模型的距离阈值。
+Maximum number of iterations before giving up.	放弃前的最大迭代次数。
+a Sample Consensus model	采样一致性模型
+distance to model threshold	到模型的距离阈值
+enable/disable on-screen debug information and set the verbosity level	启用/禁用屏幕上的调试信息并设置详细级别
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

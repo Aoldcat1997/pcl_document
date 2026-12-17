@@ -1,0 +1,18 @@
+# c_cache.html 中文翻译
+__title__	使用 CCache 加速编译 — Point Cloud Library 1.15.1-dev 文档
+Using CCache to speed up compilation	使用 CCache 加速编译
+CCache is nothing more than a cache for your compiler. ccache is usually very easy to install. Here’s an example for Ubuntu systems:	<a class="reference external" href="http://ccache.samba.org/">CCache</a> 不过是编译器的缓存。ccache 通常很容易安装。以下是 Ubuntu 系统上的示例：
+ccache will cache previous compilations, detect when the same compilation is being done again, and reuse its cache instead of recompiling the source code again. This can speed up your compilation by many orders of magnitude, especially in those situations where your file timestamps change, and make is triggering a recompile.	<code class="docutils literal notranslate"><span class="pre">ccache</span></code> 会缓存先前的编译，检测何时再次执行相同的编译，并复用其缓存，而不是重新编译源代码。这可以将编译速度提升若干个数量级，特别是在文件时间戳变化导致 <code class="docutils literal notranslate"><span class="pre">make</span></code> 触发重新编译的情况下。
+To enable ccache, simply add ‘/usr/lib/ccache’ to the beginning of your PATH. This directory contains symlinks to ccache, and ccache is smart enough to look at the name of the calling executable to determine which real executable to run. I.e. there is a symlink from ‘/usr/lib/ccache/g++’ to just ‘ccache’, but it actually runs the equivalent of ‘ccache g++’.	要启用 ccache，只需将 ‘/usr/lib/ccache’ 添加到 PATH 的开头。该目录包含指向 ccache 的符号链接，ccache 足够智能，会查看调用可执行文件的名称来确定要运行的真实可执行文件。也就是说，有一个从 ‘/usr/lib/ccache/g++’ 指向 ‘ccache’ 的符号链接，但它实际执行的是 ‘ccache g++’ 的等效命令。
+Using colorgcc to colorize output	使用 colorgcc 为输出着色
+colorgcc is a colorizer for the output of GCC, and allows you to better interpret the compiler warnings/errors.	<a class="reference external" href="https://github.com/johannes/colorgcc">colorgcc</a> 是一个为 GCC 输出着色的工具，可让你更好地解读编译器的警告/错误。
+To enable both colorgcc and ccache, perform the following steps:	要同时启用 colorgcc 和 ccache，请执行以下步骤：
+Install colorgcc on an Ubuntu system with	在 Ubuntu 系统上使用以下命令安装 <code class="docutils literal notranslate"><span class="pre">colorgcc</span></code>：
+To enable colorgcc, perform the following steps:	要启用 colorgcc，请执行以下步骤：
+edit the $HOME/.colorgccrc file, search for the following lines:	编辑 $HOME/.colorgccrc 文件，查找以下行：
+and replace them with:	并将它们替换为：
+create a $HOME/bin or $HOME/sbin directory, and create the following softlinks in it	创建 $HOME/bin 或 $HOME/sbin 目录，并在其中创建以下软链接
+make sure that $HOME/bin or $HOME/sbin is the first directory in your $PATH, e.g.:	确保 $HOME/bin 或 $HOME/sbin 是 $PATH 中的第一个目录，例如：
+or:	或：
+depending on where you stored the colorgcc softlinks, so that when cc/gcc/g++/c++ is invoked the freshly created softlinks get activated first and not the global /usr/bin/{cc,gcc,g++,c++}.	（取决于你存放 <code class="docutils literal notranslate"><span class="pre">colorgcc</span></code> 软链接的位置），以便在调用 cc/gcc/g++/c++ 时，先激活新建的软链接，而不是全局的 /usr/bin/{cc,gcc,g++,c++}。
+© Copyright .	© 版权所有。

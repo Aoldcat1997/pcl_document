@@ -1,0 +1,25 @@
+# pairwise_incremental_registration.html 中文翻译
+__title__	如何逐步配准成对的点云 — Point Cloud Library 1.15.1-dev 文档
+How to incrementally register pairs of clouds	如何逐步配准成对的点云
+This document demonstrates using the Iterative Closest Point algorithm in order to incrementally register a series of point clouds two by two.	本教程演示如何使用迭代最近点（Iterative Closest Point）算法，逐步对一系列点云两两进行配准。
+The code	代码
+The explanation	代码解析
+Declarations	声明
+These are the header files that contain the definitions for all of the classes which we will use.	这些是头文件，包含我们将要使用的所有类的定义。
+Creates global variables for visualization purpose	为可视化目的创建全局变量
+Declare a convenient structure that allow us to handle clouds as couple [points - filename]	声明一个便利的结构体，使我们能够将点云作为 [点 - 文件名] 对来处理
+Define a new point representation (see Adding your own custom PointT type for more on the subject)	定义一种新的点表示形式（关于此主题的更多内容，请参阅 <a class="reference internal" href="adding_custom_ptype.html#adding-custom-ptype"><span class="std std-ref">添加自定义 PointT 类型</span></a>）
+Registering functions	配准函数
+Let’s see how are our functions organized.	让我们来看看函数是如何组织的。
+We now arrive to the actual pair registration.	现在我们进入实际的成对配准。
+And is manually iterated (30 times in our case):	并手动迭代（在我们的例子中为 30 次）：
+During each iteration, we keep track of and accumulate the transformations returned by the ICP:	在每次迭代中，我们跟踪并累加 ICP 返回的变换：
+Compiling and running the program	编译并运行程序
+Create a file named pairwise_incremental_registration.cpp and paste the full code in it.	创建一个名为 pairwise_incremental_registration.cpp 的文件，并将完整代码粘贴进去。
+Create CMakeLists.txt file and add the following line in it:	创建一个 CMakeLists.txt 文件，并在其中添加以下代码行：
+Copy the files from github.com/PointCloudLibrary/data/tree/master/tutorials/pairwise in your working folder.	将文件从 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/pairwise/">github.com/PointCloudLibrary/data/tree/master/tutorials/pairwise</a> 复制到你的工作文件夹中。
+After you have made the executable (cmake ., make), you can run it. Simply do:	生成可执行文件后（cmake ., make），即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+Visualize the final results by running:	运行以下命令查看最终结果：
+NOTE: if you only see a black screen in your viewer, try adjusting the camera position with your mouse. This may happen with the sample PCD files of this tutorial.	注意：如果你在查看器中只看到黑屏，请尝试用鼠标调整相机位置。本教程的示例 PCD 文件可能会出现这种情况。
+© Copyright .	© 版权所有。

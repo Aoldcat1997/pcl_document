@@ -1,0 +1,28 @@
+# octree.html 中文翻译
+__title__	基于八叉树的空间划分与搜索操作 — Point Cloud Library 1.15.1-dev 文档
+Spatial Partitioning and Search Operations with Octrees	基于八叉树的空间划分与搜索操作
+An octree is a tree-based data structure for managing sparse 3-D data. Each internal node has exactly eight children. In this tutorial we will learn how to use the octree for spatial partitioning and neighbor search within pointcloud data. Particularly, we explain how to perform a “Neighbors within Voxel Search”, the “K Nearest Neighbor Search” and “Neighbors within Radius Search”.	八叉树是一种用于管理稀疏 3-D 数据的树形数据结构。每个内部节点恰好有八个子节点。在本教程中，我们将学习如何使用八叉树在点云数据中进行空间划分和邻域搜索。特别是，我们将解释如何执行“体素内邻域搜索”、“K 最近邻搜索”和“半径内邻域搜索”。
+The code:	代码：
+First, create a file, let’s say, octree_search.cpp and place the following inside it:	首先，创建一个文件，比如 <code class="docutils literal notranslate"><span class="pre">octree_search.cpp</span></code>，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s explain the code in detail.	现在，让我们详细解释代码。
+We first define and instantiate a shared PointCloud structure and fill it with random points.	我们首先定义并实例化一个共享的 PointCloud 结构，并用随机点填充它。
+Then we create an octree instance which is initialized with its resolution. This octree keeps a vector of point indices within its leaf nodes. The resolution parameter describes the length of the smallest voxels at lowest octree level. The depth of the octree is therefore a function of the resolution as well as the spatial dimension of the pointcloud. If a bounding box of the pointcloud is know, it should be assigned to the octree by using the defineBoundingBox method. Then we assign a pointer to the PointCloud and add all points to the octree.	然后我们创建一个八叉树实例，并用其分辨率初始化它。该八叉树在其叶节点中保存一个点索引向量。分辨率参数描述了最低八叉树层级上最小体素的边长。因此，八叉树的深度是分辨率以及点云空间维度的函数。如果点云的包围盒已知，应使用 defineBoundingBox 方法将其指定给八叉树。然后我们将指向 PointCloud 的指针赋值给它，并将所有点添加到八叉树中。
+Once the PointCloud is associated with an octree, we can perform search operations. The first search method used here is “Neighbors within Voxel Search”. It assigns the search point to the corresponding leaf node voxel and returns a vector of point indices. These indices relate to points which fall within the same voxel. The distance between the search point and the search result depend therefore on the resolution parameter of the octree.	一旦将 PointCloud 与八叉树关联，我们就可以执行搜索操作。这里使用的第一个搜索方法是“体素内邻域搜索”。它将搜索点分配给对应的叶节点体素，并返回一个点索引向量。这些索引对应于落在同一体素内的点。因此，搜索点与搜索结果之间的距离取决于八叉树的分辨率参数。
+Next, a K nearest neighbor search is demonstrated. In this example, K is set to 10. The “K Nearest Neighbor Search” method writes the search results into two separate vectors. The first one, pointIdxNKNSearch, will contain the search result (indices referring to the associated PointCloud data set). The second vector holds corresponding squared distances between the search point and the nearest neighbors.	接下来演示 K 最近邻搜索。在本示例中，K 设置为 10。“K 最近邻搜索”方法将搜索结果写入两个独立的向量。第一个 pointIdxNKNSearch 将包含搜索结果（指向关联 PointCloud 数据集的索引）。第二个向量保存搜索点与最近邻之间相应的平方距离。
+The “Neighbors within Radius Search” works very similar to the “K Nearest Neighbor Search”. Its search results are written to two separate vectors describing point indices and squares search point distances.	“半径内邻域搜索”的工作方式与“K 最近邻搜索”非常相似。其搜索结果被写入两个独立的向量，分别描述点索引和搜索点到点的平方距离。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+Additional Details	其他细节
+Several octree types are provided by the PCL octree component. They basically differ by their individual leaf node characteristics.	PCL octree 组件提供了几种八叉树类型。它们的主要区别在于各自叶节点的特性。
+OctreePointCloudPointVector (equal to OctreePointCloud): This octree can hold a list of point indices at each leaf node.	OctreePointCloudPointVector（等同于 OctreePointCloud）：这种八叉树可以在每个叶节点保存一个点索引列表。
+OctreePointCloudSinglePoint: This octree class hold only a single point indices at each leaf node. Only the most recent point index that is assigned to the leaf node is stored.	OctreePointCloudSinglePoint：这种八叉树类在每个叶节点只保存一个点索引。仅存储分配给该叶节点的最近的点索引。
+OctreePointCloudOccupancy: This octree does not store any point information at its leaf nodes. It can be used for spatial occupancy checks.	OctreePointCloudOccupancy：这种八叉树不在叶节点存储任何点信息。它可用于空间占用检查。
+OctreePointCloudDensity: This octree counts the amount of points within each leaf node voxel. It allows for spatial density queries.	OctreePointCloudDensity：这种八叉树统计每个叶节点体素内的点数。它允许进行空间密度查询。
+If octrees needs to be created at high rate, please have a look at the octree double buffering implementation ( Octree2BufBase class ). This class keeps two parallel octree structures in the memory at the same time. In addition to search operations, this also enables spatial change detection. Furthermore, an advanced memory management reduces memory allocation and deallocation operations during the octree building process. The double buffering octree implementation can be assigned to all OctreePointCloud classes via the template argument “OctreeT”.	如果需要以高速率创建八叉树，请查看八叉树双缓冲实现（Octree2BufBase 类）。该类在内存中同时保存两个并行的八叉树结构。除搜索操作外，这还使空间变化检测成为可能。此外，高级内存管理减少了八叉树构建过程中的内存分配和释放操作。双缓冲八叉树实现可以通过模板参数 “OctreeT” 指定给所有 OctreePointCloud 类。
+All octrees support serialization and deserialization of the octree structure and the octree data content.	所有八叉树都支持八叉树结构和八叉树数据内容的序列化与反序列化。
+Conclusion	结论
+The PCL octree implementation is a powerful tools for spatial partitioning and search operation.	PCL 的八叉树实现是进行空间划分和搜索操作的强大工具。
+© Copyright .	© 版权所有。

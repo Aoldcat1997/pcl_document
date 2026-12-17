@@ -1,0 +1,6 @@
+# classpcl_1_1io_1_1_point_cloud_image_extractor_from_z_field.html 中文翻译（页面专属条目）
+Obtain the image from the given cloud.	从给定点云获取图像。
+Set a flag that controls if image pixels corresponding to NaN (infinite) points should be painted black.	设置控制 NaN（无穷）点对应图像像素是否涂成黑色的标志。
+Implementation of the extract() function, has to be implemented in deriving classes.	<a class="el" href="classpcl_1_1io_1_1_point_cloud_image_extractor.html#a3dbbc4969d34b82f348ebab3df13ae62" title="Obtain the image from the given cloud.">extract()</a> 函数的实现，必须在派生类中实现。
+A flag that controls if image pixels corresponding to NaN (infinite) points should be painted black.	控制 NaN（无穷）点对应的图像像素是否涂成黑色的标志。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

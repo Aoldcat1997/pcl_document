@@ -1,0 +1,24 @@
+# kdtree_search.html 中文翻译
+__title__	如何使用 KdTree 进行搜索 — Point Cloud Library 1.15.1-dev 文档
+How to use a KdTree to search	如何使用 KdTree 进行搜索
+In this tutorial we will go over how to use a KdTree for finding the K nearest neighbors of a specific point or location, and then we will also go over how to find all neighbors within some radius specified by the user (in this case random).	本教程将介绍如何使用 KdTree 查找某一特定点或位置的 K 个最近邻点，随后还会介绍如何查找用户指定半径内的所有邻点（此处半径随机生成）。
+Theoretical primer	理论基础
+A k-d tree, or k-dimensional tree, is a data structure used in computer science for organizing some number of points in a space with k dimensions. It is a binary search tree with other constraints imposed on it. K-d trees are very useful for range and nearest neighbor searches. For our purposes we will generally only be dealing with point clouds in three dimensions, so all of our k-d trees will be three-dimensional. Each level of a k-d tree splits all children along a specific dimension, using a hyperplane that is perpendicular to the corresponding axis. At the root of the tree all children will be split based on the first dimension (i.e. if the first dimension coordinate is less than the root it will be in the left-sub tree and if it is greater than the root it will obviously be in the right sub-tree). Each level down in the tree divides on the next dimension, returning to the first dimension once all others have been exhausted. The most efficient way to build a k-d tree is to use a partition method like the one Quick Sort uses to place the median point at the root and everything with a smaller one-dimensional value to the left and larger to the right. You then repeat this procedure on both the left and right sub-trees until the last trees that you are to partition are only composed of one element.	k-d 树（k 维树）是计算机科学中用于在 k 维空间中组织一定数量点的数据结构。它是一种带有额外约束的二叉搜索树。k-d 树在范围搜索和最近邻搜索中非常有用。在本文场景中，我们通常只处理三维点云，因此我们的 k-d 树都是三维的。k-d 树的每一层都使用一个垂直于对应坐标轴的超平面，沿特定维度划分所有子节点。在树根处，所有子节点按第一维进行划分（即：若第一维坐标小于根节点，则位于左子树；若大于根节点，则显然位于右子树）。每向下一层，就在下一个维度上进行划分，所有维度耗尽后重新回到第一维。构建 k-d 树最高效的方法是采用类似快速排序的分区方法：将中位数点放在根节点，将一维值较小的点放在左侧、较大的放在右侧。然后在左右子树上重复这一过程，直到最后待划分的树只包含一个元素。
+From [Wikipedia]:	引自 <a class="reference internal" href="#wikipedia" id="id1"><span>[Wikipedia]</span></a>：
+This is an example of a 2-dimensional k-d tree	<span class="caption-text">这是一个二维 k-d 树的示例</span>
+This is a demonstration of how the Nearest-Neighbor search works.	<span class="caption-text">该图演示了最近邻搜索的工作原理。</span>
+The code	代码
+Create a file, let’s say, kdtree_search.cpp in your favorite editor and place the following inside:	使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">kdtree_search.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+The following code first seeds rand() with the system time and then creates and fills a PointCloud with random data.	以下代码首先用系统时间为 rand() 设置随机种子，然后创建一个 PointCloud 并用随机数据填充它。
+This next bit of code creates our kdtree object and sets our randomly created cloud as the input. Then we create a “searchPoint” which is assigned random coordinates.	接下来的代码创建 kdtree 对象，并将随机生成的点云设置为输入。然后我们创建一个被赋予随机坐标的 “searchPoint”。
+Now we create an integer (and set it equal to 10) and two vectors for storing our K nearest neighbors from the search.	现在我们创建一个整型变量（并设其等于 10），以及两个向量，用于存储搜索得到的 K 个最近邻点。
+Assuming that our KdTree returns more than 0 closest neighbors it then prints out the locations of all 10 closest neighbors to our random “searchPoint” which have been stored in our previously created vectors.	假设 KdTree 返回的最近邻点数量大于 0，代码会打印出距离随机 “searchPoint” 最近的 10 个邻点的位置，这些结果已存储在我们先前创建的向量中。
+Now our code demonstrates finding all neighbors to our given “searchPoint” within some (randomly generated) radius. It again creates 2 vectors for storing information about our neighbors.	接下来代码演示如何查找给定 “searchPoint” 在某（随机生成的）半径内的所有邻点。它同样创建 2 个向量来存储邻点信息。
+Again, like before if our KdTree returns more than 0 neighbors within the specified radius it prints out the coordinates of these points which have been stored in our vectors.	与前面类似，如果 KdTree 在指定半径内返回的邻点数量大于 0，代码会打印出这些已存储在向量中的点的坐标。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+Once you have run it you should see something similar to this:	运行后，你应该会看到类似下面的输出：
+https://en.wikipedia.org/wiki/K-d_tree	<a class="reference external" href="https://en.wikipedia.org/wiki/K-d_tree">https://en.wikipedia.org/wiki/K-d_tree</a>
+© Copyright .	© 版权所有。

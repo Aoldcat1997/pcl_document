@@ -1,0 +1,15 @@
+# classpcl__cuda_1_1_voxel_grid.html 中文翻译（页面专属条目）
+Provide the name of the field to be used for filtering data.	设置用于滤波数据的字段名称。
+Get the name of the field used for filtering.	获取用于滤波的字段名称。
+Set the field filter limits.	设置字段滤波限制。
+Get the field filter limits (min/max) set by the user.	获取用户设置的字段滤波限制（最小/最大）。
+Set to true if we want to return the data outside the interval specified by setFilterLimits (min, max).	若需要返回 setFilterLimits(min, max) 指定区间之外的数据则设为 true。
+Get whether the data outside the interval (min/max) is to be returned (true) or inside (false).	获取返回的是区间 (min/max) 之外的数据（true）还是区间内的数据（false）。
+Calls the filtering method and returns the filtered dataset on the device.	调用滤波方法，并返回设备上的滤波结果数据集。
+Filter a Point Cloud.	<a class="el" href="classpcl__cuda_1_1_filter.html" title="Removes points with x, y, or z equal to NaN.">Filter</a> 一个点云。
+The desired user filter field name.	期望的用户滤波字段名称。
+The minimum allowed filter value a point will be considered from.	允许的滤波最小值，点将从此值起被考虑。
+The maximum allowed filter value a point will be considered from.	允许的滤波最大值，点将从此值起被考虑。
+Set to true if we want to return the data outside (filter_limit_min_;filter_limit_max_).	若需要返回 (<em>filter_limit_min_</em>;<em>filter_limit_max_</em>) 之外的数据则设为 true。
+the resultant point cloud message	得到的点云消息
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

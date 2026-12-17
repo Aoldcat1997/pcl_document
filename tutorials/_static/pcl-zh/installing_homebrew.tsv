@@ -1,0 +1,19 @@
+# installing_homebrew.html 中文翻译
+__title__	在 Mac OS X 上使用 Homebrew 安装 — Point Cloud Library 1.15.1-dev 文档
+Installing on Mac OS X using Homebrew	在 Mac OS X 上使用 Homebrew 安装
+This tutorial explains how to install the Point Cloud Library on Mac OS X using Homebrew.	本教程介绍如何在 Mac OS X 上使用 Homebrew 安装点云库（PCL）。
+Prerequisites	前提条件
+You will need to have Homebrew installed. If you do not already have a Homebrew installation, see the Homebrew homepage for installation instructions.	你需要已安装 Homebrew。如果尚未安装 Homebrew，请访问 <a class="reference external" href="http://brew.sh/">Homebrew 主页</a> 查看安装说明。
+Using the formula	使用 formula
+The PCL formula is in the Homebrew official repositories. This will automatically install all necessary dependencies and provides options for controlling which parts of PCL are installed.	PCL 的 formula 位于 Homebrew 官方仓库中。它会自动安装所有必要的依赖项，并提供用于控制安装 PCL 哪些部分的选项。
+Note	注意
+To prepare it, follow these steps:	要进行准备，请按照以下步骤操作：
+Install Homebrew. See the Homebrew website for instructions.	安装 Homebrew。请参阅 Homebrew 网站上的说明。
+Execute brew update.	执行 <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">update</span></code>。
+To install the latest version using the formula, execute the following command:	要使用该 formula 安装最新版本，请执行以下命令：
+You can specify options to control which parts of PCL are installed. For example, to build just the libraries without extra dependencies, execute the following command:	你可以指定选项来控制安装 PCL 的哪些部分。例如，若要仅构建库而不安装额外的依赖项，请执行以下命令：
+For a full list of the available options, see the formula’s help:	要查看可用选项的完整列表，请查看该 formula 的帮助信息：
+Once PCL is installed, you may wish to periodically upgrade it. Update Homebrew and, if a PCL update is available, upgrade:	安装 PCL 后，你可能希望定期升级它。请更新 Homebrew，如果有可用的 PCL 更新，则进行升级：
+Using PCL	使用 PCL
+Now that PCL in installed, you can start using the library in your own projects by following the Using PCL in your own project tutorial.	现在 PCL 已安装，你可以按照 <a class="reference internal" href="using_pcl_pcl_config.html#using-pcl-pcl-config"><span class="std std-ref">在你自己的项目中使用 PCL</span></a> 教程，开始在自己的项目中使用该库。
+© Copyright .	© 版权所有。

@@ -1,0 +1,9 @@
+# classpcl_1_1_shadow_points.html 中文翻译（页面专属条目）
+Set whether the filtered points should be kept and set to the value given through setUserFilterValue (default: NaN), or removed from the PointCloud, thus potentially breaking its organized structure.	设置被滤除的点是保留并赋为 <em>setUserFilterValue</em> 给定的值（默认：NaN），还是从 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 中移除（可能破坏其有序结构）。
+Get whether the filtered points should be kept and set to the value given through setUserFilterValue (default = NaN), or removed from the PointCloud, thus potentially breaking its organized structure.	获取被滤除的点是保留并赋为 <em>setUserFilterValue</em> 给定的值（默认 = NaN），还是从 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 中移除（可能破坏其有序结构）。
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+Sample of point indices.	点索引样本。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+the resultant point cloud indices	得到的点云索引
+Implements pcl::FilterIndices< PointT >.	实现 <a class="el" href="classpcl_1_1_filter_indices.html#a8030a7f808decb673ed8444170ffa354">pcl::FilterIndices&lt; PointT &gt;</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

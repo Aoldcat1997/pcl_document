@@ -1,0 +1,39 @@
+# davidsdk.html 中文翻译
+__title__	从 davidSDK 扫描仪采集点云/网格 — Point Cloud Library 1.15.1-dev 文档
+Grabbing point clouds / meshes from davidSDK scanners	从 davidSDK 扫描仪采集点云/网格
+In this tutorial we will learn how to use the davidSDK through PCL. This tutorial will show you how to configure PCL and how to use the examples to fetch point clouds/meshes/images from a davidSDK compliant device (such as the SLS-2).	在本教程中，我们将学习如何通过 PCL 使用 <a class="reference external" href="http://www.david-3d.com/en/products/david-sdk">davidSDK</a>。本教程将向你展示如何配置 PCL，以及如何使用示例从兼容 davidSDK 的设备（例如 <a class="reference external" href="http://www.david-3d.com/en/products/sls-2">SLS-2</a>）获取点云/网格/图像。
+Contents	目录
+Install davidSDK	<a class="reference internal" href="#install-davidsdk" id="id2">安装 davidSDK</a>
+Configuring PCL	<a class="reference internal" href="#configuring-pcl" id="id3">配置 PCL</a>
+Platform specific directives	<a class="reference internal" href="#platform-specific-directives" id="id4">平台特定说明</a>
+File formats	<a class="reference internal" href="#file-formats" id="id5">文件格式</a>
+Calibration	<a class="reference internal" href="#calibration" id="id6">校准</a>
+Using the example	<a class="reference internal" href="#using-the-example" id="id7">使用示例</a>
+You need a davidSDK to run the SDK on the server side, the official davidSDK does not come with a Makefile or a CMake project. An un-official fork provides a CMake project that enables to easily use the SDK under Linux (with minor tweaks)	你需要在服务器端运行 SDK，因此需要一个 davidSDK；官方 davidSDK 不附带 Makefile 或 CMake 工程。一个非官方分支提供了 CMake 工程，可以轻松地在 Linux 下使用该 SDK（需要少量调整）
+Official davidSDK download page	<a class="reference external" href="http://www.david-3d.com/en/support/downloads">官方 davidSDK 下载页面</a>
+Victor Lamoine davidSDK fork	<a class="reference external" href="https://gitlab.com/InstitutMaupertuis/davidSDK">Victor Lamoine 的 davidSDK 分支</a>
+Please test the example project before going further.	在继续之前，请先测试<a class="reference external" href="https://gitlab.com/InstitutMaupertuis/davidSDK/blob/master/README.md#example-project-using-the-davidsdk">示例工程</a>。
+Note	注意
+If you use the trial version of the server, the only format available is OBJ (used by default)	如果你使用的是服务器试用版，唯一可用的格式是 OBJ（默认使用）
+You need at least PCL 1.8.0 to be able to use the davidSDK. You need to make sure WITH_DAVIDSDK is set to true in the CMake configuration (it should be set to true by default if you have used the un-official davidSDK fork).	至少需要 PCL 1.8.0 才能使用 davidSDK。你需要确保在 CMake 配置中将 <code class="docutils literal notranslate"><span class="pre">WITH_DAVIDSDK</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">true</span></code>（如果你使用了非官方 davidSDK 分支，它默认应设置为 true）。
+The default following values can be tweaked into CMake if you don’t have a standard installation, for example:	如果你没有进行标准安装，可以在 CMake 中调整以下默认值，例如：
+You can deactivate building the davidSDK support by setting BUILD_DAVIDSDK to false. Compile and install PCL.	你可以通过将 <code class="docutils literal notranslate"><span class="pre">BUILD_DAVIDSDK</span></code> 设置为 false 来停用 davidSDK 支持的构建。然后编译并安装 PCL。
+It should be easy to use the davidSDK PCL support if you are using PCL on the davidSDK server; the meshes are locally exported on the storage drive and then loaded into PCL as point clouds/meshes. If you are using a Linux distribution you will need to configure more things for the davidSDK PCL implementation to work, create a temporary directory for the davidSDK meshes storage:	如果你在 davidSDK 服务器上使用 PCL，使用 davidSDK 的 PCL 支持应该很容易；网格会先在本地导出到存储驱动器，然后作为点云/网格加载到 PCL 中。如果你使用的是 Linux 发行版，则需要配置更多内容才能使 davidSDK 的 PCL 实现正常工作，请创建一个用于存储 davidSDK 网格的临时目录：
+Edit samba configuration (samba must be installed first):	编辑 samba 配置（必须先安装 samba）：
+Restard samba server:	重启 samba 服务器：
+Use the setLocalAndRemotePaths function to set the local and remote paths, if you use the same path as above; this doesn’t have to be called if the server is running of the same machine as the client.	使用 <a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#a504c6ad11cb7af25e8aa07d274063199">setLocalAndRemotePaths</a> 函数设置本地和远程路径（如果你使用上述相同的路径）；如果服务器与客户端运行在同一台机器上，则无需调用此函数。
+If you get a Error_Fail = -107 error, it is most probably a write access missing in the temporary directory.	如果你遇到 Error_Fail = -107 错误，很可能是临时目录缺少写入权限。
+Three file formats are available to export the meshes / clouds.	有三种文件格式可用于导出网格/点云。
+STL: No texture support, binary format	STL：不支持纹理，二进制格式
+OBJ: Texture support, no binary format available	OBJ：支持纹理，没有可用的二进制格式
+PLY: Texture support, binary format is available but davidSDK uses ASCII format	PLY：支持纹理，可使用二进制格式，但 davidSDK 使用 ASCII 格式
+Use the setFileFormatToOBJ, setFileFormatToPLY, setFileFormatToSTL to choose between the different formats.	使用 <a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#ade6f28d9321ec30bde0fec085ef4b7a5">setFileFormatToOBJ</a>、<a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#a16e2971cb0818237622188801c584db7">setFileFormatToPLY</a>、<a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#aeaae1351a44e033b9fd9e1064fbaa404">setFileFormatToSTL</a> 在不同格式之间进行选择。
+The default format used is OBJ. (it is compatible with davidSDK server trial version)	默认使用的格式是 OBJ。（它与 davidSDK 服务器试用版兼容）
+In order to use the davidSDK scanner the camera and the projector must be calibrated. This can be done by calling the calibrate function of the DavidSDKGrabber object, if the calibration fails, please check the wiki.	要使用 davidSDK 扫描仪，必须对相机和投影仪进行校准。这可以通过调用 DavidSDKGrabber 对象的 <a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#a03a46c10cf72f43e6f7f4d2bef714059">calibrate</a> 函数来完成；如果校准失败，请查看<a class="reference external" href="http://wiki.david-3d.com/david-wiki">维基</a>。
+The davidSDK will only allow you to scan if the scanner is calibrated, the davidSDK provides functions to load and save configuration files for the calibration. Also note that the davidSDK server will automatically reload the last calibration data when restarted.	davidSDK 仅在校准扫描仪后才允许进行扫描，davidSDK 提供了用于加载和保存校准配置文件的函数。另请注意，davidSDK 服务器在重新启动时会自动重新加载上次的校准数据。
+The pcl_davidsdk_viewer example shows how to display a point cloud grabbed from a davidSDK device using the DavidSDKGrabber class.	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/visualization/tools/davidsdk_viewer.cpp">pcl_davidsdk_viewer</a> 示例展示了如何使用 <a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html">DavidSDKGrabber</a> 类显示从 davidSDK 设备采集的点云。
+When using the DavidSDKGrabber you must connect to the server first; if the server is running locally you don’t need to specify an IP address. If you are using davidSDK over a network just call connect with the address IP as a string, please also check that the connection didn’t failed:	使用 DavidSDKGrabber 时，你必须先连接到服务器；如果服务器在本地运行，则无需指定 IP 地址。如果你通过网络使用 davidSDK，只需以字符串形式将 IP 地址传给 <a class="reference external" href="../doxygen-api/classpcl_1_1_david_s_d_k_grabber.html#a4fdea88060de13646758940e6b3e56ad">connect</a>，同时请检查连接是否失败：
+Warning	警告
+Fetching clouds/meshes from the davidSDK is very slow because the point clouds/meshes are sent through the JSON interface. Do not expect better performance than 0.07 FPS (using STL format gives best performance).	从 davidSDK 获取点云/网格非常慢，因为点云/网格是通过 JSON 接口发送的。不要期望性能高于 0.07 FPS（使用 STL 格式性能最佳）。
+Another example is available in PCL sources, it uses OpenCV to display davidSDK images and the PCLVisualizer to display the point cloud at the same time.	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/doc/tutorials/content/sources/davidsdk/">PCL 源码</a>中还提供了另一个示例，它使用 OpenCV 显示 davidSDK 图像，同时使用 PCLVisualizer 显示点云。
+© Copyright .	© 版权所有。

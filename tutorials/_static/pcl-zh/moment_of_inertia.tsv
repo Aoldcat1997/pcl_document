@@ -1,0 +1,24 @@
+# moment_of_inertia.html 中文翻译
+__title__	基于转动惯量和偏心率的描述子 — Point Cloud Library 1.15.1-dev 文档
+Moment of inertia and eccentricity based descriptors	基于转动惯量和偏心率的描述子
+In this tutorial we will learn how to use the pcl::MomentOfInertiaEstimation class in order to obtain descriptors based on eccentricity and moment of inertia. This class also allows to extract axis aligned and oriented bounding boxes of the cloud. But keep in mind that extracted OBB is not the minimal possible bounding box. Users who only need the OBB or AABB, but not the descriptors, should use respectively computeCentroidAndOBB or getMinMax3D (faster).	在本教程中，我们将学习如何使用 <cite>pcl::MomentOfInertiaEstimation</cite> 类来获得基于偏心率和转动惯量的描述子。该类还允许提取点云的轴对齐包围盒和有向包围盒。但请记住，提取到的 OBB 并不是可能的最小包围盒。只需要 OBB 或 AABB 而不需要描述子的用户，应分别使用 computeCentroidAndOBB 或 getMinMax3D（更快）。
+Theoretical Primer	理论入门
+The idea of the feature extraction method is as follows. First of all the covariance matrix of the point cloud is calculated and its eigen values and vectors are extracted. You can consider that the resultant eigen vectors are normalized and always form the right-handed coordinate system (major eigen vector represents X-axis and the minor vector represents Z-axis). On the next step the iteration process takes place. On each iteration major eigen vector is rotated. Rotation order is always the same and is performed around the other eigen vectors, this provides the invariance to rotation of the point cloud. Henceforth, we will refer to this rotated major vector as current axis.	特征提取方法的思路如下。首先计算点云的协方差矩阵，并提取其特征值和特征向量。可以认为所得特征向量已归一化，并且总是构成右手坐标系（主特征向量表示 X 轴，次特征向量表示 Z 轴）。下一步进行迭代过程。在每次迭代中，主特征向量会被旋转。旋转顺序始终相同，并且围绕其他特征向量进行，这提供了对点云旋转的不变性。此后，我们将这个旋转后的主向量称为当前轴。
+For every current axis moment of inertia is calculated. Moreover, current axis is also used for eccentricity calculation. For this reason current vector is treated as normal vector of the plane and the input cloud is projected onto it. After that eccentricity is calculated for the obtained projection.	对于每个当前轴，都会计算转动惯量。此外，当前轴还用于偏心率的计算。为此，将当前向量视为平面的法向量，并将输入点云投影到该平面上。之后针对所得投影计算偏心率。
+Implemented class also provides methods for getting AABB and OBB. Oriented bounding box is computed as AABB along eigen vectors.	实现的类还提供了获取 AABB 和 OBB 的方法。有向包围盒是沿特征向量方向计算得到的 AABB。
+The code	代码
+First of all you will need the point cloud for this tutorial. This is the one presented on the screenshots. Next what you need to do is to create a file moment_of_inertia.cpp in any editor you prefer and copy the following code inside of it:	首先，你需要本教程所使用的点云。<a class="reference external" href="https://github.com/PointCloudLibrary/data/blob/master/tutorials/lamppost.pcd">这个</a>就是截图中展示的点云。接下来，你需要在任意你喜欢的编辑器中创建一个文件 <code class="docutils literal notranslate"><span class="pre">moment_of_inertia.cpp</span></code>，并将以下代码复制到其中：
+The explanation	代码解析
+Now let’s study out what is the purpose of this code. First few lines will be omitted, as they are obvious.	现在让我们来研究这段代码的用途。开头几行将被省略，因为它们显而易见。
+These lines are simply loading the cloud from the .pcd file.	这些行只是从 .pcd 文件加载点云。
+Here is the line where the instantiation of the pcl::MomentOfInertiaEstimation class takes place. Immediately after that we set the input cloud and start the computational process, that easy.	这里是对 <code class="docutils literal notranslate"><span class="pre">pcl::MomentOfInertiaEstimation</span></code> 类进行实例化的代码行。紧接着我们设置输入点云并启动计算过程，就这么简单。
+This is were we declare all necessary variables needed to store descriptors and bounding boxes.	这里我们声明了存储描述子和包围盒所需的所有必要变量。
+These lines show how to access computed descriptors and other features.	这些行展示了如何访问计算得到的描述子和其他特征。
+These lines simply create the instance of PCLVisualizer class for result visualization. Here we also add the cloud and the AABB for visualization. We set rendering properties so that the cube is displayed using a wireframe, because the default is to use a solid cube.	这些行只是创建 <code class="docutils literal notranslate"><span class="pre">PCLVisualizer</span></code> 类的实例用于结果可视化。这里我们还添加了点云和 AABB 以进行可视化。我们设置了渲染属性，使立方体以线框方式显示，因为默认使用实心立方体。
+Visualization of the OBB is little more complex. So here we create a quaternion from the rotational matrix, set OBBs position and pass it to the visualizer.	OBB 的可视化稍微复杂一些。因此这里我们根据旋转矩阵创建一个四元数，设置 OBB 的位置并将其传递给可视化器。
+These lines are responsible for eigen vectors visualization. The few lines that are left simply launch the visualization process.	这些行负责特征向量的可视化。剩下的几行只是启动可视化过程。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	创建可执行文件后，你可以运行它。只需执行：
+You should see something similar to this image. Here AABB is yellow, OBB is red. You can also see the eigen vectors.	你应该会看到类似此图像的显示。其中 AABB 为黄色，OBB 为红色。你还可以看到特征向量。
+© Copyright .	© 版权所有。

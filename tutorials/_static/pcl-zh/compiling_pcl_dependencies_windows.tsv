@@ -1,0 +1,77 @@
+# compiling_pcl_dependencies_windows.html 中文翻译
+__title__	在 Windows 上从源码构建 PCL 的依赖项 — Point Cloud Library 1.15.1-dev 文档
+Building PCL’s dependencies from source on Windows	在 Windows 上从源码构建 PCL 的依赖项
+This tutorial explains how to build the Point Cloud Library needed dependencies from source on Microsoft Windows platforms, and tries to guide you through the download and the compilation process. As an example, we will be building the sources with Microsoft Visual Studio 2008 to get 32bit libraries. The procedure is almost the same for other compilers and for 64bit libraries.	本教程介绍如何在 Microsoft Windows 平台上<strong>从源码</strong>构建点云库所需的依赖项，并尝试引导你完成下载和编译过程。作为示例，我们将使用 Microsoft Visual Studio 2008 构建源代码以获得 32 位库。对于其他编译器和 64 位库，过程几乎相同。
+Note	注意
+Don’t forget that all the dependencies must be compiled using the same compiler options and architecture specifications, i.e. you can’t mix 32 bit libraries with 64 bit libraries.	不要忘记，所有依赖项都必须使用相同的编译器选项和架构规范进行编译，即不能将 32 位库与 64 位库混用。
+Requirements	要求
+In order to compile every component of the PCL library we need to download and compile a series of 3rd party library dependencies:	为了编译 PCL 库的每个组件，我们需要下载并编译一系列第三方库依赖项：
+Boost version >= 1.46.1 (http://www.boost.org/)	<strong>Boost</strong> 版本 &gt;= 1.46.1（<a class="reference external" href="http://www.boost.org/">http://www.boost.org/</a>）
+used for shared pointers, and threading. mandatory	用于共享指针和线程。<strong>必需</strong>
+Eigen version >= 3.0.0 (http://eigen.tuxfamily.org/)	<strong>Eigen</strong> 版本 &gt;= 3.0.0（<a class="reference external" href="http://eigen.tuxfamily.org/">http://eigen.tuxfamily.org/</a>）
+used as the matrix backend for SSE optimized math. mandatory	用作 SSE 优化数学运算的矩阵后端。<strong>必需</strong>
+FLANN version >= 1.6.8 (https://github.com/flann-lib/flann)	<strong>FLANN</strong> 版本 &gt;= 1.6.8（<a class="reference external" href="https://github.com/flann-lib/flann">https://github.com/flann-lib/flann</a>）
+used in kdtree for fast approximate nearest neighbors search. mandatory	用于 <cite>kdtree</cite> 中的快速近似最近邻搜索。<strong>必需</strong>
+Visualization ToolKit (VTK) version >= 5.6.1 (http://www.vtk.org/)	<strong>Visualization ToolKit (VTK)</strong> 版本 &gt;= 5.6.1（<a class="reference external" href="http://www.vtk.org/">http://www.vtk.org/</a>）
+used in visualization for 3D point cloud rendering and visualization. mandatory	用于 <cite>visualization</cite> 中的三维点云渲染和可视化。<strong>必需</strong>
+googletest version >= 1.6.0 (http://code.google.com/p/googletest/)	<strong>googletest</strong> 版本 &gt;= 1.6.0（<a class="reference external" href="http://code.google.com/p/googletest/">http://code.google.com/p/googletest/</a>）
+used to build test units. optional	用于构建测试单元。<strong>可选</strong>
+QHULL version >= 2011.1 (http://www.qhull.org/)	<strong>QHULL</strong> 版本 &gt;= 2011.1（<a class="reference external" href="http://www.qhull.org/">http://www.qhull.org/</a>）
+used for convex/concave hull decompositions in surface. optional	用于 <cite>surface</cite> 中的凸/凹包分解。<strong>可选</strong>
+OpenNI version >= 1.1.0.25 (http://www.openni.org/)	<strong>OpenNI</strong> 版本 &gt;= 1.1.0.25（<a class="reference external" href="http://www.openni.org/">http://www.openni.org/</a>）
+used to grab point clouds from OpenNI compliant devices. optional	用于从兼容 OpenNI 的设备采集点云。<strong>可选</strong>
+Qt version >= 4.6 (https://www.qt.io/)	<strong>Qt</strong> 版本 &gt;= 4.6（<a class="reference external" href="https://www.qt.io/">https://www.qt.io/</a>）
+used for developing applications with a graphical user interface (GUI) optional	用于开发带有图形用户界面（GUI）的应用程序 <strong>可选</strong>
+Though not a dependency per se, don’t forget that you also need the CMake build system (http://www.cmake.org/), at least version 3.5.0. A Git client for Windows is also required to download the PCL source code.	虽然严格来说不是依赖项，但不要忘记你还需要 CMake 构建系统（<a class="reference external" href="http://www.cmake.org/">http://www.cmake.org/</a>），至少版本 <strong>3.5.0</strong>。还需要用于 Windows 的 Git 客户端来下载 PCL 源代码。
+Building dependencies	构建依赖项
+In this tutorial, we’ll be compiling these libraries versions:	在本教程中，我们将编译以下这些库版本：
+Let’s unpack all our libraries in C:/PCL_dependencies so that it would like like:	让我们将所有库解压到 C:/PCL_dependencies 中，使其看起来像：
+Boost :	<strong>Boost</strong>：
+Let’s start with Boost. We will be using the CMake-able Boost project which provide a CMake based build system for Boost.	让我们从 <cite>Boost</cite> 开始。我们将使用 <cite>CMake-able Boost</cite> 项目，它为 Boost 提供了基于 CMake 的构建系统。
+To build Boost, open the CMake-gui and fill in the fields:	要构建 Boost，打开 CMake-gui 并填写字段：
+Before clicking on “Configure”, click on “Add Entry” button in the top right of CMake gui, in the popup window, fill the fields as follows:	在点击 “Configure” 之前，点击 CMake gui 右上角的 “Add Entry” 按钮，在弹出的窗口中按如下方式填写字段：
+If you are using Visual Studio 2010, then add also these 3 CMake entries before clicking “Configure”:	如果你使用的是 <strong>Visual Studio 2010</strong>，则在点击 “Configure” 之前还要添加以下 3 个 CMake 条目：
+Hit the “Configure” button and CMake will tell that the binaries folder doesn’t exist yet (e.g., C:/PCL_dependencies/boost-cmake/build) and it will ask for a confirmation.	点击 “Configure” 按钮，CMake 会提示二进制文件夹尚不存在（例如 <em>C:/PCL_dependencies/boost-cmake/build</em>），并请求确认。
+Proceed and be sure to choose the correct “Generator” on the next window. So, we choose “Visual Studio 9 2008” generator.	继续操作，并确保在下一个窗口中选择正确的 “Generator”。因此，我们选择 “Visual Studio 9 2008” 生成器。
+If you want to build 64 bit libraries, then choose “Visual Studio 9 2008 Win64” as generator.	如果你想构建 64 位库，则选择 “Visual Studio 9 2008 Win64” 作为生成器。
+By default, all of the Boost modules will be built. If you want to build only the required modules for PCL, then fill the BUILD_PROJECTS CMake entry (which is set to ALL by default) with a semicolon-seperated list of boost modules:	默认情况下，将构建所有 Boost 模块。如果你只想构建 PCL 所需的模块，则用分号分隔的 boost 模块列表填写 <strong>BUILD_PROJECTS</strong> CMake 条目（默认设置为 <cite>ALL</cite>）：
+Also, uncheck the ENABLE_STATIC_RUNTIME checkbox. Then, click “Configure” again. If you get some errors related to Python, then uncheck WITH_PYTHON checkbox, and click “Configure” again. Now, in the CMake log, you should see something like:	同时，取消勾选 <strong>ENABLE_STATIC_RUNTIME</strong> 复选框。然后再次点击 “Configure”。如果遇到与 Python 相关的错误，则取消勾选 <strong>WITH_PYTHON</strong> 复选框，并再次点击 “Configure”。现在，在 CMake 日志中，你应该看到类似以下内容：
+Now, click “Generate”. A Visual Studio solution file will be generated inside the build folder (e.g. C:/PCL_dependencies/boost-cmake/build). Open the Boost.sln file, then right click on INSTALL project and choose Build. The `INSTALL`project will trigger the build of all the projects in the solution file, and then will install the build libraries along with the header files to the default installation folder (e.g. C:/Program Files (x86)/Boost).	现在，点击 “Generate”。将在构建文件夹（例如 C:/PCL_dependencies/boost-cmake/build）内生成一个 Visual Studio 解决方案文件。打开 <cite>Boost.sln</cite> 文件，然后右键单击 <cite>INSTALL</cite> 项目并选择 <cite>Build</cite>。<a href="#id1"><span class="problematic" id="id2">`</span></a>INSTALL` 项目将触发构建解决方案文件中的所有项目，然后将构建好的库连同头文件安装到默认安装文件夹（例如 C:/Program Files (x86)/Boost）。
+If you get some errors during the installation process, it could be caused by the UAC of MS Windows Vista or Seven. To fix this, close Visual Studio, right click on its icon on the Desktop or in the Start Menu, and choose “Run as administrator”. Then Open the Boost.sln file, and build the INSTALL project.	如果在安装过程中遇到一些错误，可能是由 Windows Vista 或 Seven 的 UAC 引起的。要解决此问题，请关闭 Visual Studio，右键单击桌面或开始菜单中的图标，然后选择 “Run as administrator”。然后打开 <cite>Boost.sln</cite> 文件，并构建 <strong>INSTALL</strong> 项目。
+Eigen :	<strong>Eigen</strong>：
+Eigen is a headers only library, so you can use the Eigen installer provided on the downloads page.	Eigen 是仅头文件的库，因此你可以使用<a class="reference external" href="http://www.pointclouds.org/downloads/windows.html">下载页面</a>上提供的 Eigen 安装程序。
+Flann :	<strong>Flann</strong>：
+Let’s move on to FLANN. Then open CMake-gui and fill in the fields:	让我们继续处理 <cite>FLANN</cite>。然后打开 CMake-gui 并填写字段：
+Hit the “Configure” button. Proceed and be sure to choose the correct “Generator” on the next window. You can safely ignore any warning message about hdf5.	点击 “Configure” 按钮。继续操作，并确保在下一个窗口中选择正确的 “Generator”。你可以放心忽略任何关于 hdf5 的警告消息。
+Now, on my machine I had to manually set the BUILD_PYTHON_BINDINGS and BUILD_MATLAB_BINDINGS to OFF otherwise it would not continue to the next step as it is complaining about unable to find Python and Matlab. Click on “Advanced mode” and find them, or alternatively, add those entries by clicking on the “Add Entry” button in the top right of the CMake-gui window. Add one entry named “BUILD_PYTHON_BINDINGS”, set its type to “Bool” and its value to unchecked. Do the same with the “BUILD_MATLAB_BINDINGS” entry.	现在，在我的机器上，我必须手动将 <cite>BUILD_PYTHON_BINDINGS</cite> 和 <cite>BUILD_MATLAB_BINDINGS</cite> 设置为 OFF，否则它无法继续下一步，因为它抱怨找不到 Python 和 Matlab。点击 “Advanced mode” 并找到它们，或者，通过点击 CMake-gui 窗口右上角的 “Add Entry” 按钮添加这些条目。添加一个名为 “BUILD_PYTHON_BINDINGS” 的条目，将其类型设置为 “Bool”，其值设置为未勾选。对 “BUILD_MATLAB_BINDINGS” 条目进行相同操作。
+Now hit the “Configure” button and it should work. Go for the “Generate” This will generate the required project files/makefiles to build the library. Now you can simply go to C:/PCL_dependencies/flann-1.7.1-src/build and proceed with the compilation using your toolchain. In case you use Visual Studio, you will find the Visual Studio Solution file in that folder.	现在点击 “Configure” 按钮，它应该可以工作。然后点击 “Generate”。这将生成构建库所需的项目文件/makefile。现在你可以直接转到 <cite>C:/PCL_dependencies/flann-1.7.1-src/build</cite> 并使用你的工具链继续编译。如果你使用 Visual Studio，你将在该文件夹中找到 Visual Studio 解决方案文件。
+Build the INSTALL project in release mode.	以 <strong>release</strong> 模式构建 <strong>INSTALL</strong> 项目。
+If you don’t have a Python interpreter installed CMake would probably not allow you to generate the project files. To solve this problem you can install the Python interpreter (https://www.python.org/download/windows/) or comment the add_subdirectory( test ) line from C:/PCL_dependencies/flann-1.7.1-src/CMakeLists.txt .	如果你没有安装 Python 解释器，CMake 可能不允许你生成项目文件。要解决此问题，你可以安装 Python 解释器（<a class="reference external" href="https://www.python.org/download/windows/">https://www.python.org/download/windows/</a>），或者从 C:/PCL_dependencies/flann-1.7.1-src/CMakeLists.txt 中注释掉 <cite>add_subdirectory( test )</cite> 行。
+QHull :	<strong>QHull</strong>：
+Setup the CMake fields with the qhull paths:	使用 <cite>qhull</cite> 路径设置 CMake 字段：
+Then click “Ok”. This entry will define a postfix to distinguish between debug and release libraries.	然后点击 “Ok”。该条目将定义一个后缀，用于区分 debug 和 release 库。
+Then hit “Configure” twice and “Generate”. Then build the INSTALL project, both in debug and release configuration.	然后点击两次 “Configure” 和 “Generate”。然后以 <strong>debug</strong> 和 <strong>release</strong> 配置构建 <strong>INSTALL</strong> 项目。
+VTK :	<strong>VTK</strong>：
+If you want to build PCL GUI tools, you need to build VTK with Qt support, so obviously, you need to build/install Qt before VTK.	如果你想构建 PCL GUI 工具，则需要构建支持 Qt 的 VTK，因此显然你需要在 VTK 之前构建/安装 Qt。
+To configure Qt, we need to have Perl installed on your system. If it is not, just download and install it from http://strawberryperl.com.	要配置 Qt，我们需要在系统中安装 Perl。如果没有，只需从 <a class="reference external" href="http://strawberryperl.com">http://strawberryperl.com</a> 下载并安装。
+To build Qt from sources, download the source archive from Qt website. Unpack it some where on your disk (C:\Qt\4.8.0 e.g. for Qt 4.8.0). Then open a Visual Studio Command Prompt :	要从源代码构建 Qt，请从 Qt 网站下载源代码压缩包。将其解压到磁盘上的某个位置（例如 Qt 4.8.0 对应的 C:\Qt\4.8.0）。然后打开 <cite>Visual Studio Command Prompt</cite>：
+Click Start, point to All Programs, point to Microsoft Visual Studio 20XX, point to Visual Studio Tools, and then click Visual Studio Command Prompt if you are building in 32bit, or Visual Studio x64 Win64 Command Prompt if you are building in 64bit.	点击 <strong>Start</strong>，指向 <strong>All Programs</strong>，指向 <strong>Microsoft Visual Studio 20XX</strong>，指向 <strong>Visual Studio Tools</strong>，然后如果你构建 32 位，则点击 <strong>Visual Studio Command Prompt</strong>；如果你构建 64 位，则点击 <strong>Visual Studio x64 Win64 Command Prompt</strong>。
+In the command prompt, cd to Qt directory:	在命令提示符中，<strong>cd</strong> 到 Qt 目录：
+We configure a minimal build of Qt using the Open Source licence. If you need a custom build, adjust the options as needed:	我们使用开源许可证配置 Qt 的最小构建。如果需要自定义构建，请根据需要调整选项：
+Now, let’s build Qt:	现在，让我们构建 Qt：
+Now, we can clear all the intermediate files to free some disk space:	现在，我们可以清除所有中间文件以释放一些磁盘空间：
+We’re done with Qt! But before building VTK, we need to set an environment variable:	Qt 就完成了！但在构建 VTK 之前，我们需要设置一个环境变量：
+and then, append %QtDir%\bin to your PATH environment variable.	然后，将 <cite>%QtDir%\bin</cite> 追加到 PATH 环境变量中。
+Now, configure VTK using CMake (make sure to restart CMake after setting the environment variables). First, setup the CMake fields with the VTK paths, e.g.:	现在，使用 CMake 配置 VTK（设置环境变量后务必重新启动 CMake）。首先，使用 <cite>VTK</cite> 路径设置 CMake 字段，例如：
+Then hit “Configure”. Check this checkbox and click “Configure”:	然后点击 “Configure”。勾选此复选框并点击 “Configure”：
+Make sure CMake did find Qt by looking at QT_QMAKE_EXECUTABLE CMake entry. If not, set it to the path of qmake.exe, e.g. C:\Qt\4.8.0\bin\qmake.exe, then click “Configure”.	通过查看 <cite>QT_QMAKE_EXECUTABLE</cite> CMake 条目，确保 CMake 确实找到了 Qt。如果没有，将其设置为 <cite>qmake.exe</cite> 的路径，例如 <cite>C:\Qt\4.8.0\bin\qmake.exe</cite>，然后点击 “Configure”。
+If Qt is found, then check this checkbox and click “Configure”:	如果找到了 Qt，则勾选此复选框并点击 “Configure”：
+Then, click “Generate”, open the generated solution file, and build it in debug and release.	然后，点击 “Generate”，打开生成的解决方案文件，并在 debug 和 release 模式下构建它。
+That’s it, we’re done with the dependencies!	就是这样，依赖项已经完成了！
+GTest :	<strong>GTest</strong>：
+In case you want PCL tests (not recommended for users), you need to compile the googletest library (GTest). Setup the CMake fields as usual:	如果你需要 PCL 测试（不推荐普通用户），则需要编译 <cite>googletest</cite> 库（GTest）。像往常一样设置 CMake 字段：
+Hit “Configure” and set the following options:	点击 “Configure” 并设置以下选项：
+Generate and build the resulting project.	生成并构建生成的项目。
+Building PCL	构建 PCL
+Now that you built and installed PCL dependencies, you can follow the “Compiling PCL from source on Windows” tutorial to build PCL itself.	现在你已经构建并安装了 PCL 依赖项，可以按照“<a class="reference internal" href="compiling_pcl_windows.html#compiling-pcl-windows"><span class="std std-ref">在 Windows 上从源码编译 PCL</span></a>”教程来构建 PCL 本身。
+© Copyright .	© 版权所有。

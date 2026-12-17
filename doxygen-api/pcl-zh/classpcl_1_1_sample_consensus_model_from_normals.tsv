@@ -1,0 +1,8 @@
+# classpcl_1_1_sample_consensus_model_from_normals.html 中文翻译（页面专属条目）
+SampleConsensusModelFromNormals represents the base model class for models that require the use of surface normals for estimation.	<b><a class="el" href="classpcl_1_1_sample_consensus_model_from_normals.html" title="SampleConsensusModelFromNormals represents the base model class for models that require the use of su...">SampleConsensusModelFromNormals</a></b> 表示需要利用表面法线进行估计的模型的基类。
+Empty constructor for base SampleConsensusModelFromNormals.	基类 <a class="el" href="classpcl_1_1_sample_consensus_model_from_normals.html" title="SampleConsensusModelFromNormals represents the base model class for models that require the use of su...">SampleConsensusModelFromNormals</a> 的空构造函数。
+Set the normal angular distance weight.	设置法线角距离权重。
+Get the normal angular distance weight.	获取法线角距离权重。
+The relative weight (between 0 and 1) to give to the angular distance (0 to pi/2) between point normals and the plane normal.	点法线与平面法线之间角距离（0 至 pi/2）的相对权重（0 到 1）。
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

@@ -1,0 +1,48 @@
+# compiling_pcl_docker.html 中文翻译
+__title__	使用 Docker 从源码编译 PCL — Point Cloud Library 1.15.1-dev 文档
+Compiling PCL from source using Docker	使用 Docker 从源码编译 PCL
+This tutorial explains how to build the Point Cloud Library from source using docker.	本教程介绍如何使用 docker <strong>从源码</strong>构建点云库。
+Note	注意
+The walkthrough was done using Ubuntu as hosting OS of docker. The reason is that docker can be much easier set up in linux OSs compared to Windows. Other possible alternatives in case your main host is Windows could be WSL and or using virtual machine where some linux OS is installed.	本演练使用 Ubuntu 作为 docker 的宿主操作系统。原因是相比 Windows，docker 在 Linux 操作系统上的设置要简单得多。如果你的主机是 Windows，其他可能的替代方案包括 WSL，或者使用安装了某个 Linux 操作系统的虚拟机。
+Advantages - Disadvantages	优点 - 缺点
+Selecting to use docker to build PCL from source offers the following benefits: * Docker container provides some sort of isolated development environment. For someone familiar to python it is quite similar concept to virtual environment. * There is no need to install pcl dependencies standalone. * Installing, updating and maintaining different compilers (clang, g++) or version of other related programs is easier in docker container. * Once setting up docker the setup is pretty stable and there is no need to spend time for troubleshooting issues. Therefore the focus can be only in programming.	选择使用 docker 从源码构建 PCL 具有以下优点：* Docker 容器提供了一种隔离的开发环境。对于熟悉 python 的人来说，这与虚拟环境的概念非常相似。* 无需单独安装 pcl 的依赖项。* 在 docker 容器中安装、更新和维护不同的编译器（clang、g++）或其他相关程序的版本更加容易。* 一旦设置好 docker，环境就相当稳定，无需花时间排查问题。因此可以专注于编程。
+Only disadvantage that i would think is the need to have a basic knowledge of linux OS and commands since it is much easier to setup docker in linux OSs compared to Windows.	我认为唯一的缺点是需要具备 Linux 操作系统和命令的基础知识，因为在 Linux 操作系统上设置 docker 比在 Windows 上容易得多。
+Requirements	要求
+Open a terminal in Ubuntu and run the corresponding commands from each installation section	在 Ubuntu 中打开一个终端，并按每个安装章节运行相应的命令
+Curl installation	安装 curl
+Check if curl is already installed:	检查 curl 是否已安装：
+If it is not already installed, run in terminal the relative command for your OS:: https://www.tecmint.com/install-curl-in-linux	如果尚未安装，请在终端中运行适用于你操作系统的相应命令：<a class="reference external" href="https://www.tecmint.com/install-curl-in-linux">https://www.tecmint.com/install-curl-in-linux</a>
+Git installation	安装 Git
+Check if git is already installed:	检查 git 是否已安装：
+If it is not already installed, run in terminal the relative command for your OS:: https://git-scm.com/download/linux	如果尚未安装，请在终端中运行适用于你操作系统的相应命令：<a class="reference external" href="https://git-scm.com/download/linux">https://git-scm.com/download/linux</a>
+Docker installation	安装 Docker
+Check if docker is already installed:	检查 docker 是否已安装：
+If it is not already installed, follow the instructions from https://github.com/docker/docker-install and run in terminal:	如果尚未安装，请按照 <a class="reference external" href="https://github.com/docker/docker-install">https://github.com/docker/docker-install</a> 中的说明操作，并在终端中运行：
+Other useful commands are:	其他有用的命令有：
+The first one shows the running containers while the latter shows the docker status. If everything is fine it will be active (running). You can start/stop docker if needed by running:	前者显示正在运行的容器，后者显示 docker 状态。如果一切正常，它应显示为 active (running)。如果需要，你可以通过运行以下命令来启动/停止 docker：
+It might be required to add sudo in docker commands if permissions are not set properly. See part run docker commands without sudo on how to set them correctly so the sudo command is not required.	如果权限设置不正确，可能需要在 docker 命令中添加 sudo。有关如何正确设置权限以避免使用 sudo 命令，请参见 <strong>不使用 sudo 运行 docker 命令</strong> 部分。
+Downloading PCL source code	下载 PCL 源代码
+Download the pcl source code in Ubuntu:	在 Ubuntu 中下载 pcl 源代码：
+Docker container configuration	Docker 容器配置
+To run docker commands without sudo:	不使用 sudo 运行 docker 命令：
+Verify you can run docker without sudo:	验证你可以在不使用 sudo 的情况下运行 docker：
+Pull the docker image by running:	通过运行以下命令拉取 docker 镜像：
+The docker image above will have OS Ubuntu 20.04. Other possible available images can be found under ‘https://hub.docker.com/r/pointcloudlibrary/env/tags’	上述 docker 镜像将使用 Ubuntu 20.04 操作系统。其他可用的镜像可以在 ‘<a class="reference external" href="https://hub.docker.com/r/pointcloudlibrary/env/tags">https://hub.docker.com/r/pointcloudlibrary/env/tags</a>’ 下找到
+It is also possible to use the Dockerfile under .dev folder to set up your docker image. The method of pulling the official docker image is considered more stable option though.	也可以使用 .dev 文件夹下的 Dockerfile 来设置你的 docker 镜像。不过，拉取官方 docker 镜像的方法被认为更稳定。
+Run the container:	运行容器：
+where $PWD:/pcl:/home represents the pcl source code in Ubuntu while home represents the pcl source code inside the docker container. Option –rm tells docker to remove the container when it exits automatically. By default, when the container exits, its file system persists on the host system. The -it option is used when dealing with the interactive processes like bash and tells Docker to keep the standard input attached to the terminal.	其中 $PWD:/pcl:/home 表示 Ubuntu 中的 pcl 源代码，而 home 表示 docker 容器内的 pcl 源代码。选项 –rm 告诉 docker 在容器退出时自动将其删除。默认情况下，当容器退出时，其文件系统会保留在宿主系统上。-it 选项用于处理 bash 等交互式进程，并告诉 Docker 将标准输入保持连接到终端。
+Using volumes, actions performed on a file in Ubuntu such as creating new files are directly mapped to the selected path location inside docker container.	使用卷时，在 Ubuntu 中对文件执行的操作（例如创建新文件）会直接映射到 docker 容器内的选定路径位置。
+To exit the container simply run in terminal exit.	要退出容器，只需在终端中运行 exit。
+Building PCL	构建 PCL
+After running the container, we need to navigate to pcl source code and create a build folder in that directory.	运行容器后，我们需要进入 pcl 源代码目录，并在该目录中创建一个 build 文件夹。
+$ cd home && mkdir build && cd build	<code>$ cd home && mkdir build && cd build</code>
+In case you prefer to use a specific compiler like clang instead of gcc run:	如果你倾向于使用特定编译器（例如用 clang 代替 gcc），请运行：
+Last step is the cmake configuration which is done by running this inside the build folder:	最后一步是 cmake 配置，在 build 文件夹内运行以下命令即可完成：
+Other cmake variables can be passed in this step for example cmake -DCMAKE_BUILD_TYPE=Release .. which will change the build target to “Release”. More details about cmake variables can be found in Customizing the PCL build process.	在此步骤中可以传入其他 cmake 变量，例如 cmake -DCMAKE_BUILD_TYPE=Release ..，这会将构建目标更改为 “Release”。有关 cmake 变量的更多细节可以在 <a class="reference internal" href="building_pcl.html#building-pcl"><span class="std std-ref">自定义 PCL 构建过程</span></a> 中找到。
+Finally compile everything by running:	最后，通过运行以下命令编译所有内容：
+Installing PCL	安装 PCL
+Install the result on docker:	在 docker 上安装结果：
+To get root access for just install command:	仅为安装命令获取 root 权限：
+Next steps	后续步骤
+All the steps mentioned in this tutorial should be performed at least once and after that just running the container command and building or installing is enough. Periodically though it is recommended to pull the latest image to have possible updates that are incorporated in the meantime.	本教程中提到的所有步骤至少应执行一次，之后只需运行容器命令并进行构建或安装即可。不过建议定期拉取最新镜像，以获取期间包含的更新。
+© Copyright .	© 版权所有。

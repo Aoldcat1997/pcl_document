@@ -1,0 +1,9 @@
+# group__search.html 中文翻译（页面专属条目）
+Overview	概述
+kd-trees (via libpcl_kdtree);	kd 树（通过 <b>libpcl_kdtree</b>）；
+octrees (via libpcl_octree);	八叉树（通过 <b>libpcl_octree</b>）；
+brute force;	暴力搜索；
+specialized search for organized datasets.	针对有序数据集的专用搜索。
+Requirements	要求
+Implementation of a simple brute force search algorithm.	简单暴力搜索算法的实现。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

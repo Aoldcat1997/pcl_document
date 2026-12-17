@@ -1,0 +1,278 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using DistCC to speed up compilation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=494f4e94"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Point Cloud Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">Using DistCC to speed up compilation</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Point Cloud Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Using DistCC to speed up compilation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-distcc-to-speed-up-compilation">
+<span id="distc"></span><h1>Using DistCC to speed up compilation<a class="headerlink" href="#using-distcc-to-speed-up-compilation" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="http://distcc.org/">distcc</a> is a program to distribute builds of C, C++,
+Objective C or Objective C++ code across several machines on a network.
+<cite>distcc</cite> should always generate the same results as a local build, is simple to
+install and use, and is usually much faster than a local compile.</p>
+<p><cite>distcc</cite> does not require all machines to share a filesystem, have synchronized
+clocks, or to have the same libraries or header files installed. They can even
+have different processors or operating systems, if cross-compilers are
+installed.</p>
+<p><cite>distcc</cite> is usually very easy to install – just follow the installation
+instructions on its web page. Here’s an example for Ubuntu systems:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">distcc</span>
+</pre></div>
+</div>
+<p>In each distributed build environment, there are usually two different roles:</p>
+<blockquote>
+<div><ul>
+<li><p><strong>server</strong></p>
+<p>Here, we call the <em>server</em>, the actual workstation/computer that is running
+a <cite>distcc</cite> daemon, and will perform the compilation. To run a <cite>distcc</cite>
+daemon on an Ubuntu system for example, you need to start the daemon,
+usually with something along the lines of:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">init</span><span class="o">.</span><span class="n">d</span><span class="o">/</span><span class="n">distcc</span> <span class="n">start</span>
+</pre></div>
+</div>
+<p>Once started, you should notice a few <cite>distcc</cite> processes idle-ing:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ps axw | grep distcc
+...
+30042 ?        SN     0:00 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127.0.0.1 --allow 10.0.0.0/21 --listen 0.0.0.0 --nice 10 --zeroconf
+30043 ?        SN     0:00 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127.0.0.1 --allow 10.0.0.0/21 --listen 0.0.0.0 --nice 10 --zeroconf
+30044 ?        SN     0:00 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127.0.0.1 --allow 10.0.0.0/21 --listen 0.0.0.0 --nice 10 --zeroconf
+</pre></div>
+</div>
+<p>Let’s assume for the sake of this example, that we have two machines,
+<em>wgsc11</em> and <em>wgsc12</em>, with <cite>distcc</cite> installed and running as a server
+daemon. These are the machines that we would like use to speed up the
+compilation of the PCL source tree.</p>
+</li>
+<li><p><strong>client</strong></p>
+<p>Here by client we refer to the workstation/computer that contains the source
+code to be compiled, in our case, where the PCL source code tree resides.</p>
+<p>The first thing that we need to do is tell <cite>cmake</cite> to use <cite>distcc</cite> instead
+of the default compiler. The easiest way to do this is to invoke <cite>cmake</cite>
+with pre-flags, like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[pcl] $ mkdir build &amp;&amp; cd build
+[pcl/build] $ CC=&quot;distcc gcc&quot; CXX=&quot;distcc g++&quot; cmake ..
+</pre></div>
+</div>
+<p>Sometimes compiling on systems supporting different SSE extensions will lead
+to problems. Setting PCL_ENABLE_SSE to false will solve this, like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[pcl/build] $ CC=&quot;distcc gcc&quot; CXX=&quot;distcc g++&quot; cmake -DPCL_ENABLE_SSE:BOOL=FALSE ../pcl
+</pre></div>
+</div>
+<p>The output of <code class="docutils literal notranslate"><span class="pre">CC=&quot;distcc</span> <span class="pre">gcc&quot;</span> <span class="pre">CXX=&quot;distcc</span> <span class="pre">g++&quot;</span> <span class="pre">cmake</span> <span class="pre">..</span></code> will generate
+something like this. Please note that this is just an example and that the
+messages might vary depending on your operating system and the way your
+library dependencies were compiled/installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>--<span class="w"> </span>The<span class="w"> </span>C<span class="w"> </span>compiler<span class="w"> </span>identification<span class="w"> </span>is<span class="w"> </span>GNU
+--<span class="w"> </span>The<span class="w"> </span>CXX<span class="w"> </span>compiler<span class="w"> </span>identification<span class="w"> </span>is<span class="w"> </span>GNU
+--<span class="w"> </span>Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>working<span class="w"> </span>C<span class="w"> </span>compiler:<span class="w"> </span>/usr/bin/distcc
+--<span class="w"> </span>Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>working<span class="w"> </span>C<span class="w"> </span>compiler:<span class="w"> </span>/usr/bin/distcc<span class="w"> </span>--<span class="w"> </span>works
+--<span class="w"> </span>Detecting<span class="w"> </span>C<span class="w"> </span>compiler<span class="w"> </span>ABI<span class="w"> </span>info
+--<span class="w"> </span>Detecting<span class="w"> </span>C<span class="w"> </span>compiler<span class="w"> </span>ABI<span class="w"> </span>info<span class="w"> </span>-<span class="w"> </span><span class="k">done</span>
+--<span class="w"> </span>Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>working<span class="w"> </span>CXX<span class="w"> </span>compiler:<span class="w"> </span>/usr/bin/distcc
+--<span class="w"> </span>Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>working<span class="w"> </span>CXX<span class="w"> </span>compiler:<span class="w"> </span>/usr/bin/distcc<span class="w"> </span>--<span class="w"> </span>works
+--<span class="w"> </span>Detecting<span class="w"> </span>CXX<span class="w"> </span>compiler<span class="w"> </span>ABI<span class="w"> </span>info
+--<span class="w"> </span>Detecting<span class="w"> </span>CXX<span class="w"> </span>compiler<span class="w"> </span>ABI<span class="w"> </span>info<span class="w"> </span>-<span class="w"> </span><span class="k">done</span>
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE3_EXTENSIONS
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE3_EXTENSIONS<span class="w"> </span>-<span class="w"> </span>Success
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE2_EXTENSIONS
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE2_EXTENSIONS<span class="w"> </span>-<span class="w"> </span>Success
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE_EXTENSIONS
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>HAVE_SSE_EXTENSIONS<span class="w"> </span>-<span class="w"> </span>Success
+--<span class="w"> </span>Found<span class="w"> </span>SSE3<span class="w"> </span>extensions,<span class="w"> </span>using<span class="w"> </span>flags:<span class="w"> </span>-msse3<span class="w"> </span>-mfpmath<span class="o">=</span>sse
+--<span class="w"> </span>Boost<span class="w"> </span>version:<span class="w"> </span><span class="m">1</span>.42.0
+--<span class="w"> </span>Found<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>Boost<span class="w"> </span>libraries:
+--<span class="w">   </span>system
+--<span class="w">   </span>filesystem
+--<span class="w">   </span>thread
+--<span class="w">   </span>date_time
+--<span class="w">   </span>iostreams
+--<span class="w"> </span>checking<span class="w"> </span><span class="k">for</span><span class="w"> </span>module<span class="w"> </span><span class="s1">&#39;eigen3&#39;</span>
+--<span class="w">   </span>found<span class="w"> </span>eigen3,<span class="w"> </span>version<span class="w"> </span><span class="m">3</span>.0.0
+--<span class="w"> </span>Found<span class="w"> </span>Eigen:<span class="w"> </span>/usr/include/eigen3
+--<span class="w"> </span>Eigen<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include/eigen3<span class="o">)</span>
+--<span class="w"> </span>checking<span class="w"> </span><span class="k">for</span><span class="w"> </span>module<span class="w"> </span><span class="s1">&#39;flann&#39;</span>
+--<span class="w">   </span>found<span class="w"> </span>flann,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.6.8
+--<span class="w"> </span>Found<span class="w"> </span>Flann:<span class="w"> </span>/usr/lib64/libflann_cpp_s.a
+--<span class="w"> </span>FLANN<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include,<span class="w"> </span>lib:<span class="w"> </span>optimized<span class="p">;</span>/usr/lib64/libflann_cpp_s.a<span class="p">;</span>debug<span class="p">;</span>/usr/lib64/libflann_cpp.so<span class="o">)</span>
+--<span class="w"> </span>checking<span class="w"> </span><span class="k">for</span><span class="w"> </span>module<span class="w"> </span><span class="s1">&#39;cminpack&#39;</span>
+--<span class="w">   </span>found<span class="w"> </span>cminpack,<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.0.90
+--<span class="w"> </span>Found<span class="w"> </span>CMinpack:<span class="w"> </span>/usr/lib64/libcminpack.so
+--<span class="w"> </span>CMinPack<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include/cminpack-1,<span class="w"> </span>libs:<span class="w"> </span>optimized<span class="p">;</span>/usr/lib64/libcminpack.so<span class="p">;</span>debug<span class="p">;</span>/usr/lib64/libcminpack.so<span class="o">)</span>
+--<span class="w"> </span>Try<span class="w"> </span>OpenMP<span class="w"> </span>C<span class="w"> </span><span class="nv">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span>-fopenmp<span class="o">]</span>
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>OpenMP_FLAG_DETECTED
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>OpenMP_FLAG_DETECTED<span class="w"> </span>-<span class="w"> </span>Success
+--<span class="w"> </span>Try<span class="w"> </span>OpenMP<span class="w"> </span>CXX<span class="w"> </span><span class="nv">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span>-fopenmp<span class="o">]</span>
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>OpenMP_FLAG_DETECTED
+--<span class="w"> </span>Performing<span class="w"> </span>Test<span class="w"> </span>OpenMP_FLAG_DETECTED<span class="w"> </span>-<span class="w"> </span>Success
+--<span class="w"> </span>Found<span class="w"> </span>OpenMP:<span class="w"> </span>-fopenmp
+--<span class="w"> </span>Found<span class="w"> </span>OpenNI:<span class="w"> </span>/usr/lib/libOpenNI.so
+--<span class="w"> </span>OpenNI<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include/openni,<span class="w"> </span>lib:<span class="w"> </span>/usr/lib/libOpenNI.so<span class="o">)</span>
+--<span class="w"> </span>ROS_ROOT<span class="w"> </span>/opt/ros/diamondback/ros
+--<span class="w"> </span>Found<span class="w"> </span>ROS<span class="p">;</span><span class="w"> </span>USE_ROS<span class="w"> </span>is<span class="w"> </span>OFF
+--<span class="w"> </span>Found<span class="w"> </span>GTest:<span class="w"> </span>/usr/lib/libgtest.so
+--<span class="w"> </span>Tests<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>built
+--<span class="w"> </span>Found<span class="w"> </span>Qhull:<span class="w"> </span>/usr/lib/libqhull.so
+--<span class="w"> </span>QHULL<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include/qhull,<span class="w"> </span>lib:<span class="w"> </span>optimized<span class="p">;</span>/usr/lib/libqhull.so<span class="p">;</span>debug<span class="p">;</span>/usr/lib/libqhull.so<span class="o">)</span>
+--<span class="w"> </span>VTK<span class="w"> </span>found<span class="w"> </span><span class="o">(</span>include:<span class="w"> </span>/usr/include/vtk-5.4<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/lib/openmpi/include<span class="p">;</span>/usr/lib/openmpi/include/openmpi<span class="p">;</span>/usr/include/tcl8.5<span class="p">;</span>/usr/include/python2.6<span class="p">;</span>/usr/include/tcl8.5<span class="p">;</span>/usr/lib/jvm/default-java/include<span class="p">;</span>/usr/lib/jvm/default-java/include<span class="p">;</span>/usr/lib/jvm/default-java/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include/libxml2<span class="p">;</span>/usr/include<span class="p">;</span>/usr/include/freetype2,<span class="w"> </span>lib:<span class="w"> </span>/usr/lib/vtk-5.4<span class="o">)</span>
+--<span class="w"> </span>Found<span class="w"> </span>Doxygen:<span class="w"> </span>/usr/bin/doxygen
+--<span class="w"> </span>Found<span class="w"> </span>CPack<span class="w"> </span>generators:<span class="w"> </span>DEB
+--<span class="w"> </span>The<span class="w"> </span>following<span class="w"> </span>subsystems<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>built:
+--<span class="w">   </span>common
+--<span class="w">   </span>octree
+--<span class="w">   </span>io
+--<span class="w">   </span>kdtree
+--<span class="w">   </span>range_image
+--<span class="w">   </span>features
+--<span class="w">   </span>sample_consensus
+--<span class="w">   </span>keypoints
+--<span class="w">   </span>filters
+--<span class="w">   </span>registration
+--<span class="w">   </span>segmentation
+--<span class="w">   </span>surface
+--<span class="w">   </span>visualization
+--<span class="w">   </span>global_tests
+--<span class="w"> </span>The<span class="w"> </span>following<span class="w"> </span>subsystems<span class="w"> </span>will<span class="w"> </span>not<span class="w"> </span>be<span class="w"> </span>built:
+--<span class="w"> </span>Configuring<span class="w"> </span><span class="k">done</span>
+--<span class="w"> </span>Generating<span class="w"> </span><span class="k">done</span>
+--<span class="w"> </span>Build<span class="w"> </span>files<span class="w"> </span>have<span class="w"> </span>been<span class="w"> </span>written<span class="w"> </span>to:<span class="w"> </span>/work/PCL/pcl/trunk/build
+</pre></div>
+</div>
+</li>
+</ul>
+<blockquote>
+<div><p>The important lines are:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span> <span class="n">Check</span> <span class="k">for</span> <span class="n">working</span> <span class="n">C</span> <span class="n">compiler</span><span class="p">:</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">distcc</span>
+<span class="o">--</span> <span class="n">Check</span> <span class="k">for</span> <span class="n">working</span> <span class="n">C</span> <span class="n">compiler</span><span class="p">:</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">distcc</span> <span class="o">--</span> <span class="n">works</span>
+<span class="o">--</span> <span class="n">Detecting</span> <span class="n">C</span> <span class="n">compiler</span> <span class="n">ABI</span> <span class="n">info</span>
+<span class="o">--</span> <span class="n">Detecting</span> <span class="n">C</span> <span class="n">compiler</span> <span class="n">ABI</span> <span class="n">info</span> <span class="o">-</span> <span class="n">done</span>
+<span class="o">--</span> <span class="n">Check</span> <span class="k">for</span> <span class="n">working</span> <span class="n">CXX</span> <span class="n">compiler</span><span class="p">:</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">distcc</span>
+<span class="o">--</span> <span class="n">Check</span> <span class="k">for</span> <span class="n">working</span> <span class="n">CXX</span> <span class="n">compiler</span><span class="p">:</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">distcc</span> <span class="o">--</span> <span class="n">works</span>
+</pre></div>
+</div>
+<p>The next step is to tell <cite>distcc</cite> which hosts it should use. Here we can
+decide whether we want to use the local workstation for compilation too, or
+just the machines running a <cite>distcc</cite> daemon (<em>wgsc11</em> and <em>wgsc12</em> in our
+example). The easiest way to pass this information to <cite>distcc</cite> is via
+environment variables. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">DISTCC_HOSTS</span><span class="o">=</span><span class="s1">&#39;localhost wgsc11 wgsc12&#39;</span>
+</pre></div>
+</div>
+<p>will tell <cite>distcc</cite> to use the local machine, as well as both the <cite>distcc</cite>
+servers, while:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">export</span> <span class="n">DISTCC_HOSTS</span><span class="o">=</span><span class="s1">&#39;wgsc11 wgsc12&#39;</span>
+</pre></div>
+</div>
+<p>will only use the <em>wgsc11</em> and <em>wgsc12</em> machines.</p>
+<p>Finally, the last step is to increase the number of parallel compile units we should use. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[pcl/build] $ make -j32
+</pre></div>
+</div>
+<p>will start <strong>32 processes</strong> and distribute them equally on the two <cite>distcc</cite> machines.</p>
+</div></blockquote>
+</div></blockquote>
+<p>The following plot shows an example of multiple <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-jX</span></code> invocations, for X
+ranging from 1 to 13. As it can be seen, the overall compile time is
+drastically reduced by using <cite>distcc</cite>, in this case with the CPU on the client
+machine almost idleing while the <em>wgsc11</em> and <em>wgsc12</em> machines do most of the
+work. The reason why the plot “saturates” is due to conditional dependencies in
+the compilation process, where certain libraries or binaries require others to
+be compiled first.</p>
+<img alt="_images/distcc_plot.png" src="_images/distcc_plot.png" />
+<p>For more information on how to configure <cite>distcc</cite> please visit <a class="reference external" href="http://distcc.org">http://distcc.org</a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<script>window.PCL_ZH_PAGE = "distcc.html";</script>
+<script src="_static/pcl-zh-overlay.js"></script>
+</body>
+</html>

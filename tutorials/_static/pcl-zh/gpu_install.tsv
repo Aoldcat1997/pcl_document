@@ -1,0 +1,24 @@
+# gpu_install.html 中文翻译
+__title__	配置你的 PC 以配合 PCL 使用 Nvidia GPU — Point Cloud Library 1.15.1-dev 文档
+Configuring your PC to use your Nvidia GPU with PCL	配置你的 PC 以配合 PCL 使用 Nvidia GPU
+In this tutorial you will learn how to configure your system to make it compatible to run the GPU methods provided by PCL. This tutorial is for Ubuntu, other Linux distributions can follow a similar process to set it up.	在本教程中，你将学习如何配置系统，使其能够运行 PCL 提供的 GPU 方法。本教程面向 Ubuntu，其他 Linux 发行版可以按照类似的流程进行设置。
+Windows is currently not officially supported for the GPU methods.	Windows 目前<strong>尚未</strong>正式支持 GPU 方法。
+Checking CUDA Version	检查 CUDA 版本
+In order to run the code you will need a system with an Nvidia GPU, having CUDA Toolkit v9.2+ installed. We will not be covering CUDA toolkit installation in this tutorial as there already exists many great tutorials for the same.	为了运行代码，你需要一台装有 Nvidia GPU 的系统，并已安装 CUDA Toolkit v9.2+。本教程不会涵盖 CUDA Toolkit 的安装，因为已经有许多非常好的相关教程。
+You can check your CUDA toolkit version using the following command:	你可以使用以下命令检查你的 CUDA Toolkit 版本：
+Checking C++ Version	检查 C++ 版本
+The GPU methods in PCL require a min version of GCC 7 or Clang 6 onwards (min version unknown). This will not be a problem if you are running Ubuntu 18.04 or later. However on Ubuntu 16.04, you will need to install GCC 7 or Clang 6 (lower versions not tested) manually because the versions available by default are: GCC 5 and Clang 3.8	PCL 中的 GPU 方法要求最低使用 GCC 7 或 Clang 6 及以上版本（最低版本未知）。如果你运行的是 Ubuntu 18.04 或更高版本，这不会成为问题。然而在 Ubuntu 16.04 上，你需要手动安装 GCC 7 或 Clang 6（较低版本未测试），因为默认提供的版本是：GCC 5 和 Clang 3.8。
+You can check your GCC and Clang version using the following commands:	你可以使用以下命令检查你的 GCC 和 Clang 版本：
+Installing GCC	安装 GCC
+To install GCC 7 run the following commands:	要安装 GCC 7，请运行以下命令：
+Set it as the default version:	将其设置为默认版本：
+Installing Eigen	安装 Eigen
+You will also need Eigen v3.3.7+, since the previous versions are incompatible with the latest CUDA versions. If you are on Ubuntu 20 or newer, then there is no issue since Eigen 3.3.7 is shipped by default. On older versions Eigen v3.3.7 will need to be installed manually:	你还需要 Eigen v3.3.7+，因为之前的版本与最新的 CUDA 版本不兼容。如果你使用的是 Ubuntu 20 或更新版本，则没有问题，因为默认已附带 Eigen 3.3.7。在较旧的版本上，需要手动安装 Eigen v3.3.7：
+Building PCL	构建 PCL
+Now you can get the latest git master (or another one) of PCL and configure your installation to use the CUDA functions.	现在你可以获取最新的 PCL git master（或其他版本），并将你的安装配置为使用 CUDA 函数。
+Go to your PCL root folder and do:	进入你的 PCL 根目录并执行：
+Press c to configure ccmake, press t to toggle to the advanced mode as a number of options only appear in advanced mode. The latest CUDA algorithms are being kept in the GPU project, for this the BUILD_GPU option needs to be on and the BUILD_gpu_<X> indicate the different GPU subprojects.	按 c 配置 ccmake，按 t 切换到高级模式，因为许多选项只在高级模式下才会出现。最新的 CUDA 算法保留在 GPU 项目中，因此需要开启 BUILD_GPU 选项，而 BUILD_gpu_<X> 指示不同的 GPU 子项目。
+Press c again to configure for you options, press g to generate the makefiles and to exit. Now the makefiles have been generated successfully and can be executed by doing:	再次按 c 配置你的选项，按 g 生成 makefile 并退出。现在 makefile 已成功生成，可以通过执行以下命令来运行：
+If you want to install your PCL installation for everybody to use:	如果你希望将 PCL 安装为所有用户都可使用：
+Now your installation is finished!	现在你的安装已完成！
+© Copyright .	© 版权所有。

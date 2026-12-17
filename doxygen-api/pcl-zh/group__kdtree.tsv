@@ -1,0 +1,12 @@
+# group__kdtree.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_kdtree library provides the kd-tree data-structure, using FLANN, that allows for fast nearest neighbor searches.	<b>pcl_kdtree</b> 库提供 kd 树数据结构（基于 <a href="http://www.cs.ubc.ca/research/flann/">FLANN</a>），可实现快速的<a href="https://en.wikipedia.org/wiki/Nearest_neighbor_search">nearest neighbor searches</a>。
+A Kd-tree (k-dimensional tree) is a space-partitioning data structure that stores a set of k-dimensional points in a tree structure that enables efficient range searches and nearest neighbor searches. Nearest neighbor searches are a core operation when working with point cloud data and can be used to find correspondences between groups of points or feature descriptors or to define the local neighborhood around a point or points.	<a href="https://en.wikipedia.org/wiki/Kd-tree">Kd-tree</a>（<em>k</em> 维树）是一种空间划分数据结构，以树结构存储一组 k 维点，从而支持高效的范围搜索与最近邻搜索。最近邻搜索是处理点云数据时的核心操作，可用于在点组或特征描述子之间查找对应关系，或用于定义某个点或点集的局部邻域。
+Requirements	要求
+KdTree represents the base spatial locator class for kd-tree implementations.	<a class="el" href="classpcl_1_1_kd_tree.html" title="KdTree represents the base spatial locator class for kd-tree implementations.">KdTree</a> 表示 kd 树实现的基类空间定位器类。
+KdTreeFLANN is a generic type of 3D spatial locator using kD-tree structures.	<a class="el" href="classpcl_1_1_kd_tree_f_l_a_n_n.html" title="KdTreeFLANN is a generic type of 3D spatial locator using kD-tree structures.">KdTreeFLANN</a> 是使用 kD 树结构的通用三维空间定位器类型。
+Get a set of approximate indices for a given point cloud into a reference point cloud.	获取给定点云在参考点云中的一组近似索引。
+The coordinates of the two point clouds can differ. The method uses an internal KdTree for finding the closest neighbors from cloud_in in cloud_ref.	两个点云的坐标可以不同。该方法使用内部 <a class="el" href="classpcl_1_1_kd_tree.html" title="KdTree represents the base spatial locator class for kd-tree implementations.">KdTree</a> 在 <em>cloud_ref</em> 中查找 <em>cloud_in</em> 的最近邻。
+the reference point cloud dataset	参考点云数据集
+the resultant set of nearest neighbor indices of cloud_in in cloud_ref	<em>cloud_in</em> 在 <em>cloud_ref</em> 中的最近邻索引结果集
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

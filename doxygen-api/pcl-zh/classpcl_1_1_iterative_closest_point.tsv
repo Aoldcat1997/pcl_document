@@ -1,0 +1,72 @@
+# classpcl_1_1_iterative_closest_point.html 中文翻译（页面专属条目）
+IterativeClosestPoint provides a base implementation of the Iterative Closest Point algorithm.	<b><a class="el" href="classpcl_1_1_iterative_closest_point.html" title="IterativeClosestPoint provides a base implementation of the Iterative Closest Point algorithm.">IterativeClosestPoint</a></b> 提供了迭代最近点算法的基础实现。
+The callback signature to the function updating intermediate source point cloud position during it's registration to the target point cloud.	在源点云向目标点云配准过程中更新中间源点云位置的回调函数签名。
+Provide a pointer to the input source (e.g., the point cloud that we want to align to the target)	设置输入源点云指针（例如希望与目标对齐的点云）
+Provide a pointer to the input target (e.g., the point cloud that we want to align the input source to)	设置输入目标点云指针（例如希望将输入源对齐到的点云）
+Set the number of threads to use.	设置使用的线程数。
+Provide a pointer to the transformation estimation object.	设置变换估计对象指针。
+Provide a pointer to the correspondence estimation object.	设置对应关系估计对象指针。
+Get a pointer to the input point cloud dataset target.	获取指向目标输入点云数据集的指针。
+Get a pointer to the search method used to find correspondences in the target cloud.	获取用于在目标点云中查找对应关系的搜索方法指针。
+Provide a pointer to the search object used to find correspondences in the source cloud (usually used by reciprocal correspondence finding).	设置用于在源点云中查找对应关系的搜索对象指针（通常用于双向对应关系查找）。
+Get a pointer to the search method used to find correspondences in the source cloud.	获取用于在源点云中查找对应关系的搜索方法指针。
+Get the final transformation matrix estimated by the registration method.	获取配准方法估计出的最终变换矩阵。
+Get the last incremental transformation matrix estimated by the registration method.	获取配准方法估计出的最近一次增量变换矩阵。
+Set the maximum number of iterations the internal optimization should run for.	设置内部优化应运行的最大迭代次数。
+Get the maximum number of iterations the internal optimization should run for, as set by the user.	获取用户设置的内部优化应运行的最大迭代次数。
+Set the number of iterations RANSAC should run for.	设置 RANSAC 应运行的迭代次数。
+Get the number of iterations RANSAC should run for, as set by the user.	获取用户设置的 RANSAC 应运行的迭代次数。
+Set the inlier distance threshold for the internal RANSAC outlier rejection loop.	设置内部 RANSAC 外点剔除循环的内点距离阈值。
+Get the inlier distance threshold for the internal outlier rejection loop as set by the user.	获取用户设置的内部外点剔除循环的内点距离阈值。
+Set the maximum distance threshold between two correspondent points in source <-> target.	设置源点云与目标点云中两个对应点之间的最大距离阈值。
+Get the maximum distance threshold between two correspondent points in source <-> target.	获取源点云与目标点云中两个对应点之间的最大距离阈值。
+Set the transformation epsilon (maximum allowable translation squared difference between two consecutive transformations) in order for an optimization to be considered as having converged to the final solution.	设置变换容差（两次连续变换之间允许的最大平移平方差），用于判定优化已收敛到最终解。
+Get the transformation epsilon (maximum allowable translation squared difference between two consecutive transformations) as set by the user.	获取用户设置的变换容差（两次连续变换之间允许的最大平移平方差）。
+Set the transformation rotation epsilon (maximum allowable rotation difference between two consecutive transformations) in order for an optimization to be considered as having converged to the final solution.	设置变换旋转容差（两次连续变换之间允许的最大旋转差异），用于判定优化已收敛到最终解。
+Get the transformation rotation epsilon (maximum allowable difference between two consecutive transformations) as set by the user (epsilon is the cos(angle) in a axis-angle representation).	获取用户设置的变换旋转容差（两次连续变换之间允许的最大差异；容差即轴角表示中的 cos(角度)）。
+Set the maximum allowed Euclidean error between two consecutive steps in the ICP loop, before the algorithm is considered to have converged.	设置判定算法收敛前，ICP 循环中连续两步之间允许的最大欧氏误差。
+Get the maximum allowed distance error before the algorithm will be considered to have converged, as set by the user.	获取用户设置的、判定算法收敛前允许的最大距离误差。
+Provide a boost shared pointer to the PointRepresentation to be used when comparing points.	设置比较点时使用的 <a class="el" href="classpcl_1_1_point_representation.html" title="PointRepresentation provides a set of methods for converting a point structs/object into an n-dimensi...">PointRepresentation</a> 的 boost 共享指针。
+Register the user callback function which will be called from registration thread in order to update point cloud obtained after each iteration.	注册用户回调函数，配准线程将在每次迭代后调用它来更新所得点云。
+Obtain the Euclidean fitness score (e.g., mean of squared distances from the source to the target)	获取欧氏适应度得分（例如源到目标距离平方的均值）
+Obtain the Euclidean fitness score (e.g., mean of squared distances from the source to the target) from two sets of correspondence distances (distances between source and target points)	由两组对应关系距离（源点与目标点之间的距离）获取欧氏适应度得分（例如源到目标距离平方的均值）
+Return the state of convergence after the last align run.	返回上次对齐运行后的收敛状态。
+Call the registration algorithm which estimates the transformation and returns the transformed source (input) as output.	调用配准算法估计变换，并以 <em>output</em> 形式返回变换后的源（输入）点云。
+Abstract class get name method.	抽象类的 get name 方法。
+Internal computation initialization.	内部计算初始化。
+Internal computation when reciprocal lookup is needed.	需要双向查找时进行的内部计算。
+Add a new correspondence rejector to the list.	向列表中添加新的对应关系拒绝器。
+Get the list of correspondence rejectors.	获取对应关系拒绝器列表。
+Remove the i-th correspondence rejector in the list.	移除列表中第 i 个对应关系拒绝器。
+Clear the list of correspondence rejectors.	清空对应关系拒绝器列表。
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+Rigid transformation computation method with initial guess.	带初始猜测的刚体变换计算方法。
+Search for the closest nearest neighbor of a given point.	搜索给定点的最近邻。
+The registration method name.	配准方法名称。
+A pointer to the spatial search object of the source.	指向源点云空间搜索对象的指针。
+The number of iterations the internal optimization ran for (used internally).	内部优化已运行的迭代次数（内部使用）。
+The maximum number of iterations the internal optimization should run for.	内部优化应运行的最大迭代次数。
+The number of iterations RANSAC should run for.	RANSAC 应运行的迭代次数。
+The input point cloud dataset target.	目标输入点云数据集。
+The final transformation matrix estimated by the registration method after N iterations.	配准方法经 N 次迭代后估计出的最终变换矩阵。
+The transformation matrix estimated by the registration method.	配准方法估计出的变换矩阵。
+The previous transformation matrix estimated by the registration method (used internally).	配准方法估计出的上一次变换矩阵（内部使用）。
+The maximum difference between two consecutive transformations in order to consider convergence (user defined).	判定收敛所需的两次连续变换之间的最大差异（用户定义）。
+The maximum rotation difference between two consecutive transformations in order to consider convergence (user defined).	判定收敛所需的两次连续变换之间的最大旋转差异（用户定义）。
+The maximum allowed Euclidean error between two consecutive steps in the ICP loop, before the algorithm is considered to have converged.	判定算法收敛前，ICP 循环中连续两步之间允许的最大欧氏误差。
+The maximum distance threshold between two correspondent points in source <-> target.	源与目标点云中两个对应点之间的最大距离阈值。
+The inlier distance threshold for the internal RANSAC outlier rejection loop.	内部 RANSAC 外点剔除循环的内点距离阈值。
+Holds internal convergence state, given user parameters.	在给定用户参数下保存内部收敛状态。
+The minimum number of correspondences that the algorithm needs before attempting to estimate the transformation.	算法在尝试估计变换之前所需的最小对应关系数。
+The set of correspondences determined at this ICP step.	本次 ICP 步骤确定的对应关系集合。
+A TransformationEstimation object, used to calculate the 4x4 rigid transformation.	用于计算 4x4 刚体变换的 TransformationEstimation 对象。
+A CorrespondenceEstimation object, used to estimate correspondences between the source and the target cloud.	用于估计源点云与目标点云之间对应关系的 CorrespondenceEstimation 对象。
+The list of correspondence rejectors to use.	使用的对应关系拒绝器列表。
+Variable that stores whether we have a new target cloud, meaning we need to pre-process it again.	保存是否获得新目标点云的变量，为真时需要重新对其进行预处理。
+Variable that stores whether we have a new source cloud, meaning we need to pre-process it again.	保存是否获得新源点云的变量，为真时需要重新对其进行预处理。
+A flag which, if set, means the tree operating on the target cloud will never be recomputed.	若置位，表示作用于目标点云的树永不重新计算。
+A flag which, if set, means the tree operating on the source cloud will never be recomputed.	若置位，表示作用于源点云的树永不重新计算。
+Callback function to update intermediate source point cloud position during it's registration to the target point cloud.	在源点云向目标点云配准过程中更新中间源点云位置的回调函数。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+the input point cloud	输入点云
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

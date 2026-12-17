@@ -1,0 +1,111 @@
+# pcl_style_guide.html 中文翻译
+__title__	PCL C++ 编程风格指南 — Point Cloud Library 1.15.1-dev 文档
+PCL C++ Programming Style Guide	PCL C++ 编程风格指南
+To make sure that all code in PCL is coherent and easily understood by other developers and users, we follow a set of strict rules that everyone should adopt. These rules are not to be broken unless there is a very good reason to do so. Changes to these rules are always possible, but the person proposing and changing a rule will have the unfortunate task to go and apply the rule change to all the existing code.	为了确保 PCL 中的所有代码保持一致、易于被其他开发者和用户理解，我们遵循一套每个人都应采纳的严格规则。除非有非常充分的理由，否则不应违反这些规则。这些规则始终可以更改，但提出并修改规则的人将不幸承担一项任务：将规则更改应用到所有现有代码中。
+Table of Contents	目录
+1. Naming	<a class="reference internal" href="#naming" id="id4">1. 命名</a>
+1.1. Files	<a class="reference internal" href="#files" id="id5">1.1. 文件</a>
+1.2. Directories	<a class="reference internal" href="#directories" id="id6">1.2. 目录</a>
+1.3. Includes	<a class="reference internal" href="#includes" id="id7">1.3. 包含语句</a>
+1.4. Defines & Macros	<a class="reference internal" href="#defines-macros" id="id8">1.4. 定义与宏</a>
+1.5. Namespaces	<a class="reference internal" href="#namespaces" id="id9">1.5. 命名空间</a>
+1.6. Classes / Structs	<a class="reference internal" href="#classes-structs" id="id10">1.6. 类 / 结构体</a>
+1.7. Functions / Methods	<a class="reference internal" href="#functions-methods" id="id11">1.7. 函数 / 方法</a>
+1.8. Variables	<a class="reference internal" href="#variables" id="id12">1.8. 变量</a>
+1.8.1. Iterators	<a class="reference internal" href="#iterators" id="id13">1.8.1. 迭代器</a>
+1.8.2. Constants	<a class="reference internal" href="#constants" id="id14">1.8.2. 常量</a>
+1.8.3. Member variables	<a class="reference internal" href="#member-variables" id="id15">1.8.3. 成员变量</a>
+1.9. Return statements	<a class="reference internal" href="#return-statements" id="id16">1.9. return 语句</a>
+2. Indentation and Formatting	<a class="reference internal" href="#indentation-and-formatting" id="id17">2. 缩进与格式</a>
+2.1. Namespaces	<a class="reference internal" href="#id1" id="id18">2.1. 命名空间</a>
+2.2. Classes	<a class="reference internal" href="#classes" id="id19">2.2. 类</a>
+2.3. Functions / Methods	<a class="reference internal" href="#id2" id="id20">2.3. 函数 / 方法</a>
+2.4. Braces	<a class="reference internal" href="#braces" id="id21">2.4. 大括号</a>
+2.5. Spacing	<a class="reference internal" href="#spacing" id="id22">2.5. 空格</a>
+2.6. Automatic code formatting	<a class="reference internal" href="#automatic-code-formatting" id="id23">2.6. 自动代码格式化</a>
+2.6.1. Script usage	<a class="reference internal" href="#script-usage" id="id24">2.6.1. 脚本用法</a>
+2.7. Includes	<a class="reference internal" href="#id3" id="id25">2.7. 包含语句</a>
+3. Structuring	<a class="reference internal" href="#structuring" id="id26">3. 结构组织</a>
+3.1. Classes and API	<a class="reference internal" href="#classes-and-api" id="id27">3.1. 类与 API</a>
+3.2. Passing arguments	<a class="reference internal" href="#passing-arguments" id="id28">3.2. 参数传递</a>
+3.3. Object declaration	<a class="reference internal" href="#object-declaration" id="id29">3.3. 对象声明</a>
+3.3.1 Use of auto	<a class="reference internal" href="#use-of-auto" id="id30">3.3.1 使用 auto</a>
+3.3.2 Type qualifiers of variables	<a class="reference internal" href="#type-qualifiers-of-variables" id="id31">3.3.2 变量的类型限定符</a>
+All files should be under_scored.	所有文件都应采用 <strong>under_scored</strong> 命名。
+Header files have the extension .h	头文件的扩展名为 <strong>.h</strong>
+Templated implementation files have the extension .hpp	模板化实现文件的扩展名为 <strong>.hpp</strong>
+Source files have the extension .cpp	源文件的扩展名为 <strong>.cpp</strong>
+All directories and subdirectories should be under_scored.	所有目录和子目录都应采用 <strong>under_scored</strong> 命名。
+Header files should go under include/	头文件应放在 <strong>include/</strong> 下
+Templated implementation files should go under include/impl/	模板化实现文件应放在 <strong>include/impl/</strong> 下
+Source files should go under src/	源文件应放在 <strong>src/</strong> 下
+Include statements are made with “quotes” only if the file is in the same directory, in any other case the include statement is made with <chevron_brackets>, e.g.:	仅当文件位于同一目录时，include 语句才使用 <strong>“引号”</strong>；其他所有情况均使用 <strong>&lt;尖括号&gt;</strong>，例如：
+Macros should all be ALL_CAPITALS_AND_UNDERSCORED.	宏应全部为 <strong>ALL_CAPITALS_AND_UNDERSCORED</strong>。
+Include guards are not implemented with defines, instead #pragma once should be used.	包含保护（include guard）不使用 define 实现，而应使用 <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">once</span></code>。
+Namespaces should be under_scored, e.g.:	命名空间应采用 <strong>under_scored</strong> 命名，例如：
+Class names (and other type names) should be CamelCased. Exception: if the class name contains a short acronym, the acronym itself should be all capitals. Class and struct names are preferably nouns: PFHEstimation instead of EstimatePFH.	类名（以及其他类型名）应采用 <strong>CamelCased</strong>（大驼峰命名）。例外：如果类名包含一个较短的缩写，则该缩写本身应全部大写。类和结构体名称最好是<strong>名词</strong>：如 PFHEstimation 而不是 EstimatePFH。
+Correct examples:	正确示例：
+Functions and class method names should be camelCased, and arguments are under_scored. Function and method names are preferably verbs, and the name should make clear what it does: checkForErrors() instead of errorCheck(), dumpDataToFile() instead of dataFile().	函数和类方法名应采用 <strong>camelCased</strong>（小驼峰命名），参数应采用 <strong>under_scored</strong>。函数和方法名最好是<strong>动词</strong>，并且名称应明确表达其功能：如 checkForErrors() 而不是 errorCheck()，dumpDataToFile() 而不是 dataFile()。
+Correct usage:	正确用法：
+Variable names should be under_scored.	变量名应采用 <strong>under_scored</strong> 命名。
+Iterator variables should indicate what they’re iterating over, e.g.:	迭代器变量应表明其正在迭代的对象，例如：
+Constants should be ALL_CAPITALS, e.g.:	常量应为 <strong>ALL_CAPITALS</strong>，例如：
+Variables that are members of a class are under_scored_, with a trailing underscore added, e.g.:	作为类成员的变量采用 <strong>under_scored_</strong> 命名，并添加尾部下划线，例如：
+Return statements should have their values in parentheses, e.g.:	return 语句的值应放在括号中，例如：
+The standard indentation for each block in PCL is 2 spaces. Under no circumstances, tabs or other spacing measures should be used. PCL uses a variant of the GNU style formatting.	PCL 中每个代码块的标准缩进为 <strong>2 个空格</strong>。在任何情况下都不应使用制表符或其他间距方式。PCL 使用 GNU 风格格式的一种变体。
+In both header and implementation files, namespaces are to be explicitly declared, and their contents should not be indented, like clang-format enforces in the Formatting CI job, e.g.:	在头文件和实现文件中，命名空间都应显式声明，且其内容不应缩进，正如 clang-format 在 Formatting CI 任务中所强制要求的那样，例如：
+The template parameters of a class should be declared on a different line, e.g.:	类的模板参数应声明在不同的行上，例如：
+The return type of each function declaration must be placed on a different line, e.g.:	每个函数声明的返回类型必须放在不同的行上，例如：
+Same for the implementation/definition, e.g.:	实现/定义同样如此，例如：
+or	或
+Braces, both open and close, go on their own lines, e.g.:	左、右大括号都应各自独占一行，例如：
+Braces can be omitted if the enclosed block is a single-line statement, e.g.:	如果所包围的代码块是单行语句，可以省略大括号，例如：
+We’ll say it again: the standard indentation for each block in PCL is 2 spaces. We also include a space before the bracketed list of arguments to a function/method, e.g.:	我们再说一遍：PCL 中每个代码块的标准缩进为 <strong>2 个空格</strong>。我们还会在函数/方法的括号参数列表前加一个空格，例如：
+Class and struct members are indented by 2 spaces. Access qualifiers (public, private and protected) are put at the indentation level of the class body and members affected by these qualifiers are indented by one more level, i.e. 2 spaces. E.g.:	类和结构体的成员缩进 <strong>2 个空格</strong>。访问限定符（public、private 和 protected）放在类体的缩进层级上，受这些限定符影响的成员再缩进一级，即 2 个空格。例如：
+We currently use clang-format-10 as the tool for auto-formatting our C++ code. Please note that different versions of clang-format can result in slightly different outputs.	我们目前使用 clang-format-10 作为自动格式化 C++ 代码的工具。请注意，不同版本的 clang-format 可能会产生略有不同的输出。
+The style rules mentioned in this document are enforced via PCL’s .clang-format file. The style files which were previously distributed should now be considered deprecated.	本文档中提到的风格规则通过 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/.clang-format">PCL 的 .clang-format 文件</a>强制执行。以前分发的样式文件现在应视为已弃用。
+For the integration of clang-format with various text editors and IDE’s, refer to this page.	有关将 clang-format 与各种文本编辑器和 IDE 集成的信息，请参阅<a class="reference external" href="https://clang.llvm.org/docs/ClangFormat.html">此页面</a>。
+Details about the style options used can be found here.	有关所用样式选项的详细信息，可以在<a class="reference external" href="https://clang.llvm.org/docs/ClangFormatStyleOptions.html">此处</a>找到。
+PCL also creates a build target ‘format’ to format the whitelisted directories using clang-format.	PCL 还创建了一个构建目标 ‘format’，用于使用 clang-format 格式化白名单中的目录。
+Command line usage:	命令行用法：
+For consistent usage, headers should be included in the following order with alphabetical grouping ensured:	为保证用法一致，头文件应按以下顺序包含，并确保按字母顺序分组：
+PCL headers	PCL 头文件
+All modular PCL includes, except main includes of common module.	所有模块化的 PCL include，但 common 模块的主要 include 除外。
+Examples:	示例：
+The main PCL includes of common module. These are the header files in the pcl/common/include/pcl/ directory.	common 模块的主要 PCL include。这些是 <code class="docutils literal notranslate"><span class="pre">pcl/common/include/pcl/</span></code> 目录中的头文件。
+Major 3rd-Party components of tests and modules	测试和模块的主要第三方组件
+gtest	gtest
+boost	boost
+Eigen	Eigen
+flann	flann
+Major 3rd-Party components of apps	应用的主要第三方组件
+Qt	Qt
+ui-files	ui-files
+vtk	vtk
+Minor 3rd-Party components	次要第三方组件
+librealsense	librealsense
+ros/message_filters	ros/message_filters
+opencv/opencv2	opencv/opencv2
+tide	tide
+thrust	thrust
+OpenGL, GL & GLUT	OpenGL, GL & GLUT
+C++ standard library headers (alphabetical)	C++ 标准库头文件（按字母顺序）
+Others	其他
+This style can also be enforced via clang-format. For usage instructions, refer 2.6. Automatic code formatting.	该风格也可以通过 clang-format 强制执行。有关用法说明，请参阅 <a class="reference internal" href="#automatic-code-formatting">2.6. 自动代码格式化</a>。
+For most classes in PCL, it is preferred that the interface (all public members) does not contain variables and only two types of methods:	对于 PCL 中的大多数类，建议接口（所有公共成员）不包含变量，而只包含两类方法：
+The first method type is the get/set type that allows to manipulate the parameters and input data used by the class.	第一类方法是 get/set 类型，用于操作该类使用的参数和输入数据。
+The second type of methods is actually performing the class functionality and produces output, e.g. compute, filter, segment.	第二类方法实际执行类的功能并产生输出，例如 compute、filter、segment。
+For get/set type methods the following rules apply:	对于 get/set 类型的方法，适用以下规则：
+If large amounts of data needs to be set (usually the case with input data in PCL) it is preferred to pass a boost shared pointer instead of the actual data.	如果需要设置大量数据（在 PCL 中通常是输入数据的情况），最好传递 boost 共享指针，而不是实际数据。
+Getters always need to pass exactly the same types as their respective setters and vice versa.	getter 传递的类型必须与相应的 setter 完全一致，反之亦然。
+For getters, if only one argument needs to be passed this will be done via the return keyword. If two or more arguments need to be passed they will all be passed by reference instead.	对于 getter，如果只需传递一个参数，则通过 return 关键字返回；如果需要传递两个或多个参数，则全部通过引用传递。
+For the compute, filter, segment, etc. type methods the following rules apply:	对于 compute、filter、segment 等类型的方法，适用以下规则：
+The output arguments are preferably non-pointer type, regardless of data size.	无论数据大小如何，输出参数最好为非指针类型。
+The output arguments will always be passed by reference.	输出参数始终通过引用传递。
+For Iterators auto must be used as much as possible	对于迭代器，应尽可能使用 auto
+In all the other cases auto can be used at the author’s discretion	在所有其他情况下，作者可自行决定是否使用 auto
+Use const auto references by default in range loops. Drop the const if the item needs to be modified.	在范围 for 循环中默认使用 const auto 引用。如果需要修改元素，则去掉 const。
+Declare variables const when they don’t need to be modified.	当变量无需修改时，将其声明为 const。
+Use const references whenever you don’t need a copy of the variable.	只要不需要变量的副本，就使用 const 引用。
+Use of unsigned variables if the value is sure to not go negative by use and by definition of the variable	如果根据用途和变量定义可以确定其值不会为负，则使用无符号变量
+© Copyright .	© 版权所有。

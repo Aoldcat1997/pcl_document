@@ -1,0 +1,8 @@
+# classpcl_1_1cuda_1_1_sample_consensus_model1_point_plane.html 中文翻译（页面专属条目）
+Select all the points which respect the given model coefficients as inliers.	选取所有符合给定模型系数的点作为内点。
+Constructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1cuda_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的构造函数。
+Destructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1cuda_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的析构函数。
+the point indices found as possible good candidates for creating a valid model	作为构建有效模型候选而找到的点索引
+the resultant model coefficients	得到的模型系数
+the coefficients of a plane model that we need to compute distances to	需要计算距离的平面模型系数
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

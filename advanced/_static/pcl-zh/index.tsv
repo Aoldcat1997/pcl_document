@@ -1,0 +1,36 @@
+# index.html 中文翻译
+__title__	编译 PCL — Point Cloud Library 1.15.1-dev 文档
+Compiling PCL	编译 PCL
+The following presents a set of advanced topics regarding PCL.	下文介绍 PCL 的一些进阶主题。
+PCL uses modern C++ template programming in order to achieve maximum generality and reusability of its components. Due to intricate details of the current generation of C++ compilers however, the usage of templated code introduces additional compile-time delays. We present a series of tricks that, if used appropriately, will save you a lot of headaches and will speed up the compilation of your project.	PCL 采用现代 C++ 模板编程，以实现其组件的最大通用性和可复用性。然而，由于当前一代 C++ 编译器的复杂细节，使用模板代码会带来额外的编译延迟。我们提供了一系列技巧，如果使用得当，将为您省去大量麻烦，并加快项目的编译速度。
+Using CCache to speed up compilation	<a class="reference internal" href="c_cache.html#c-cache"><span class="std std-ref">使用 CCache 加速编译</span></a>
+CCache is a compiler cache. It speeds up recompilation by caching previous compilations and detecting when the same compilation is being done again. Supported languages are C, C++, Objective-C and Objective-C++.	<cite>CCache</cite> 是一种编译器缓存。它通过缓存以前的编译结果，并检测是否正在重复相同的编译，来加快重新编译的速度。支持的语言有 C、C++、Objective-C 和 Objective-C++。
+Using DistCC to speed up compilation	<a class="reference internal" href="distcc.html#distc"><span class="std std-ref">使用 DistCC 加速编译</span></a>
+distcc is a program to distribute builds of C, C++, Objective C or Objective C++ code across several machines on a network. distcc should always generate the same results as a local build, is simple to install and use, and is usually much faster than a local compile.	<cite>distcc</cite> 是一个将 C、C++、Objective C 或 Objective C++ 代码构建分发到网络中多台机器上运行的程序。distcc 应始终生成与本地构建相同的结果，安装和使用都很简单，而且通常比本地编译快得多。
+Compiler optimizations	<a class="reference internal" href="compiler_optimizations.html#compiler-optimizations"><span class="std std-ref">编译器优化</span></a>
+Depending on what compiler optimizations you use, your code might behave differently, both at compile time and at run time.	根据所使用的编译器优化选项不同，代码在编译时和运行时的行为可能会有所不同。
+Single compilation units	<a class="reference internal" href="single_compile_unit.html#single-compile-unit"><span class="std std-ref">单一编译单元</span></a>
+In certain cases, it’s better to concatenate source files into single compilation units to speed up compiling.	在某些情况下，将源文件合并为单一编译单元以加快编译会更好。
+Developing PCL code	开发 PCL 代码
+To make our lives easier, and to be able to read and integrate code from each other without causing ourselves headaches, we assembled a set of rules for PCL development that everyone should follow:	为了让我们更轻松地工作，并能够相互阅读和集成代码而不至于头疼，我们制定了一套每个人都应遵循的 PCL 开发规则：
+Rules	规则
+if you make important commits, please _add the commit log_ or something similar _to the changelist page_ (https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md);	如果你做了重要的提交，请<strong>_将提交日志添加</strong>或类似内容<strong>_到变更列表页面_</strong>（<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md">https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md</a>）；
+if you change anything in an existing algorithm, _make sure that there are unit tests_ for it and _make sure that they pass before you commit_ the code;	如果你修改了现有算法中的任何内容，请<strong>_确保为其编写了单元测试_</strong>，并<strong>_确保这些测试在提交代码前通过_</strong>；
+if you add a new algorithm or method, please _document the code in a similar manner to the existing PCL code_ (or better!), and _add some minimal unit tests_ before you commit it;	如果你添加了新算法或方法，请<strong>_以与现有 PCL 代码类似的方式为代码编写文档_</strong>（甚至更好！），并在提交前<strong>_添加一些最基本的单元测试_</strong>；
+method definitions go into (include/.h), templated implementations go into (include/impl/.hpp), non-templated implementations go into (src/.cpp), and unit tests go in (test/.cpp);	方法定义放在 (include/.h) 中，模板化实现放在 (include/impl/.hpp) 中，非模板化实现放在 (src/.cpp) 中，单元测试放在 (test/.cpp) 中；
+last but not least, please _respect the same naming and indentation guidelines_ as you see in the PCL C++ Programming Style Guide.	最后但同样重要的是，请<strong>_遵守相同的命名和缩进规范_</strong>，参见 <a class="reference internal" href="pcl_style_guide.html#pcl-style-guide"><span class="std std-ref">PCL C++ Programming Style Guide</span></a>。
+PCL C++ Programming Style Guide	<a class="reference internal" href="pcl_style_guide.html#pcl-style-guide"><span class="std std-ref">PCL C++ 编程风格指南</span></a>
+Please follow the following naming and indentation rules when developing code for PCL.	在为 PCL 开发代码时，请遵循以下命名和缩进规则。
+Exceptions in PCL	<a class="reference internal" href="exceptions_guide.html#exceptions-guide"><span class="std std-ref">PCL 中的异常</span></a>
+Short documentation on how to add new, throw and handle exceptions in PCL.	关于如何在 PCL 中添加新异常、抛出和处理异常的简要文档。
+PCL 2.x API consideration guide	<a class="reference internal" href="pcl2.html#pcl2"><span class="std std-ref">PCL 2.x API 考虑指南</span></a>
+An in-depth discussion about the PCL 2.x API can be found here.	可以在此找到关于 PCL 2.x API 的深入讨论。
+Committing changes to the git master	向 git master 提交更改
+In order to oversee the commit messages more easier and that the changelist looks homogeneous please keep the following format:	为了更方便地查看提交消息，并使变更列表看起来一致，请遵循以下格式：
+“* <fixed|bugfix|changed|new> X in @<classname>@ (#<bug number>)”	“* <fixed|bugfix|changed|new> X in @<classname>@ (#<bug number>)”
+Improving the PCL documentation	改进 PCL 文档
+How to write a good tutorial	<a class="reference internal" href="how_to_write_a_tutorial.html#how-to-write-a-tutorial"><span class="std std-ref">如何编写优秀的教程</span></a>
+In case you want to contribute/help PCL by improving the existing documentation and tutorials/examples, please read our short guide on how to start.	如果你想通过改进现有文档和教程/示例来为 PCL 做贡献/提供帮助，请阅读我们的简要入门指南。
+How to build a minimal example	如何构建最小示例
+In case you need help to debug your code, please follow this guidelines to write a minimal example.	如果你需要帮助调试代码，请遵循以下指南编写一个最小示例。
+© Copyright .	© 版权所有。

@@ -1,0 +1,13 @@
+# classpcl_1_1registration_1_1_transformation_estimation_dual_quaternion.html 中文翻译（页面专属条目）
+Estimate a rigid rotation transformation between a source and a target.	估计源与目标之间的刚体旋转变换。
+The class is templated on the source and target point types as well as on the output scalar of the transformation matrix (i.e., float or double). Default: float.	该类以源点类型、目标点类型以及变换矩阵的输出标量类型（即 float 或 double）为模板参数。默认：float。
+the source point cloud dataset	源点云数据集
+the vector of indices describing the points of interest in cloud_src	描述 <em>cloud_src</em> 中关注点的索引向量
+the target point cloud dataset	目标点云数据集
+the vector of indices describing the correspondences of the interest points from indices_src	描述来自 <em>indices_src</em> 的关注点对应关系的索引向量
+the resultant transformation matrix	得到的变换矩阵
+Implements pcl::registration::TransformationEstimation< PointSource, PointTarget, Scalar >.	实现 <a class="el" href="classpcl_1_1registration_1_1_transformation_estimation.html#a961cb1f6ab32cd1171e561fc272336c7">pcl::registration::TransformationEstimation&lt; PointSource, PointTarget, Scalar &gt;</a>。
+the vector of correspondences between source and target point cloud	源点云与目标点云之间对应关系的向量
+an iterator over the source point cloud dataset	源点云数据集的迭代器
+an iterator over the target point cloud dataset	目标点云数据集的迭代器
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

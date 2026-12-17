@@ -1,0 +1,5 @@
+# singletonpcl_1_1people_1_1_head_based_subclustering.html 中文翻译（页面专属条目）
+Constructor. More...	构造函数。<a href="#ad10dde3752cb16cf7208d64a3396ef42">More...</a>
+Destructor. More...	析构函数。<a href="#a2d34a7bc094d9b0478c05304ebb84221">More...</a>
+if true, the sensor is considered to be vertically placed (portrait mode)	为 true 时认为传感器竖直放置（竖屏模式）
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

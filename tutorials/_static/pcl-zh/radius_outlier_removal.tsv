@@ -1,0 +1,16 @@
+# radius_outlier_removal.html 中文翻译
+__title__	使用 RadiusOutlierRemoval 滤波器去除离群点 — Point Cloud Library 1.15.1-dev 文档
+Removing outliers using a RadiusOutlierRemoval filter	使用 RadiusOutlierRemoval 滤波器去除离群点
+This document demonstrates how to create and use a RadiusOutlierRemoval object that can be used to remove points from a PointCloud that do not have a given number of neighbors within a specific radius from their location.	本文档演示如何创建和使用 RadiusOutlierRemoval 对象，该对象可用于从 PointCloud 中移除那些在其位置周围特定半径内没有给定数量邻居的点。
+The code	代码
+First, create a file, let’s say, radius_outlier_removal.cpp in your favorite editor, and place the following inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 radius_outlier_removal.cpp，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+In the following lines, we define the PointCloud structures, fill in the input cloud and display it’s contents to the screen.	在以下几行中，我们定义了 PointCloud 结构，填入输入点云，并将其内容显示到屏幕上。
+Then, we create the RadiusOutlierRemoval filter object, set it’s parameters and apply it to our input cloud. The radius of search is set to 0.8, and a point must have a minimum of 2 neighbors in that radius to be kept as part of the PointCloud.	然后，我们创建 RadiusOutlierRemoval 滤波器对象，设置其参数并将其应用于输入点云。搜索半径设置为 0.8，一个点在该半径内必须至少有 2 个邻居，才能作为 PointCloud 的一部分被保留。
+This final block of code just displays the contents of the resulting PointCloud to the screen.	最后这段代码只是将结果 PointCloud 的内容显示到屏幕上。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

@@ -1,0 +1,29 @@
+# visualization.html 中文翻译
+__title__	PCL 可视化概览 — Point Cloud Library 1.15.1-dev 文档
+PCL Visualization overview	PCL 可视化概览
+The pcl_visualization library was built for the purpose of being able to quickly prototype and visualize the results of algorithms operating on 3D point cloud data. Similar to OpenCV’s highgui routines for displaying 2D images and for drawing basic 2D shapes on screen, the library offers:	<strong>pcl_visualization</strong> 库的构建目的是能够快速地对作用于 3D 点云数据的算法结果进行原型设计和可视化。与 OpenCV 中用于显示 2D 图像和在屏幕上绘制基本 2D 形状的 <strong>highgui</strong> 例程类似，该库提供：
+methods for rendering and setting visual properties (colors, point sizes, opacity, etc) for any n-D point cloud datasets in pcl::PointCloud<T> format;	用于渲染任何 pcl::PointCloud<T> 格式的 n-D 点云数据集并设置其视觉属性（颜色、点大小、不透明度等）的方法；
+methods for drawing basic 3D shapes on screen (e.g., cylinders, spheres, lines, polygons, etc) either from sets of points or from parametric equations;	用于在屏幕上绘制基本 3D 形状（例如圆柱体、球体、直线、多边形等）的方法，可以基于点集或参数方程进行绘制；
+a histogram visualization module (PCLHistogramVisualizer) for 2D plots;	用于 2D 绘图的直方图可视化模块（PCLHistogramVisualizer）；
+a multitude of Geometry and Color handler for pcl::PointCloud<T> datasets;	用于 pcl::PointCloud<T> 数据集的多种 Geometry（几何）和 Color（颜色）处理器；
+a pcl::RangeImage visualization module.	pcl::RangeImage 可视化模块。
+The package makes use of the VTK library for 3D rendering for range image and 2D operations.	该软件包利用 VTK 库进行距离图像和 2D 操作相关的 3D 渲染。
+For implementing your own visualizers, take a look at the tests and examples accompanying the library.	如需实现你自己的可视化器，请查看库附带的测试和示例。
+Note	注意
+Due to historical reasons, PCL 1.x stores RGB data as a packed float (to preserve backward compatibility). To learn more about this, please see the PointXYZRGB.	由于历史原因，PCL 1.x 将 RGB 数据存储为打包的 float（以保持向后兼容性）。要了解更多信息，请参见 <a class="reference external" href="../doxygen-api/structpcl_1_1_point_x_y_z_r_g_b.html">PointXYZRGB</a>。
+Simple Cloud Visualization	简单点云可视化
+If you just want to visualize something in your app with a few lines of code, use a snippet like the following one:	如果你只希望在应用中用几行代码可视化一些内容，可以使用类似以下的代码片段：
+PCD Viewer	PCD 查看器
+A quick way for visualizing PCD (Point Cloud Data) files is by using pcl_viewer. As of 0.2.7, pcl_viewer’s help screen looks like:	可视化 PCD（Point Cloud Data，点云数据）文件的一种快捷方法是使用 <strong>pcl_viewer</strong>。从 0.2.7 开始，pcl_viewer 的帮助屏幕如下所示：
+Usage examples	用法示例
+The above will load the partial_cup_model.pcd file 3 times, and will create a multi-viewport rendering (-multiview 1).	以上命令将加载 <code class="docutils literal notranslate"><span class="pre">partial_cup_model.pcd</span></code> 文件 3 次，并创建多视口渲染（<code class="docutils literal notranslate"><span class="pre">-multiview</span> <span class="pre">1</span></code>）。
+Pressing h while the point clouds are being rendered will output the following information on the console:	在渲染点云时按 <code class="docutils literal notranslate"><span class="pre">h</span></code> 将在控制台上输出以下信息：
+Pressing l will show the current list of available geometry/color handlers for the datasets that we loaded. In this example:	按 <code class="docutils literal notranslate"><span class="pre">l</span></code> 将显示我们已加载的数据集当前可用的几何/颜色处理器列表。在此示例中：
+Switching to a normal_xyz geometric handler using ALT+1 and then pressing 8 to switch to a curvature color handler, should result in the following:	使用 <code class="docutils literal notranslate"><span class="pre">ALT+1</span></code> 切换到 <code class="docutils literal notranslate"><span class="pre">normal_xyz</span></code> 几何处理器，然后按 <code class="docutils literal notranslate"><span class="pre">8</span></code> 切换到曲率颜色处理器，应得到以下结果：
+The above will load the partial_cup_model.pcd file and render its every 100 th surface normal on screen.	以上命令将加载 <code class="docutils literal notranslate"><span class="pre">partial_cup_model.pcd</span></code> 文件，并在屏幕上渲染其每第 <code class="docutils literal notranslate"><span class="pre">100</span></code> 个表面法线。
+The above will load the partial_cup_model.pcd file and render its every 100 th principal curvature (+surface normal) on screen.	以上命令将加载 <code class="docutils literal notranslate"><span class="pre">partial_cup_model.pcd</span></code> 文件，并在屏幕上渲染其每第 <code class="docutils literal notranslate"><span class="pre">100</span></code> 个主曲率（+表面法线）。
+The above assumes that the bun000.pcd and bun045.pcd datasets have been downloaded and are available. The results shown in the following picture were obtained after pressing u and g to enable the lookup table and on-grid display.	以上命令假设 <code class="docutils literal notranslate"><span class="pre">bun000.pcd</span></code> 和 <code class="docutils literal notranslate"><span class="pre">bun045.pcd</span></code> 数据集已下载并可用。下图中显示的结果是在按下 <code class="docutils literal notranslate"><span class="pre">u</span></code> 和 <code class="docutils literal notranslate"><span class="pre">g</span></code> 以启用查找表和网格显示后获得的。
+Range Image Visualizer	距离图像可视化器
+A quick way for visualizing range images is by using the binary of the tutorial for range_image_visualization:	可视化距离图像的一种快捷方法是使用 range_image_visualization 教程的可执行文件：
+The above will load the office_scene.pcd point cloud file, create a range image from it and visualize both, the point cloud and the range image.	以上命令将加载 <code class="docutils literal notranslate"><span class="pre">office_scene.pcd</span></code> 点云文件，从中创建距离图像，并将点云和距离图像两者都可视化。
+© Copyright .	© 版权所有。

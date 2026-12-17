@@ -1,0 +1,8 @@
+# compiler_optimizations.html 中文翻译
+__title__	编译器优化 — Point Cloud Library 1.15.1-dev 文档
+Compiler optimizations	编译器优化
+Using excessive compiler optimizations can really hurt your compile-time performance, and there’s a question whether you really need these optimizations everytime you recompile to prototype something new, or whether you can live with a less optimal binary for testing things. Obviously once your tests succeed and you want to deploy your project, you can simply re-enable the compiler optimizations. Here’s a few tests that we did a while back with pcl_ros:	使用过多的编译器优化确实会严重损害你的编译时性能，而且有一个问题：每次重新编译以原型验证新东西时，你是否真的需要这些优化，或者你是否能接受一个不那么优化的二进制文件来测试。显然，一旦测试成功并想要部署项目，你只需重新启用编译器优化即可。以下是我们不久前用 <a class="reference external" href="http://pcl.ros.org/">pcl_ros</a> 做的一些测试：
+In general, we got used to enable all compiler optimizations possible. In PCL pre-0.4, this is how the CMakeLists.txt file looked like:	通常，我们习惯于启用所有可能的编译器优化。在 PCL 0.4 之前，CMakeLists.txt 文件是这样的：
+Obviously, not all those flags were enabled by default, but we were definitely playing around with them, and sometimes committing them to the repository, which led to increase compilation times for some of the projects that needed to precompile/use PCL.	显然，并非所有这些标志都默认启用，但我们确实在试用它们，有时还会提交到仓库，这导致一些需要预编译/使用 PCL 的项目的编译时间增加。
+In general there is no good rule of thumb here, but we decided to disable these excessive optimizations by default, and rely on CMake’s RelWithDebInfo by default. You should do the same too when you prototype.	通常这里没有可靠的经验法则，但我们决定默认禁用这些过多的优化，并默认依赖 CMake 的 <em>RelWithDebInfo</em>。你在做原型时也应该这样做。
+© Copyright .	© 版权所有。

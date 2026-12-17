@@ -1,0 +1,34 @@
+# matrix_transform.html 中文翻译
+__title__	使用矩阵变换点云 — Point Cloud Library 1.15.1-dev 文档
+Using a matrix to transform a point cloud	使用矩阵变换点云
+In this tutorial we will learn how to transform a point cloud using a 4x4 matrix. We will apply a rotation and a translation to a loaded point cloud and display the result.	在本教程中，我们将学习如何使用 4x4 矩阵变换点云。我们将对加载的点云应用旋转和平移，并显示结果。
+This program is able to load one PCD or PLY file; apply a matrix transformation on it and display the original and transformed point cloud.	本程序能够加载单个 PCD 或 PLY 文件，对其应用矩阵变换，并显示原始点云和变换后的点云。
+The code	代码
+First, create a file, let’s say, matrix_transform.cpp in your favorite editor, and place the following code inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">matrix_transform.cpp</span></code>，并在其中放入以下代码：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+We include all the headers we will make use of. #include <pcl/common/transforms.h> allows us to use pcl::transformPointCloud function.	我们包含将要使用的所有头文件。<strong>#include &lt;pcl/common/transforms.h&gt;</strong> 使我们能够使用 <strong>pcl::transformPointCloud</strong> 函数。
+This function display the help in case the user didn’t provide expected arguments.	当用户未提供预期参数时，此函数用于显示帮助信息。
+We parse the arguments on the command line, either using -h or –help will display the help. This terminates the program	我们解析命令行中的参数，使用 <strong>-h</strong> 或 <strong>–help</strong> 都将显示帮助信息。随后程序终止。
+We look for .ply or .pcd filenames in the arguments. If not found; terminate the program. The bool file_is_pcd will help us choose between loading PCD or PLY file.	我们在参数中查找 .ply 或 .pcd 文件名。如果未找到，则终止程序。bool 变量 <strong>file_is_pcd</strong> 将帮助我们在加载 PCD 或 PLY 文件之间进行选择。
+We now load the PCD/PLY file and check if the file was loaded successfully. Otherwise terminate the program.	现在我们加载 PCD/PLY 文件，并检查文件是否加载成功。否则终止程序。
+This is a first approach to create a transformation. This will help you understand how transformation matrices work. We initialize a 4x4 matrix to identity;	这是创建变换的第一种方法。它将帮助你理解变换矩阵是如何工作的。我们将一个 4x4 矩阵初始化为单位矩阵；
+Note	注意
+The identity matrix is the equivalent of “1” when multiplying numbers; it changes nothing. It is a square matrix with ones on the main diagonal and zeros elsewhere.	单位矩阵相当于数字乘法中的“1”；它不改变任何东西。它是一个主对角线上为 1、其他位置为 0 的方阵。
+This means no transformation (no rotation and no translation). We do not use the last row of the matrix.	这意味着没有变换（没有旋转也没有平移）。我们不使用矩阵的最后一行。
+The first 3 rows and columns (top left) components are the rotation matrix. The first 3 rows of the last column is the translation.	左上角的前 3 行 3 列分量构成旋转矩阵。最后一列的前 3 行是平移。
+Here we defined a 45° (PI/4) rotation around the Z axis and a translation on the X axis. This is the transformation we just defined	这里我们定义了绕 Z 轴旋转 45°（PI/4）以及沿 X 轴的平移。这就是我们刚才定义的变换
+This second approach is easier to understand and is less error prone. Be careful if you want to apply several rotations; rotations are not commutative ! This means than in most cases: rotA * rotB != rotB * rotA.	第二种方法更易于理解，也更不容易出错。如果你想应用多次旋转，请务必小心；旋转不满足交换律！这意味着在大多数情况下：rotA * rotB != rotB * rotA。
+Now we apply this matrix on the point cloud source_cloud and we save the result in the newly created transformed_cloud.	现在我们将该矩阵应用于点云 <strong>source_cloud</strong>，并将结果保存到新建的 <strong>transformed_cloud</strong> 中。
+We then visualize the result using the PCLVisualizer. The original point cloud will be displayed white and the transformed one in red. The coordoniates axis will be displayed. We also set the background color of the visualizer and the point display size.	然后我们使用 <strong>PCLVisualizer</strong> 可视化结果。原始点云显示为白色，变换后的点云显示为红色。同时会显示坐标轴。我们还设置了可视化器的背景颜色和点的显示大小。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, run it passing a path to a PCD or PLY file. To reproduce the results shown below, you can download the cube.ply file:	生成可执行文件后，运行它并传入 PCD 或 PLY 文件的路径。要复现下面显示的结果，你可以下载 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/pcl/master/test/cube.ply">cube.ply</a> 文件：
+You will see something similar to this:	你将看到类似以下内容：
+More about transformations	关于变换的更多内容
+We need a vector with 4 components. What do you put in the last component ? It depends on what you want to do:	我们需要一个包含 4 个分量的向量。最后一个分量应该填什么？这取决于你想要做什么：
+If you want to transform a point: put 1 at the end of the vector so that the translation is taken in account.	如果你想变换一个点：在向量末尾放 1，这样平移就会被考虑进去。
+If you want to transform the direction of a vector: put 0 at the end of the vector to ignore the translation.	如果你想变换一个向量的方向：在向量末尾放 0，以忽略平移。
+Here’s a quick example, we want to transform the following vector:	这里是一个简单的例子，我们想要变换以下向量：
+This is what you need to do to transform the vector:	以下是变换该向量需要执行的操作：
+© Copyright .	© 版权所有。

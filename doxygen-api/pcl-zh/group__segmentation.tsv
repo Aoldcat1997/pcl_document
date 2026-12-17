@@ -1,0 +1,7 @@
+# group__segmentation.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_segmentation library contains algorithms for segmenting a point cloud into distinct clusters. These algorithms are best suited to processing a point cloud that is composed of a number of spatially isolated regions. In such cases, clustering is often used to break the cloud down into its constituent parts, which can then be processed independently.	<b>pcl_segmentation</b> 库包含把点云分割为不同簇的算法。这些算法最适合处理由若干空间上孤立区域组成的点云。此时通常使用聚类把点云拆分为各个组成部分，再分别独立处理。
+Requirements	要求
+ConditionalEuclideanClustering performs segmentation based on Euclidean distance and a user-defined clustering condition.	<b><a class="el" href="classpcl_1_1_conditional_euclidean_clustering.html" title="ConditionalEuclideanClustering performs segmentation based on Euclidean distance and a user-defined c...">ConditionalEuclideanClustering</a></b> 基于欧氏距离和用户定义的聚类条件进行分割。
+A segmentation algorithm partitioning a supervoxel graph.	对超体素图进行划分的分割算法。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

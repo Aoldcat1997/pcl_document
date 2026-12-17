@@ -1,0 +1,8 @@
+# classpcl_1_1registration_1_1_data_container.html 中文翻译（页面专属条目）
+DataContainer is a container for the input and target point clouds and implements the interface to compute correspondence scores between correspondent points in the input and target clouds	<b><a class="el" href="classpcl_1_1registration_1_1_data_container.html" title="DataContainer is a container for the input and target point clouds and implements the interface to co...">DataContainer</a></b> 是输入点云与目标点云的容器，并实现计算两者中对应点之间对应关系得分的接口。
+Provide a source point cloud dataset (must contain XYZ data!), used to compute the correspondence distance.	设置源点云数据集（必须包含 XYZ 数据！），用于计算对应关系距离。
+Get a pointer to the input point cloud dataset target.	获取指向目标输入点云数据集的指针。
+Provide a target point cloud dataset (must contain XYZ data!), used to compute the correspondence distance.	设置目标点云数据集（必须包含 XYZ 数据！），用于计算对应关系距离。
+a cloud containing XYZ data	包含 XYZ 数据的点云
+If set to true, this tree will NEVER be recomputed, regardless of calls to setInputTarget. Only use if you are confident that the tree will be set correctly.	若设为 true，无论是否调用 setInputTarget，该树都绝不会重新计算。仅当你确信该树会被正确设置时才使用。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

@@ -1,0 +1,21 @@
+# iterative_closest_point.html 中文翻译
+__title__	如何使用迭代最近点 — Point Cloud Library 1.15.1-dev 文档
+How to use iterative closest point	如何使用迭代最近点
+This document demonstrates using the Iterative Closest Point algorithm in your code which can determine if one PointCloud is just a rigid transformation of another by minimizing the distances between the points of two pointclouds and rigidly transforming them.	本文档演示如何在你的代码中使用迭代最近点（Iterative Closest Point）算法，该算法通过最小化两个点云中点之间的距离并对它们进行刚性变换，来判断一个 PointCloud 是否只是另一个点云的刚性变换结果。
+The code	代码
+The explanation	代码解析
+Now, let’s breakdown this code piece by piece.	现在，我们将逐段分解这段代码。
+these are the header files that contain the definitions for all of the classes which we will use.	这些头文件包含了我们将要使用的所有类的定义。
+Creates two pcl::PointCloud<pcl::PointXYZ> boost shared pointers and initializes them. The type of each point is set to PointXYZ in the pcl namespace which is:	创建两个 pcl::PointCloud<pcl::PointXYZ> boost 共享指针并初始化它们。每个点的类型设置为 pcl 命名空间中的 PointXYZ，即：
+The lines:	以下代码行：
+fill in the PointCloud structure with random point values, and set the appropriate parameters (width, height, is_dense). Also, they output the number of points saved, and their actual data values.	使用随机点值填充 PointCloud 结构，并设置相应参数（width、height、is_dense）。此外，它们还会输出保存的点数及其实际数据值。
+Then:	然后：
+performs a simple rigid transform on the pointcloud and again outputs the data values.	对点云执行简单的刚性变换，并再次输出数据值。
+This creates an instance of an IterativeClosestPoint and gives it some useful information. “icp.setInputSource(cloud_in);” sets cloud_in as the PointCloud to begin from and “icp.setInputTarget(cloud_out);” sets cloud_out as the PointCloud which we want cloud_in to look like.	这将创建一个 IterativeClosestPoint 实例并为其提供一些有用信息。“icp.setInputSource(cloud_in);”将 cloud_in 设置为起始点云，“icp.setInputTarget(cloud_out);”将 cloud_out 设置为希望 cloud_in 变换成的目标点云。
+Next,	接下来，
+Creates a pcl::PointCloud<pcl::PointXYZ> to which the IterativeClosestPoint can save the resultant cloud after applying the algorithm. If the two PointClouds align correctly (meaning they are both the same cloud merely with some kind of rigid transformation applied to one of them) then icp.hasConverged() = 1 (true). It then outputs the fitness score of the final transformation and some information about it.	创建一个 pcl::PointCloud<pcl::PointXYZ>，IterativeClosestPoint 可以在应用算法后将结果点云保存到其中。如果两个点云正确对齐（即它们是同一个点云，只是对其中的一个应用了某种刚性变换），则 icp.hasConverged() = 1（true）。然后输出最终变换的适应度分数及其一些信息。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

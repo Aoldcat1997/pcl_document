@@ -1,0 +1,9 @@
+# classpcl_1_1cuda_1_1_sample_consensus_model.html 中文翻译（页面专属条目）
+SampleConsensusModel represents the base model class.	<b><a class="el" href="classpcl_1_1cuda_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a></b> 表示模型基类。
+Constructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1cuda_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的构造函数。
+Destructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1cuda_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的析构函数。
+Select all the points which respect the given model coefficients as inliers.	选取所有符合给定模型系数的点作为内点。
+Pure virtual.	纯虚函数。
+the coefficients of a model that we need to compute distances to	需要计算距离的模型系数
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

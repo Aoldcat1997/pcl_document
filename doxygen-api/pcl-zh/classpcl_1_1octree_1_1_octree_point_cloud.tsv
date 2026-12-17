@@ -1,0 +1,90 @@
+# classpcl_1_1octree_1_1_octree_point_cloud.html 中文翻译（页面专属条目）
+Octree pointcloud constructor.	八叉树点云构造函数。
+Provide a pointer to the input data set.	设置指向输入数据集的指针。
+Set the search epsilon precision (error bound) for nearest neighbors searches.	设置最近邻搜索的搜索容差精度（误差界）。
+Get the search epsilon precision (error bound) for nearest neighbors searches.	获取最近邻搜索的搜索容差精度（误差界）。
+Set/change the octree voxel resolution.	设置/修改八叉树体素分辨率。
+Get octree voxel resolution.	获取八叉树体素分辨率。
+Get the maximum depth of the octree.	获取八叉树的最大深度。
+Add points from input point cloud to octree.	将输入点云中的点添加到八叉树。
+Add point at given index from input point cloud to octree.	将输入点云中给定索引处的点添加到八叉树。
+Add point simultaneously to octree and input point cloud.	同时将点添加到八叉树和输入点云。
+Check if voxel at given point exist.	检查给定点处的体素是否存在。
+Delete the octree structure and its leaf nodes.	删除八叉树结构及其叶节点。
+Check if voxel at given point coordinates exist.	检查给定点坐标处的体素是否存在。
+Check if voxel at given point from input cloud exist.	检查输入点云中给定点处的体素是否存在。
+Get a PointT vector of centers of all occupied voxels.	获取所有被占用体素中心的 PointT 向量。
+Get a PointT vector of centers of voxels intersected by a line segment.	获取与线段相交的体素中心的 PointT 向量。
+Delete leaf node / voxel at given point.	删除给定点处的叶节点/体素。
+Delete leaf node / voxel at given point from input cloud.	删除输入点云中给定点处的叶节点/体素。
+Investigate dimensions of pointcloud data set and define corresponding bounding box for octree.	分析点云数据集的各维范围，并为八叉树定义相应的包围盒。
+Define bounding box for octree.	定义八叉树的包围盒。
+Define bounding box cube for octree.	定义八叉树的包围盒立方体。
+Get bounding box for octree.	获取八叉树的包围盒。
+Calculates the squared diameter of a voxel at given tree depth.	计算给定树深度处体素的直径平方。
+Calculates the squared diameter of a voxel at leaf depth.	计算叶层深度处体素的直径平方。
+Calculates the squared voxel cube side length at given tree depth.	计算给定树深度处体素立方体的边长平方。
+Calculates the squared voxel cube side length at leaf level.	计算叶层体素立方体的边长平方。
+Generate bounds of the current voxel of an octree iterator.	生成八叉树迭代器当前体素的边界。
+Enable dynamic octree structure.	启用动态八叉树结构。
+Set the maximum amount of voxels per dimension.	设置每个维度的最大体素数。
+Set the maximum depth of the octree.	设置八叉树的最大深度。
+Create new leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	在 (idx_x_arg, idx_y_arg, idx_z_arg) 处创建新叶节点。
+Find leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	查找位于 (idx_x_arg, idx_y_arg, idx_z_arg) 处的叶节点。
+idx_x_arg for the existence of leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	判断 (idx_x_arg, idx_y_arg, idx_z_arg) 处是否存在叶节点所用的 idx_x_arg。
+Remove leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	移除位于 (idx_x_arg, idx_y_arg, idx_z_arg) 处的叶节点。
+Return the amount of existing leafs in the octree.	返回八叉树中现有叶节点的数量。
+Return the amount of existing branch nodes in the octree.	返回八叉树中现有分支节点的数量。
+Serialize octree into a binary output vector describing its branch node structure.	将八叉树序列化为描述其分支节点结构的二进制输出向量。
+Serialize octree into a binary output vector describing its branch node structure and push all LeafContainerT elements stored in the octree to a vector.	将八叉树序列化为描述其分支节点结构的二进制输出向量，并把八叉树中存储的所有 LeafContainerT 元素推入一个向量。
+Outputs a vector of all LeafContainerT elements that are stored within the octree leaf nodes.	输出存储于八叉树叶节点中的所有 LeafContainerT 元素向量。
+Deserialize a binary octree description vector and create a corresponding octree structure.	反序列化二进制八叉树描述向量并创建相应的八叉树结构。
+Deserialize a binary octree description and create a corresponding octree structure.	反序列化二进制八叉树描述并创建相应的八叉树结构。
+Add point at index from input pointcloud dataset to octree.	将输入点云数据集中指定索引处的点添加到八叉树。
+Get point at index from input pointcloud dataset.	从输入点云数据集中获取指定索引处的点。
+Find octree leaf node at a given point.	查找给定点处的八叉树叶节点。
+Define octree key setting and octree depth based on defined bounding box.	基于已定义的包围盒确定八叉树键设置与八叉树深度。
+Grow the bounding box/octree until point fits.	扩展包围盒/八叉树直到能容纳该点。
+Checks if given point is within the bounding box of the octree.	检查给定点是否位于八叉树的包围盒内。
+Generate octree key for voxel at a given point.	生成给定点处体素的八叉树键。
+Virtual method for generating octree key for a given point index.	为给定点索引生成八叉树键的虚方法。
+Generate a point at center of leaf node voxel.	生成位于叶节点体素中心的点。
+Generate a point at center of octree voxel at given tree level.	生成位于给定树层级八叉树体素中心的点。
+Generate bounds of an octree voxel using octree key and tree depth arguments.	使用八叉树键和树深度参数生成八叉树体素的边界。
+Recursively search the tree for all leaf nodes and return a vector of voxel centers.	递归搜索树中所有叶节点并返回体素中心向量。
+Create a leaf node.	创建叶节点。
+Find leaf node.	查找叶节点。
+Check for existence of a leaf node in the octree.	检查八叉树中是否存在叶节点。
+Remove leaf node from octree.	从八叉树中移除叶节点。
+Retrieve root node.	获取根节点。
+Check if branch is pointing to a particular child node.	检查分支是否指向某个特定子节点。
+Retrieve a child node pointer for child node at child_idx.	获取 child_idx 处子节点的指针。
+Assign new child node to branch.	为分支指定新的子节点。
+Generate bit pattern reflecting the existence of child node pointers.	生成反映子节点指针存在情况的位模式。
+Delete child node and all its subchilds from octree.	从八叉树中删除子节点及其所有子分支。
+Delete branch and all its subchilds from octree.	从八叉树中删除分支及其所有子分支。
+Create and add a new branch child to a branch class.	为分支类创建并添加新的分支子节点。
+Create and add a new leaf child to a branch class.	为分支类创建并添加新的叶子子节点。
+Create a leaf node at octree key.	在八叉树键处创建叶节点。
+Recursively search for a given leaf node and return a pointer.	递归搜索给定叶节点并返回其指针。
+Recursively search and delete leaf node.	递归搜索并删除叶节点。
+Recursively explore the octree and output binary octree description together with a vector of leaf node LeafContainerTs.	递归遍历八叉树，输出二进制八叉树描述以及叶节点 LeafContainerT 向量。
+Recursive method for deserializing octree structure.	反序列化八叉树结构的递归方法。
+Callback executed for every leaf node during serialization.	序列化过程中对每个叶节点执行的回调。
+Callback executed for every leaf node during deserialization.	反序列化过程中对每个叶节点执行的回调。
+Test if octree is able to dynamically change its depth.	测试八叉树能否动态改变其深度。
+Pointer to input point cloud dataset.	指向输入点云数据集的指针。
+Epsilon precision (error bound) for nearest neighbors searches.	最近邻搜索的容差精度（误差界）。
+Octree resolution.	八叉树分辨率。
+Flag indicating if octree has defined bounding box.	指示八叉树是否已定义包围盒的标志。
+Amount of DataT objects per leafNode before expanding branch.	展开分支前每个叶节点中 DataT 对象的数量。
+Amount of leaf nodes	叶节点数量
+Amount of branch nodes	分支节点数量
+Pointer to root branch node of octree	指向八叉树根分支节点的指针
+Depth mask based on octree depth	基于八叉树深度的深度掩码
+Octree depth.	八叉树深度。
+Enable dynamic_depth.	启用 dynamic_depth。
+key range	键范围
+octree resolution at lowest octree level	最低八叉树层级上的八叉树分辨率
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

@@ -1,0 +1,22 @@
+# gpu_people.html 中文翻译
+__title__	使用点云库检测人体及其姿态 — Point Cloud Library 1.15.1-dev 文档
+Detecting people and their poses using PointCloud Library	使用点云库检测人体及其姿态
+In this tutorial we will learn how detect a person and its pose in a pointcloud. This is based on work from Koen Buys, Cedric Cagniart, Anatoly Bashkeev and Caroline Pantofaru, this has been presented on ICRA2012 and IROS2012 and an official reference for a journal paper is in progress. A coarse outline of how it works can be seen in the following video.	在本教程中，我们将学习如何在点云中检测人体及其姿态。这项工作基于 Koen Buys、Cedric Cagniart、Anatoly Bashkeev 和 Caroline Pantofaru 的研究，已在 ICRA2012 和 IROS2012 上发表，并且正在准备一篇期刊论文的正式参考文献。下面的视频给出了其工作原理的粗略概述。
+This shows how to detect people with an Primesense device, the full version working on oni and pcd files can be found in the git master. The code assumes an organised and projectable pointcloud, and should work with other sensors then the Primesense device.	这里展示了如何使用 Primesense 设备检测人体；处理 oni 和 pcd 文件的完整版本可在 git 主分支中找到。该代码假设点云是有序且可投影的，并且应适用于除 Primesense 设备之外的其他传感器。
+In order to run the code you’ll need a decent Nvidia GPU with Fermi or Kepler architecture, have a look at the GPU installation tutorial to get up and running with your GPU installation.	为了运行代码，你需要一块性能不错的采用 Fermi 或 Kepler 架构的 Nvidia GPU，请查看 GPU 安装教程，以完成 GPU 安装并开始运行。
+The code	代码
+The full version of this code can be found in PCL gpu/people/tools, the following is a reduced version for the tutorial. This version can be found in doc/tutorials/content/sources/gpu/people_detect.	该代码的完整版本位于 PCL 的 gpu/people/tools 中，以下是用于本教程的精简版本。该版本可在 doc/tutorials/content/sources/gpu/people_detect 中找到。
+The explanation	代码解析
+Now, let’s break down the code piece by piece. Starting from the main routine.	现在，我们将逐段分解代码。从主例程开始。
+First the GPU device is set, by default this is the first GPU found in the bus, but if you have multiple GPU’s in your system, this allows you to select a specific one. Then a OpenNI Capture is made, see the OpenNI Grabber tutorial for more info on this. (TODO add link)	首先设置 GPU 设备，默认情况下是总线上找到的第一块 GPU，但如果系统中有多块 GPU，这允许你选择特定的一块。然后创建一个 OpenNI 采集对象，有关更多信息请参阅 OpenNI Grabber 教程。（TODO 添加链接）
+The implementation is based on a similar approach as Shotton et al. and thus needs off-line learned random decision forests for labeling. The current implementation allows up to 4 decision trees to be loaded into the forest. This is done by giving it the names of the text files to load.	该实现基于与 Shotton 等人类似的方法，因此需要离线学习得到的随机决策森林来进行标注。当前实现最多允许将 4 棵决策树加载到森林中。这是通过给出要加载的文本文件的名称来实现的。
+An additional parameter allows you to configure the number of trees to be loaded.	还有一个额外参数可用于配置要加载的树的数量。
+Then the RDF object is created, loading the trees upon creation.	然后创建 RDF 对象，并在创建时加载这些树。
+Now we create the application object, give it the pointer to the RDF object and start the loop. Now we’ll have a look at the main loop.	现在我们创建应用对象，将 RDF 对象的指针传给它，并启动循环。接下来我们来看看主循环。
+This routine first connects a callback routine to the grabber and waits for valid data to arrive. Each time the data arrives it will call the process function of the people detector, this is a fully encapsulated method and will call the complete pipeline. Once the pipeline completed processing, the results can be fetched as public structs or methods from the people detector object. Have a look at doc.pointclouds.org for more documentation on the available structs and methods. The visualizeAndWrite method will illustrate one of the available methods of the people detector object:	该例程首先将一个回调例程连接到采集器，并等待有效数据到达。每当数据到达时，它都会调用人体检测器的 process 函数，这是一个完全封装的方法，会调用完整的处理管线。管线处理完成后，结果可以从人体检测器对象中以公共结构体或方法的形式获取。有关可用结构体和方法更多文档，请查看 doc.pointclouds.org。visualizeAndWrite 方法将演示人体检测器对象的一种可用方法：
+Line 143 calls the RDF getLabels method which returns the labels on the device, these however are a discrete enum of the labels and are visually hard to recognize, so these are converted to colors that illustrate each body part in line 144. At this point the results are still stored in the device memory and need to be copied to the CPU host memory, this is done in line 150. Afterwards the images are shown and stored to disk.	第 143 行调用 RDF 的 getLabels 方法，该方法返回设备上的标签，但这些标签是离散的枚举值，在视觉上很难辨认，因此在第 144 行将它们转换为用颜色表示每个身体部位。此时，结果仍存储在设备内存中，需要复制到 CPU 主机内存，这在第 150 行完成。之后显示图像并将其存储到磁盘。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+$ ./people_detect	<code>$ ./people_detect</code>
+© Copyright .	© 版权所有。

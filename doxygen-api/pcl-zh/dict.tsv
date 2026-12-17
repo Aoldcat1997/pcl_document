@@ -1,0 +1,113 @@
+# PCL Doxygen 公共模板词典（无占位符、跨页通用）
+List of all members	全部成员列表
+Detailed Description	详细说明
+Public Member Functions	公有成员函数
+Member Function Documentation	成员函数文档
+Constructor & Destructor Documentation	构造函数与析构函数文档
+Member Data Documentation	成员数据文档
+Public Types	公有类型
+Public Attributes	公有属性
+Member Typedef Documentation	成员类型定义文档
+Parameters	参数
+Protected Attributes	受保护属性
+Protected Member Functions	受保护成员函数
+Additional Inherited Members	继承的附加成员
+Static Public Member Functions	静态公有成员函数
+Destructor.	析构函数。
+Empty constructor.	空构造函数。
+Classes	类
+Constructor.	构造函数。
+Get a pointer to the input point cloud dataset.	获取指向输入点云数据集的指针。
+Get a pointer to the vector of indices used.	获取指向所用索引向量的指针。
+Returns	返回值
+A pointer to the vector of point indices to use.	指向所用点索引向量的指针。
+Note	注意
+Provide a pointer to the input dataset.	设置指向输入数据集的指针。
+Copy constructor.	拷贝构造函数。
+Provide a pointer to the vector of indices that represents the input data.	设置指向表示输入数据的索引向量的指针。
+The input point cloud dataset.	输入点云数据集。
+Set to true if point indices are used.	若使用点索引则设为 true。
+Get a string representation of the name of this class.	获取此类名称的字符串表示。
+This method should get called before starting the actual computation.	该方法应在开始实际计算之前调用。
+Set the indices for the points laying within an interest region of the point cloud.	设置位于点云感兴趣区域内的点的索引。
+This method should get called after finishing the actual computation.	该方法应在完成实际计算之后调用。
+Empty destructor.	空析构函数。
+Friends	友元
+Static Public Attributes	静态公有属性
+A pointer to the spatial search object.	指向空间搜索对象的指针。
+Member Enumeration Documentation	成员枚举文档
+Get a pointer to the search method used.	获取指向所用搜索方法的指针。
+Provide a pointer to the search object.	设置指向搜索对象的指针。
+Friends And Related Symbol Documentation	友元与相关符号文档
+Functions	函数
+The nearest neighbors search radius for each point.	每个点的最近邻搜索半径。
+An input point cloud describing the surface that is to be used for nearest neighbors estimation.	描述用于最近邻估计的曲面的输入点云。
+Get a pointer to the surface point cloud dataset.	获取指向曲面点云数据集的指针。
+Get the sphere radius used for determining the neighbors.	获取用于确定邻域的球半径。
+Get the internal search parameter.	获取内部搜索参数。
+Set the number of k nearest neighbors to use for the feature estimation.	设置用于特征估计的 k 近邻数目。
+The number of K nearest neighbors to use for each point.	每个点使用的 K 近邻数目。
+The search method template for points.	用于点的搜索方法模板。
+get the number of k nearest neighbors used for the feature estimation.	获取用于特征估计的 k 近邻数目。
+Provide a pointer to a dataset to add additional information to estimate the features for every point in the input dataset.	设置一个数据集指针，为估计输入数据集中每个点的特征提供额外信息。
+The filter name.	滤波器名称。
+Protected Types	受保护类型
+Set the sphere radius that is to be used for determining the nearest neighbors used for the feature estimation.	设置用于确定特征估计所需最近邻的球半径。
+The feature name.	特征名称。
+This method should get called after ending the actual computation.	该方法应在结束实际计算之后调用。
+Calls the filtering method and returns the filtered dataset in output.	调用滤波方法，并将滤波后的数据集写入 output。
+Get the point indices being removed.	获取被移除的点索引。
+Indices of the points that are removed.	被移除点的索引。
+Set to true if we want to return the indices of the removed points.	若需要返回被移除点的索引则设为 true。
+A pointer to the input dataset that contains the point normals of the XYZ dataset.	指向包含 XYZ 数据集点法线的输入数据集的指针。
+Get a pointer to the normals of the input XYZ point cloud dataset.	获取指向输入 XYZ 点云数据集法线的指针。
+Provide a pointer to the input dataset that contains the point normals of the XYZ dataset.	设置指向包含 XYZ 数据集点法线的输入数据集的指针。
+Here is a list of all class members with links to the classes they belong to:	以下是所有类成员的列表，并带有指向其所属类的链接：
+Boost-based random number generator.	基于 Boost 的随机数生成器。
+Here is a list of all functions with links to the classes they belong to:	以下是所有函数的列表，并带有指向其所属类的链接：
+Boost-based random number generator algorithm.	基于 Boost 的随机数生成算法。
+Boost-based random number generator distribution.	基于 Boost 的随机数分布。
+Here is a list of all variables with links to the classes they belong to:	以下是所有变量的列表，并带有指向其所属类的链接：
+A vector containing the rescale factor to apply to each dimension.	包含各维重缩放系数的向量。
+Indicates whether this point representation is trivial.	指示此点表示是否为平凡表示（trivial）。
+Return the number of dimensions in the point's vector representation.	返回点向量表示的维数。
+Returns whether this point representation is trivial.	返回此点表示是否为平凡表示（trivial）。
+Set the rescale values to use when vectorizing points.	设置点向量化时使用的重缩放值。
+The number of dimensions in this point's vector (i.e.	该点向量的维数（即
+Verify that the input point is valid.	校验输入点是否有效。
+Copy point data from input point to a float array.	将输入点的点数据拷贝到浮点数组。
+False = normal filter behavior (default), true = inverted behavior.	false 表示常规滤波行为（默认），true 表示反向行为。
+Here is a list of all namespace functions with links to the namespace documentation for each function:	以下是所有命名空间函数的列表，并带有指向各函数所在命名空间文档的链接：
+Here is a list of all namespace members with links to the namespace documentation for each member:	以下是所有命名空间成员的列表，并带有指向各成员所在命名空间文档的链接：
+Get the minimum and maximum allowable radius limits for the model as set by the user.	获取用户设置的模型允许的最小与最大半径限制。
+Here is a list of all enum values with links to the classes they belong to:	以下是所有枚举值的列表，并带有指向其所属类的链接：
+Here is a list of all typedefs with links to the classes they belong to:	以下是所有类型定义的列表，并带有指向其所属类的链接：
+Provide a value that the filtered points should be set to instead of removing them.	设置被滤除的点应赋的值，而不是将其移除。
+Set the minimum and maximum allowable radius limits for the model (applicable to models that estimate a radius)	设置模型允许的最小与最大半径限制（适用于估计半径的模型）
+Static Protected Member Functions	静态受保护成员函数
+The minimum and maximum radius limits for the model.	模型的最小与最大半径限制。
+Calls the filtering method and returns the filtered point cloud indices.	调用滤波方法，并返回滤波后的点云索引。
+Empty deconstructor.	空析构函数。
+False = remove points (default), true = redefine points, keep structure.	false 表示移除点（默认），true 表示重新定义点并保留结构。
+Get whether the regular conditions for points filtering should apply, or the inverted conditions.	获取应用的是常规的点滤波条件还是反向条件。
+Initialize the scheduler and set the number of threads to use.	初始化调度器并设置使用的线程数。
+Set whether the regular conditions for points filtering should apply, or the inverted conditions.	设置应用常规的点滤波条件还是反向条件。
+The user given value that the filtered point dimensions should be set to (default = NaN).	被滤除的点各维应设置的用户给定值（默认 = NaN）。
+the input point cloud dataset	输入点云数据集
+A boost shared pointer to the point cloud data array.	指向点云数据数组的 boost 共享指针。
+a pointer to the spatial search object.	指向空间搜索对象的指针。
+if true set the random seed to the current time, else set to 12345 (default: false)	为 true 时把随机种子设为当前时间，否则设为 12345（默认：false）
+the number of hardware threads to use (0 sets the value back to automatic)	使用的硬件线程数（0 表示恢复为自动）
+Copy operator.	拷贝运算符。
+Function Documentation	函数文档
+Get maximum distance allowed when drawing random samples.	获取抽取随机样本时允许的最大距离。
+Here is a list of all namespace enum values with links to the namespace documentation for each enum value:	以下是所有命名空间枚举值的列表，并带有指向各枚举值所在命名空间文档的链接：
+Namespaces	命名空间
+Provide a pointer to the search object used to find correspondences in the target cloud.	设置用于在目标点云中查找对应关系的搜索对象指针。
+Set the maximum distance allowed when drawing random samples.	设置抽取随机样本时允许的最大距离。
+The maximum distance of subsequent samples from the first (radius search)	后续样本与第一个样本之间的最大距离（半径搜索）
+The search object for picking subsequent samples using radius search.	使用半径搜索挑选后续样本的搜索对象。
+a maximum admissible distance threshold for determining the inliers from the outliers	用于区分内点与外点的最大允许距离阈值
+the resultant model inliers	得到的模型内点
+Class getName method.	类的 getName 方法。
+Get a set of random data samples and return them as point indices.	获取一组随机数据样本，并以点索引形式返回。

@@ -1,0 +1,41 @@
+# classpcl_1_1_sample_consensus_model_registration.html 中文翻译（页面专属条目）
+SampleConsensusModelRegistration defines a model for Point-To-Point registration outlier rejection.	<a class="el" href="classpcl_1_1_sample_consensus_model_registration.html" title="SampleConsensusModelRegistration defines a model for Point-To-Point registration outlier rejection.">SampleConsensusModelRegistration</a> 定义用于点到点配准外点剔除的模型。
+Select all the points which respect the given model coefficients as inliers.	选取所有符合给定模型系数的点作为内点。
+Count all the points which respect the given model coefficients as inliers.	统计所有符合给定模型系数的点作为内点。
+Constructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的构造函数。
+Destructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的析构函数。
+Provide the vector of indices that represents the input data.	设置表示输入数据的索引向量。
+Return the size of a sample from which the model is computed.	返回用于计算模型的样本大小。
+Return the number of coefficients in the model.	返回模型中的系数个数。
+This can be used to impose any kind of constraint on the model, e.g.	可用于对模型施加任意类型的约束，例如
+Compute the variance of the errors to the model.	计算相对于模型的误差方差。
+Compute the variance of the errors to the model from the internally estimated vector of distances.	根据内部估计的距离向量计算相对于模型的误差方差。
+Check if a sample of indices results in a good sample of points indices.	检查索引样本能否得到有效的点索引样本。
+Empty constructor for base SampleConsensusModel.	基类 <a class="el" href="classpcl_1_1_sample_consensus_model.html" title="SampleConsensusModel represents the base model class.">SampleConsensusModel</a> 的空构造函数。
+Fills a sample array with random samples from the indices_ vector.	用 indices_ 向量中的随机样本填充样本数组。
+Fills a sample array with one random sample from the indices_ vector and other random samples that are closer than samples_radius_.	用 indices_ 向量中的一个随机样本以及距离小于 samples_radius_ 的其它随机样本填充样本数组。
+Check whether a model is valid given the user constraints.	检查在用户约束下模型是否有效。
+The model name.	模型名称。
+Data containing a shuffled version of the indices.	包含索引乱序版本的数据。
+A vector holding the distances to the computed model.	保存到所计算模型距离的向量。
+The size of a sample from which the model is computed.	用于计算模型的样本大小。
+The number of coefficients in the model.	模型中的系数个数。
+A user defined function that takes model coefficients and returns whether the model is acceptable or not.	用户自定义函数，接受模型系数并返回该模型是否可接受。
+The maximum number of samples to try until we get a good one.	为得到可用样本而尝试的最大样本数。
+a vector of point indices to be used from cloud	从 <em>cloud</em> 中使用的点索引向量
+the resultant model coefficients	得到的模型系数
+Implements pcl::SampleConsensusModel< PointT >.	实现 <a class="el" href="classpcl_1_1_sample_consensus_model.html#a1eba45e7f98e29baf90d3e30bdab31af">pcl::SampleConsensusModel&lt; PointT &gt;</a>。
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+the coefficients of a model that we need to compute distances to	需要计算距离的模型系数
+maximum admissible distance threshold for determining the inliers from the outliers	用于区分内点与外点的最大允许距离阈值
+the resultant number of inliers	得到的内点数目
+Pure virtual.	纯虚函数。
+the set of model coefficients	模型系数集合
+the source point cloud dataset	源点云数据集
+the target point cloud dataset	目标点云数据集
+the resultant estimated distances	得到的估计距离
+the resultant index samples	得到的索引样本
+the data inliers found as supporting the model	找到的、支持该模型的数据内点
+the initial guess for the optimization	优化的初始猜测
+the resultant projected points	得到的投影点
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

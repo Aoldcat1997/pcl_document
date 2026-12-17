@@ -1,0 +1,20 @@
+# project_inliers.html 中文翻译
+__title__	使用参数化模型投影点 — Point Cloud Library 1.15.1-dev 文档
+Projecting points using a parametric model	使用参数化模型投影点
+In this tutorial we will learn how to project points onto a parametric model (e.g., plane, sphere, etc). The parametric model is given through a set of coefficients – in the case of a plane, through its equation: ax + by + cz + d = 0.	本教程将介绍如何将点投影到一个参数化模型（例如平面、球面等）上。参数化模型由一组系数给出——对于平面而言，即通过其方程 ax + by + cz + d = 0 给出。
+The code	代码
+First, create a file, let’s say, project_inliers.cpp in your favorite editor, and place the following inside it:	首先，使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">project_inliers.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段解析这段代码。
+We first import the ModelCoefficients structure then the ProjectInliers filter.	我们首先引入 ModelCoefficients 结构体，然后引入 ProjectInliers 滤波器。
+We then create the point cloud structure, fill in the respective values, and display the content on screen.	接着创建点云结构体，填入相应的值，并将内容显示到屏幕上。
+We fill in the ModelCoefficients values. In this case, we use a plane model, with ax+by+cz+d=0, where a=b=d=0, and c=1, or said differently, the X-Y plane.	我们填入 ModelCoefficients 的数值。这里使用平面模型 ax+by+cz+d=0，其中 a=b=d=0，c=1；换言之，就是 X-Y 平面。
+We create the ProjectInliers object and use the ModelCoefficients defined above as the model to project onto.	我们创建 ProjectInliers 对象，并使用上面定义的 ModelCoefficients 作为投影目标模型。
+Finally we show the content of the projected cloud.	最后，我们显示投影后点云的内容。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似下面的输出：
+A graphical display of the projection process is shown below.	投影过程的图形化展示如下所示。
+Note that the coordinate axes are represented as red (x), green (y), and blue (z). The five points are represented with red as the points before projection and green as the points after projection. Note that their z now lies on the X-Y plane.	注意坐标轴分别以红色（x）、绿色（y）和蓝色（z）表示。五个点中，红色表示投影前的点，绿色表示投影后的点。可以看到它们的 z 坐标现在都位于 X-Y 平面上。
+© Copyright .	© 版权所有。

@@ -1,0 +1,30 @@
+# greedy_projection.html 中文翻译
+__title__	无序点云的快速三角化 — Point Cloud Library 1.15.1-dev 文档
+Fast triangulation of unordered point clouds	无序点云的快速三角化
+This tutorial explains how to run a greedy surface triangulation algorithm on a PointCloud with normals, to obtain a triangle mesh based on projections of the local neighborhoods. An example of the method’s output can be seen here:	本教程介绍如何在带法线的 PointCloud 上运行贪婪曲面三角化算法，基于局部邻域的投影获得三角网格。该方法的输出示例可在此处查看：
+Background: algorithm and parameters	背景：算法与参数
+The method works by maintaining a list of points from which the mesh can be grown (“fringe” points) and extending it until all possible points are connected. It can deal with unorganized points, coming from one or multiple scans, and having multiple connected parts. It works best if the surface is locally smooth and there are smooth transitions between areas with different point densities.	该方法的工作原理是维护一个点列表，网格可以从这些点（“边缘（fringe）”点）生长出来，并不断扩展，直到所有可能的点都被连接。它可以处理无序点，这些点可以来自一次或多次扫描，并且包含多个连通部分。如果曲面局部光滑，并且具有不同点密度的区域之间存在平滑过渡，该方法效果最佳。
+Triangulation is performed locally, by projecting the local neighborhood of a point along the point’s normal, and connecting unconnected points. Thus, the following parameters can be set:	三角化在局部进行，通过沿点的法线投影该点的局部邻域，并连接尚未连接的点。因此，可以设置以下参数：
+setMaximumNearestNeighbors(unsigned) and setMu(double) control the size of the neighborhood. The former defines how many neighbors are searched for, while the latter specifies the maximum acceptable distance for a point to be considered, relative to the distance of the nearest point (in order to adjust to changing densities). Typical values are 50-100 and 2.5-3 (or 1.5 for grids).	<em>setMaximumNearestNeighbors(unsigned)</em> 和 <em>setMu(double)</em> 控制邻域的大小。前者定义搜索多少个邻居，后者指定相对于最近点距离的最大可接受距离（以便适应变化的密度）。典型值为 50-100 和 2.5-3（对于网格为 1.5）。
+setSearchRadius(double) is practically the maximum edge length for every triangle. This has to be set by the user such that to allow for the biggest triangles that should be possible.	<em>setSearchRadius(double)</em> 实际上就是每个三角形的最大边长。用户必须设置该值，以允许可能需要的最大的三角形。
+setMinimumAngle(double) and setMaximumAngle(double) are the minimum and maximum angles in each triangle. While the first is not guaranteed, the second is. Typical values are 10 and 120 degrees (in radians).	<em>setMinimumAngle(double)</em> 和 <em>setMaximumAngle(double)</em> 是每个三角形的最小角和最大角。前者不保证满足，而后者会保证满足。典型值为 10 度和 120 度（以弧度为单位）。
+setMaximumSurfaceAgle(double) and setNormalConsistency(bool) are meant to deal with the cases where there are sharp edges or corners and where two sides of a surface run very close to each other. To achieve this, points are not connected to the current point if their normals deviate more than the specified angle (note that most surface normal estimation methods produce smooth transitions between normal angles even at sharp edges). This angle is computed as the angle between the lines defined by the normals (disregarding the normal’s direction) if the normal-consistency-flag is not set, as not all normal estimation methods can guarantee consistently oriented normals. Typically, 45 degrees (in radians) and false works on most datasets.	<em>setMaximumSurfaceAgle(double)</em> 和 <em>setNormalConsistency(bool)</em> 用于处理存在尖锐边缘或角点以及曲面两侧靠得很近的情况。为实现这一点，如果某个点的法线与当前点的法线偏差超过指定角度，则不会将该点与当前点连接（注意，大多数曲面法线估计方法即使在尖锐边缘处也会产生平滑的法线角度过渡）。如果未设置 normal-consistency 标志，则该角度按法线所定义直线之间的夹角计算（忽略法线的方向），因为并非所有法线估计方法都能保证法线方向一致。通常，45 度（以弧度为单位）和 false 在大多数数据集上都能很好地工作。
+Please see the example below, and you can consult the following paper and its references for more details:	请参见下面的示例，更多细节可参考以下论文及其参考文献：
+The code	代码
+First, create a file, let’s say, greedy_projection.cpp in your favorite editor, and place the following code inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">greedy_projection.cpp</span></code>，并在其中放入以下代码：
+The input file you can find at pcl/test/bun0.pcd	输入文件可以在 pcl/test/bun0.pcd 找到
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+as the example PCD has only XYZ coordinates, we load it into a PointCloud<PointXYZ>.	由于示例 PCD 只包含 XYZ 坐标，我们将其加载到 PointCloud<PointXYZ> 中。
+the method requires normals, so they are estimated using the standard method from PCL.	该方法需要法线，因此使用 PCL 中的标准方法估计法线。
+Since coordinates and normals need to be in the same PointCloud, we create a PointNormal type point cloud.	由于坐标和法线需要在同一个 PointCloud 中，我们创建一个 PointNormal 类型的点云。
+The above lines deal with the initialization of the required objects.	以上代码行涉及所需对象的初始化。
+The above lines set the parameters, as explained above.	以上代码行设置参数，如前所述。
+The lines above set the input objects and perform the actual triangulation.	以上代码行设置输入对象并执行实际的三角化。
+for each point, the ID of the containing connected component and its “state” (i.e. gp3.FREE, gp3.BOUNDARY or gp3.COMPLETED) can be retrieved.	对于每个点，可以获取其所属连通分量的 ID 及其“状态”（即 gp3.FREE、gp3.BOUNDARY 或 gp3.COMPLETED）。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+Saving and viewing the result	保存并查看结果
+You can view the smoothed cloud for example by saving into a VTK file by:	例如，你可以通过以下方式将平滑后的点云保存到 VTK 文件以便查看：
+© Copyright .	© 版权所有。

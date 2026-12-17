@@ -1,0 +1,7 @@
+# classpcl_1_1_p_c_l_base_3_01pcl_1_1_p_c_l_point_cloud2_01_4.html 中文翻译（页面专属条目）
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+The size of each individual field.	各字段的大小。
+The x-y-z fields indices.	x-y-z 字段的索引。
+The desired x-y-z field names.	期望的 x-y-z 字段名称。
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

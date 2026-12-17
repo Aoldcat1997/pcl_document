@@ -1,0 +1,40 @@
+# pcl_plotter.html 中文翻译
+__title__	PCLPlotter — Point Cloud Library 1.15.1-dev 文档
+PCLPlotter	PCLPlotter
+PCLPlotter provides a very straightforward and easy interface for plotting graphs. One can visualize all sort of important plots - from polynomial functions to histograms - inside the library without going to any other software (like MATLAB). Please go through the documentation when some specific concepts are introduced in this tutorial to know the exact method signatures.	PCLPlotter 为绘制图形提供了非常直接且易用的接口。你可以在库内部可视化各种重要的图，从多项式函数到直方图，而无需借助任何其他软件（如 MATLAB）。当本教程介绍一些特定概念时，请查阅<a class="reference external" href="../doxygen-api/group__visualization.html">文档</a>以了解确切的方法签名。
+The code for the visualization of a plot are usually as simple as the following snippet.	用于可视化绘图的代码通常像下面这段代码一样简单。
+If this program is compiled and run, you will get the following output	如果编译并运行该程序，你将得到以下输出
+Basic code structure	基本代码结构
+The following snippet shows the basic structure of code for using PCLPlotter	下面的代码片段展示了使用 PCLPlotter 的代码的基本结构
+All the subsequent sections will elaborate the above concept in detail.	后续所有小节都将详细阐述上述概念。
+Auto-coloring	自动着色
+You have the choice to add your own color to the plot in addPlotData*() functions. But if left empty, the plotter will auto-color depending upon a color-scheme. The default color-scheme is vtkColorSeries::SPECTRUM which contains 7 different (normal) hues over the entire spectrum. The other values are vtkColorSeries::WARM, vtkColorSeries::COOL, vtkColorSeries::BLUES, vtkColorSeries::WILD_FLOWER, vtkColorSeries::CITRUS. You can change the colorscheme by setColorScheme () function. To reflect the effect of the color-scheme to all the plots call this function before calling any addPlotData*() functions.	你可以选择在 addPlotData*() 函数中为绘图添加自己的颜色。但如果留空，绘图器将根据配色方案自动着色。默认的配色方案是 <code class="docutils literal notranslate"><span class="pre">vtkColorSeries::SPECTRUM</span></code>，它在整个光谱上包含 7 种不同的（正常）色调。其他取值有 <code class="docutils literal notranslate"><span class="pre">vtkColorSeries::WARM</span></code>、<code class="docutils literal notranslate"><span class="pre">vtkColorSeries::COOL</span></code>、<code class="docutils literal notranslate"><span class="pre">vtkColorSeries::BLUES</span></code>、<code class="docutils literal notranslate"><span class="pre">vtkColorSeries::WILD_FLOWER</span></code>、<code class="docutils literal notranslate"><span class="pre">vtkColorSeries::CITRUS</span></code>。你可以通过 <em>setColorScheme ()</em> 函数更改配色方案。为了使配色方案的效果反映到所有绘图上，请在调用任何 <em>addPlotData*()</em> 函数之前调用该函数。
+Different types of plot input	不同类型的绘图输入
+Have a look at the addPlotData() functions in the documentation for their detailed signatures. The prototypes pretty much tell about their functionalities. The following subsections contains some of the important input method of the plot.	请查看文档中的 <em>addPlotData()</em> 函数以了解其详细签名。这些原型基本说明了它们的功能。以下小节介绍了绘图的一些重要输入方式。
+Point-Correspondences	点对应关系
+This the most fundamental way of providing input. Provide the point correspondences, that is (x,y) coordinates, for the plot using a std::vector<std::pair> in addPlotData	这是提供输入最基础的方式。使用 <em>addPlotData</em> 中的 std::vector<std::pair> 为绘图提供点对应关系，即 (x,y) 坐标
+The other ways of input for point correspondences are two arrays of same length denoting the X and Y values of the correspondences.	点对应关系的其他输入方式是两个长度相同的数组，分别表示对应关系的 X 和 Y 值。
+Table	表格
+This is same as the previous one except the fact that the user stores the correspondences in a text file in the form of an space delimited table. This forms a substitute for the plotting using MS Excel. A very simple executable (without decoration) which performs the functionalities of MS Excel Plotter will be the following.	这与上一种方式相同，区别在于用户将对应关系以空格分隔的表格形式存储在文本文件中。这构成了使用 MS Excel 绘图的替代方案。一个用于执行 MS Excel 绘图器功能的非常简单的可执行程序（不含任何装饰）如下所示。
+Polynomial and Rational Functions	多项式函数和有理函数
+Polynomial are defined in terms of vector of coefficients and Rational functions are defined in terms of pair of polynomial (pair of numerator and denominator) . See the definition in the documentation. The following snippet plots the function y = 1/x	多项式以系数向量的形式定义，有理函数以一对多项式（分子和分母对）的形式定义。请参阅文档中的定义。下面的代码片段绘制了函数 y = 1/x
+A custom explicit function	自定义显式函数
+User can specify a custom function, f depicting the relation: Y = f(X) in the form of a callback	用户可以以回调的形式指定自定义函数 <em>f</em>，它描述了关系：<em>Y = f(X)</em>
+Adding other properties and decorations	添加其他属性和装饰
+One can add other properties of the plot like title, legends, background colours etc. You can call these functions at any time before any display (plot()/spin*()) function call.	可以为绘图添加其他属性，如<em>标题</em>、<em>图例</em>、<em>背景颜色</em>等。你可以在任何显示函数调用（<em>plot()/spin*()</em>）之前的任意时刻调用这些函数。
+Other Functionalities	其他功能
+PCLPlotter provides few other important functionalities other than plotting given a well defined plots and correspondences. These includes a histogram plotting functions and all functionalities of the legacy class PCLHistogramVisualizer.	除了根据给定的明确定义的绘图和对应关系进行绘图外，PCLPlotter 还提供了一些其他重要功能。其中包括直方图绘制函数以及旧版类 PCLHistogramVisualizer 的所有功能。
+‘Plotting’ Histogram	“绘制”直方图
+PCLPlotter provides a very convenient MATLAB like histogram plotting function (hist() in MATLAB). It takes raw data and bins them according to their frequency and plot them as bar chart.	PCLPlotter 提供了一个非常方便的类似 MATLAB 的直方图绘制函数（MATLAB 中的 <a class="reference external" href="http://www.mathworks.fr/fr/help/matlab/ref/hist.html">hist()</a>）。它接收原始数据，根据其频率进行分箱，并将其绘制为柱状图。
+PCLHistogramVisualizer functions	PCLHistogramVisualizer 函数
+All functionalities of PCLHistogramVisualizer has been rewritten and added to the plotter with their signature retained. See the documentation for method details.	PCLHistogramVisualizer 的所有功能都已重写并添加到绘图器中，同时保留了它们的签名。有关方法的详细信息请参阅文档。
+Display	显示
+To display all the plots added use the simple function - plot(). PCLPlotter is also provided with the legacy spin*() functions which can be used for animations or updating the plots with time. The following snippet shows the functionality.	要显示所有已添加的绘图，请使用简单的函数 <em>plot()</em>。PCLPlotter 还提供了旧版的 <em>spin*()</em> 函数，可用于动画或随时间更新绘图。下面的代码片段展示了该功能。
+Demo	演示
+Following is a complete example depicting many usage of the Plotter. Copy it into a file named pcl_plotter_demo.cpp.	下面是一个展示绘图器多种用法的完整示例。将其复制到名为 <code class="docutils literal notranslate"><span class="pre">pcl_plotter_demo.cpp</span></code> 的文件中。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 <cite>CMakeLists.txt</cite> 文件中：
+Compile and run the code by the following commands	使用以下命令编译并运行代码
+Video	视频
+The following video shows the the output of the demo.	下面的视频展示了该演示的输出。
+© Copyright .	© 版权所有。

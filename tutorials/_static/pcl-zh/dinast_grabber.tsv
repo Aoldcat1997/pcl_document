@@ -1,0 +1,35 @@
+# dinast_grabber.html 中文翻译
+__title__	PCL Dinast 采集器框架 — Point Cloud Library 1.15.1-dev 文档
+The PCL Dinast Grabber Framework	PCL Dinast 采集器框架
+At PCL 1.7 we offer a new driver for Dinast Cameras making use of the generic grabber interface that is present since PCL 1.0. This tutorial shows, in a nutshell, how to set up the pcl grabber to obtain data from the cameras.	在 PCL 1.7 中，我们为 Dinast 相机提供了新的驱动，它利用自 PCL 1.0 起提供的通用采集器接口。本教程简要介绍如何配置 PCL 采集器以从这些相机获取数据。
+So far it has been currently tested with the IPA-1110, Cyclopes II and the IPA-1002 ng T-Less NG but it is meant to work properly on the rest of the Dinast devices, since manufacturer specifications has been taken into account.	截至目前，该驱动已在 <a class="reference external" href="http://dinast.com/ipa-1110-cyclopes-ii/">IPA-1110, Cyclopes II</a> 和 <a class="reference external" href="http://dinast.com/ipa-1002-ng-t-less-ng-next-generation/">IPA-1002 ng T-Less NG</a> 上测试过，但由于已经考虑了厂商规格，它设计上应能在其余 Dinast 设备上正常工作。
+Small example	小示例
+As the Dinast Grabber implements the generic grabber interface you will see high usage similarities with other pcl grabbers. In applications you can find a small example that contains the code required to set up a pcl::PointCloud<XYZI> callback to a Dinast camera device.	由于 Dinast 采集器实现了通用采集器接口，它与 PCL 其他采集器的用法高度相似。在 <em>applications</em> 中你可以找到一个简单示例，其中包含为 Dinast 相机设备设置 pcl::PointCloud&lt;XYZI&gt; 回调所需的代码。
+Here you can see a screenshot of the PCL Cloud Viewer showing the data from a cup laying on a table obtained through the Dinast Grabber interface:	下面是通过 Dinast 采集器接口获取的桌面上杯子数据的 PCL Cloud Viewer 截图：
+And this is a video of the PCL Cloud Viewer showing the point cloud data corresponding to a face:	以下视频展示了 PCL Cloud Viewer 显示人脸对应点云数据的效果：
+Dinast Grabber currently offer this data type, as is the one currently available from Dinast devices:	Dinast 采集器目前提供以下数据类型，这也是 Dinast 设备当前可用的数据类型：
+void (const pcl::PointCloud<pcl::PointXYZI>::ConstPtr&)	<code>void (const pcl::PointCloud&lt;pcl::PointXYZI&gt;::ConstPtr&amp;)</code>
+The code	代码
+The code from apps/src/dinast_grabber_example.cpp will be used for this tutorial:	本教程使用来自 <em>apps/src/dinast_grabber_example.cpp</em> 的代码：
+The explanation	代码解析
+At first, when the constructor of DinastProcessor gets called, the Grabber and CloudViewer Classes are also initialized:	首先，当调用 DinastProcessor 的构造函数时，Grabber 和 CloudViewer 类也一并初始化：
+At the run function what we first have is actually the callback and its registration:	在 run 函数中，首先看到的是回调函数及其注册：
+We create a lambda object with the callback cloud_cb_, we pass an implicit copy of the DinastProcessor pointer (through this). The lambda then gets casted to a std::function object which is templated on the callback function type, in this case void (const CloudConstPtr&). The resulting function object is then registered with the DinastGrabber interface.	我们创建一个带回调 <em>cloud_cb_</em> 的 lambda 对象，并通过 <em>this</em> 传入 DinastProcessor 指针的隐式副本。随后该 lambda 被转换为以回调函数类型为模板参数的 std::function 对象，本例中为 <em>void (const CloudConstPtr&amp;)</em>。得到的函数对象随后注册到 DinastGrabber 接口。
+The registerCallback call returns a boost::signals2::connection object, which we do not use in the this example. However, if you want to interrupt or cancel one or more of the registered data streams, you can call disconnect the callback without stopping the whole grabber:	<em>registerCallback</em> 调用返回一个 <em>boost::signals2::connection</em> 对象，本例中未使用它。不过，如果你想中断或取消已注册的一个或多个数据流，可以断开回调而不必停止整个采集器：
+After the callback is set up we start the interface. Then we loop until the viewer is stopped. Finally interface is stopped although this is not actually needed since the destructor takes care of that.	回调设置完成后，我们启动接口，然后循环等待直到查看器被关闭。最后停止接口——尽管这其实并非必需，因为析构函数会负责处理。
+On the callback function cloud_cb_ we just do some framerate calculations and we show the obtained point cloud through the CloudViewer.	在回调函数 <em>cloud_cb_</em> 中，我们只进行一些帧率计算，并通过 CloudViewer 显示获取到的点云。
+Testing the code	测试代码
+We will test the grabber with the previous example. Write down the whole code to a file called dinast_grabber.cpp at your preferred location. Then add this as a CMakeLists.txt file:	我们将用前面的示例测试该采集器。将完整代码写入你选定的位置、名为 <em>dinast_grabber.cpp</em> 的文件中，然后添加以下内容作为 <em>CMakeLists.txt</em> 文件：
+Then just proceed as a usual cmake compilation:	然后按通常的 cmake 编译流程进行：
+If everything went as expected you should now have a binary to test your Dinast device. Go ahead, run it and you should be able to see the point cloud data from the camera:	如果一切按预期进行，你现在应该得到了一个用于测试 Dinast 设备的可执行程序。运行它，你应该能看到来自相机的点云数据：
+Troubleshooting	疑难解答
+Q: When I run the application I get an error similar to this one:	<strong>问：</strong>运行应用程序时，我遇到类似下面的错误：
+Where the last numbers of the /dev/bus/usb/… might vary.	其中 <em>/dev/bus/usb/…</em> 最后几位数字可能有所不同。
+A: This means you do not have permission to access the device. You can do a quick fix on the permissions of that specific device:	<strong>答：</strong>这意味着你没有访问该设备的权限。你可以先快速修改该特定设备的权限：
+Or you can make this changes permanent for all future Dinast devices writing a rule for udev. In debian-like systems it is usually done writing this:	或者，你也可以通过为 udev 编写规则，使此修改对所有未来的 Dinast 设备永久生效。在类 Debian 系统中，通常将以下内容写入：
+to a file like /etc/udev/rules.d/60-dinast-usb.rules.	写入类似 <em>/etc/udev/rules.d/60-dinast-usb.rules</em> 的文件中。
+If you still have problems you can always use the users mailing list: pcl-users@pointclouds.org to find some extra help.	如果仍有问题，你可以随时使用用户邮件列表：<em>pcl-users@pointclouds.org</em> 寻求更多帮助。
+Conclusions	结论
+With this new grabber a new kind of short-range sensors are available through the PCL Grabber interface. It is now a breeze to connect and obtain data from Dinast devices as you do with the rest of devices supported at PCL.	借助这个新的采集器，PCL Grabber 接口现在可以支持一类新的短距离传感器。现在连接 Dinast 设备并获取数据就像使用 PCL 支持的其他设备一样轻松。
+If you have any development suggestions on these or new devices you can contact us through pcl-developers@pointclouds.org.	如果你对这些设备或新设备有任何开发建议，可以通过 <em>pcl-developers@pointclouds.org</em> 联系我们。
+© Copyright .	© 版权所有。

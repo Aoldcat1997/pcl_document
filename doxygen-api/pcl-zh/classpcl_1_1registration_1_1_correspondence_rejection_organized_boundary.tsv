@@ -1,0 +1,23 @@
+# classpcl_1_1registration_1_1_correspondence_rejection_organized_boundary.html 中文翻译（页面专属条目）
+The CorrespondenceRejectionOrganizedBoundary class implements a simple correspondence rejection measure.	<a class="el" href="classpcl_1_1registration_1_1_correspondence_rejection_organized_boundary.html" title="The CorrespondenceRejectionOrganizedBoundary class implements a simple correspondence rejection measu...">CorrespondenceRejectionOrganizedBoundary</a> 类实现一种简单的对应关系剔除度量。
+Get a list of valid correspondences after rejection from the original set of correspondences.	获取从原始对应关系集合中剔除后得到的有效对应关系列表。
+See if this rejector requires source points.	检查该拒绝器是否需要源点。
+Blob method for setting the source cloud.	用于设置源点云的 Blob 方法。
+See if this rejector requires a target cloud.	检查该拒绝器是否需要目标点云。
+Method for setting the target cloud.	设置目标点云的方法。
+Provide a pointer to the vector of the input correspondences.	设置指向输入对应关系向量的指针。
+Get a pointer to the vector of the input correspondences.	获取指向输入对应关系向量的指针。
+Run correspondence rejection.	执行对应关系剔除。
+Determine the indices of query points of correspondences that have been rejected, i.e., the difference between the input correspondences (set via setInputCorrespondences) and the given correspondence vector.	确定被剔除的对应关系的查询点索引，即输入对应关系（通过 <em>setInputCorrespondences</em> 设置）与给定对应关系向量之间的差集。
+See if this rejector requires source normals.	检查该拒绝器是否需要源点法线。
+Abstract method for setting the source normals.	设置源法线的抽象方法。
+See if this rejector requires target normals.	检查该拒绝器是否需要目标点法线。
+Abstract method for setting the target normals.	设置目标法线的抽象方法。
+Apply the rejection algorithm.	应用剔除算法。
+The name of the rejection method.	剔除方法名称。
+The input correspondences.	输入对应关系。
+the set of resultant correspondences.	得到的对应关系集合。
+Implements pcl::registration::CorrespondenceRejector.	实现 <a class="el" href="classpcl_1_1registration_1_1_correspondence_rejector.html#a60dbdcf8f1005a1405dcab244a5c5608">pcl::registration::CorrespondenceRejector</a>。
+the set of initial correspondences given	给定的初始对应关系集合
+the resultant filtered set of remaining correspondences	得到的剩余对应关系滤波结果集
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

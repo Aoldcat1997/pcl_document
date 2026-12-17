@@ -1,0 +1,16 @@
+# classpcl_1_1_voxel_grid.html 中文翻译（页面专属条目）
+Provide the name of the field to be used for filtering data.	设置用于滤波数据的字段名称。
+Get the name of the field used for filtering.	获取用于滤波的字段名称。
+Set the field filter limits.	设置字段滤波限制。
+Get the field filter limits (min/max) set by the user.	获取用户设置的字段滤波限制（最小/最大）。
+Set to true if we want to return the data outside the interval specified by setFilterLimits (min, max).	若需要返回 setFilterLimits(min, max) 指定区间之外的数据则设为 true。
+Get whether the data outside the interval (min/max) is to be returned (true) or inside (false).	获取返回的是区间 (min/max) 之外的数据（true）还是区间内的数据（false）。
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+The desired user filter field name.	期望的用户滤波字段名称。
+The minimum allowed filter value a point will be considered from.	允许的滤波最小值，点将从此值起被考虑。
+The maximum allowed filter value a point will be considered from.	允许的滤波最大值，点将从此值起被考虑。
+Set to true if we want to return the data outside (filter_limit_min_;filter_limit_max_).	若需要返回 (<em>filter_limit_min_</em>;<em>filter_limit_max_</em>) 之外的数据则设为 true。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+the resultant point cloud message	得到的点云消息
+Implements pcl::Filter< PointT >.	实现 <a class="el" href="classpcl_1_1_filter.html#a1f703f36f50546e950f03af2453da623">pcl::Filter&lt; PointT &gt;</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

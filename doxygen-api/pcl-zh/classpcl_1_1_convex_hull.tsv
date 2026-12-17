@@ -1,0 +1,7 @@
+# classpcl_1_1_convex_hull.html 中文翻译（页面专属条目）
+ConvexHull using libqhull library.	基于 libqhull 库的 <b><a class="el" href="classpcl_1_1_convex_hull.html" title="ConvexHull using libqhull library.">ConvexHull</a></b>。
+Provide an optional pointer to a search object.	设置可选的搜索对象指针。
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+A flag specifying whether or not the derived reconstruction algorithm needs the search object tree.	指示派生重建算法是否需要搜索对象 <em>tree</em> 的标志。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

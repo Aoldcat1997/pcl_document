@@ -1,0 +1,7 @@
+<map id="pcl::MultiChannel2DComparisonFeatureHandler&lt; DATA_TYPE, NUM_OF_CHANNELS &gt;" name="pcl::MultiChannel2DComparisonFeatureHandler&lt; DATA_TYPE, NUM_OF_CHANNELS &gt;">
+<area shape="rect" id="Node000001" title="Feature utility class that handles the creation and evaluation of RGBD comparison features." alt="" coords="827,51,1057,106"/>
+<area shape="rect" id="Node000002" href="$classpcl_1_1_feature_handler.html" title=" " alt="" coords="495,29,777,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="791,76,827,76,827,81,791,81"/>
+<area shape="rect" id="Node000003" href="$classpcl_1_1_feature_handler.html" title="Utility class interface which is used for creating and evaluating features." alt="" coords="5,51,185,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,76,495,76,495,81,199,81"/>
+</map>

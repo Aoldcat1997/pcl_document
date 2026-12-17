@@ -1,0 +1,25 @@
+# ensenso_cameras.html 中文翻译
+__title__	从 Ensenso 相机采集点云 — Point Cloud Library 1.15.1-dev 文档
+Grabbing point clouds from Ensenso cameras	从 Ensenso 相机采集点云
+In this tutorial we will learn how to use the IDS-Imaging Ensenso cameras within PCL. This tutorial will show you how to configure PCL and how to use the examples to fetch point clouds from the Ensenso.	在本教程中，我们将学习如何在 PCL 中使用 <a class="reference external" href="http://en.ids-imaging.com/">IDS-Imaging</a> Ensenso 相机。本教程将向你展示如何配置 PCL，以及如何使用示例从 <a class="reference external" href="http://www.ensenso.de/">Ensenso</a> 获取点云。
+Contents	目录
+Install Ensenso drivers	<a class="reference internal" href="#install-ensenso-drivers" id="id2">安装 Ensenso 驱动程序</a>
+Configuring PCL	<a class="reference internal" href="#configuring-pcl" id="id3">配置 PCL</a>
+Using the example	<a class="reference internal" href="#using-the-example" id="id4">使用示例</a>
+Extrinsic calibration	<a class="reference internal" href="#extrinsic-calibration" id="id5">外参标定</a>
+The Ensenso drivers are free (as in beer) and available for download, for each of them follow the instructions provided:	Ensenso 驱动程序是免费的（就像免费啤酒一样）并且可以下载，请按照各自提供的说明进行操作：
+uEye	<a class="reference external" href="http://en.ids-imaging.com/download-ueye.html">uEye</a>
+Ensenso SDK	<a class="reference external" href="http://www.ensenso.de/download">Ensenso SDK</a>
+Plug-in the camera and test if the Ensenso is working, launch nxView in your terminal to check if you can actually use the camera.	插上相机并测试 Ensenso 是否正常工作，在终端中启动 <code class="docutils literal notranslate"><span class="pre">nxView</span></code> 以检查你是否真的可以使用相机。
+You need at least PCL 1.8.0 to be able to use the Ensenso cameras. You need to make sure WITH_ENSENSO is set to true in the CMake configuration (it should be set to true by default if you have followed the instructions before).	你需要至少 PCL 1.8.0 才能使用 Ensenso 相机。你需要确保在 CMake 配置中 <code class="docutils literal notranslate"><span class="pre">WITH_ENSENSO</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">true</span></code>（如果你之前遵循了说明，它默认应该设置为 true）。
+The default following values can be tweaked into cmake if you don’t have a standard installation, for example:	如果你没有进行标准安装，可以在 cmake 中调整以下默认值，例如：
+You can deactivate building the Ensenso support by setting WITH_ENSENSO to false. Compile and install PCL.	你可以通过将 <code class="docutils literal notranslate"><span class="pre">WITH_ENSENSO</span></code> 设置为 false 来停用 Ensenso 支持的构建。编译并安装 PCL。
+The pcl_ensenso_viewer example shows how to display a point cloud grabbed from an Ensenso device using the EnsensoGrabber class.	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/tools/ensenso_viewer.cpp">pcl_ensenso_viewer</a> 示例展示了如何使用 <a class="reference external" href="../doxygen-api/classpcl_1_1_ensenso_grabber.html">EnsensoGrabber</a> 类显示从 Ensenso 设备采集的点云。
+Note that this program opens the TCP port of the nxLib tree, this allows you to open the nxLib tree with the nxTreeEdit program (port 24000). The capture parameters (exposure, gain etc..) are set to default values. If you have performed and stored an extrinsic calibration it will be temporary reset.	注意，该程序打开了 nxLib 树的 TCP 端口，这允许你使用 nxTreeEdit 程序打开 nxLib 树（端口 24000）。采集参数（曝光、增益等）设置为默认值。如果你已执行并存储了外参标定，它将被暂时重置。
+If you are using an Ensenso X device you have to calibrate the device before trying to run the PCL driver. If you don’t you will get an error like this:	如果你使用的是 Ensenso X 设备，则在尝试运行 PCL 驱动之前必须先标定设备。否则你会得到如下错误：
+The code is very similar to the pcl_openni_viewer. All the Ensenso devices connected are listed and then the point cloud are fetched as fast as possible.	代码与 <code class="docutils literal notranslate"><span class="pre">pcl_openni_viewer</span></code> 非常相似。列出所有已连接的 Ensenso 设备，然后尽可能快地获取点云。
+Here is an example of the terminal output	以下是终端输出的示例
+Another example is available in PCL sources, it uses OpenCV to display Ensenso images and the PCLVisualizer to display the point cloud at the same time.	在 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/doc/tutorials/content/sources/ensenso_cameras/">PCL 源代码</a>中还提供了另一个示例，它使用 OpenCV 显示 Ensenso 图像，同时使用 PCLVisualizer 显示点云。
+If you want to perform extrinsic calibration of the sensor, please first make sure your EnsensoSDK version is greater than 1.3. A fully automated extrinsic calibration ROS package is available to help you calibrate the sensor mounted on a robot arm, the package can be found in the Institut Maupertuis repository.	如果你想对传感器进行外参标定，请首先确保你的 EnsensoSDK 版本高于 1.3。有一个全自动的外参标定 ROS 软件包可帮助你标定安装在机械臂上的传感器，该软件包可在 <a class="reference external" href="https://gitlab.com/InstitutMaupertuis/ensenso_extrinsic_calibration">Institut Maupertuis 仓库</a>中找到。
+The following video shows the automatic calibration procedure on a Fanuc R1000iA 80f industrial robot:	以下视频展示了在 Fanuc R1000iA 80f 工业机器人上进行自动标定的过程：
+© Copyright .	© 版权所有。

@@ -1,0 +1,85 @@
+# in_hand_scanner.html 中文翻译
+__title__	手持式小物体扫描仪 — Point Cloud Library 1.15.1-dev 文档
+In-hand scanner for small objects	手持式小物体扫描仪
+Introduction	简介
+The purpose of the in-hand scanner application is to obtain a 3D model from a small object. The user is turning the object around in front of the sensor while the geometry is reconstructed gradually. The rest of this tutorial assumes the usage of the Kinect sensor because the parameters of the application are set up for the device.	手持式扫描仪应用的目的是从小物体获得三维模型。用户在传感器前转动物体，同时几何结构被逐步重建。本教程的其余部分假定使用 Kinect 传感器，因为应用的参数是针对该设备设置的。
+Prerequisites	前提条件
+The object should be small with a size of about 10 to 20 cm. This results in about 10000 points in each frame after the object is segmented. The application is still usable with bigger objects but becomes very slow.	物体应该较小，尺寸约为 10 到 20 厘米。这样在分割物体后，每帧大约有 10000 个点。该应用对更大的物体仍然可用，但会变得非常慢。
+The object must be rigid because the used registration algorithm can’t align deformable objects.	物体必须是刚性的，因为所使用的配准算法无法对齐可变形物体。
+The object must have prominent geometric features because the texture is not considered during registration. For example, a symmetric bottle can’t be reconstructed.	物体必须具有显著的几何特征，因为配准过程中不考虑纹理。例如，对称的瓶子无法重建。
+The incoming point cloud from the sensor must be organized. This property is needed for the normals estimation, mesh reconstruction and merging.	来自传感器的传入点云必须是有组织的。法线估计、网格重建和合并都需要此属性。
+The color of the object must be different from the color of the user’s hands. Alternatively it is possible to wear gloves with a different color than the object.	物体的颜色必须不同于用户的手的颜色。或者，可以佩戴与物体颜色不同的手套。
+No abrupt movements of the object while scanning.	扫描时不要突然移动物体。
+How it works	工作原理
+The application generates an initial surface mesh and gradually integrates new points into a common model. The scanning pipeline consists of several components:	该应用生成初始表面网格，并逐步将新点整合到公共模型中。扫描管线由若干组件组成：
+Grabber: Communicates with the device and gives notice when new data is available.	采集器：与设备通信，并在有新数据可用时发出通知。
+Input data processing:	输入数据处理：
+Computes normals for the following processing stages.	为后续处理阶段计算法线。
+Creates a foreground mask which stores ‘true’ if the input point is within a specified volume of interest (cropping volume). This mask is eroded a few pixels in order to remove border points.	创建一个<em>前景</em>掩码，如果输入点位于指定的感兴趣体积（裁剪体积）内，则存储 ‘true’。该掩码会被腐蚀几个像素以去除边界点。
+The foreground points are segmented into hand and object regions by applying a threshold to the color in the HSV color space. The hands region is dilated a few pixels in order to reduce the risk of accidentally including hand points into the object cloud.	通过在 HSV 颜色空间中对颜色应用阈值，将前景点分割为<em>手</em>和<em>物体</em>区域。手部区域会被膨胀几个像素，以降低将手部点意外包含到物体点云中的风险。
+Only the object points are forwarded to the registration.	只有物体点被转发到配准。
+Registration: Aligns the processed data cloud to the common model mesh using the Iterative Closest Point (ICP) algorithm. The components are:	配准：使用迭代最近点（ICP）算法将处理后的数据点云对齐到公共模型网格。组件包括：
+Fitness: Mean squared Euclidean distance of the correspondences after rejection.	适应度：剔除对应关系后的均方欧氏距离。
+Pre-selection: Discards model points that are facing away from the sensor.	预选：丢弃背向传感器的模型点。
+Correspondence estimation: Nearest neighbor search using a kd-tree.	对应关系估计：使用 kd-tree 进行最近邻搜索。
+Correspondence rejection:	对应关系剔除：
+Discards correspondences with a squared Euclidean distance higher than a threshold. The threshold is initialized with infinity (no rejection in the first iteration) and set to the fitness of the last iteration multiplied by an user defined factor.	丢弃平方欧氏距离高于阈值的对应关系。阈值初始化为无穷大（第一次迭代不剔除），并设置为上次迭代的适应度乘以用户定义的因子。
+Discards correspondences where the angle between their normals is higher than an user defined threshold.	丢弃法线夹角高于用户定义阈值的对应关系。
+Transformation estimation: Minimization of the point to plane distance with the data cloud as source and model mesh as target.	变换估计：以数据点云为源、模型网格为目标，最小化点到平面的距离。
+Convergence criteria:	收敛标准：
+Epsilon: Convergence is detected when the change of the fitness between the current and previous iteration becomes smaller than an user defined epsilon value.	Epsilon：当当前迭代与上一次迭代之间的适应度<em>变化量</em>小于用户定义的 epsilon 值时，检测到收敛。
+Failure criteria:	失败标准：
+Maximum number of iterations exceeded.	超过最大迭代次数。
+Fitness is bigger than an user defined threshold (evaluated at the state of convergence).	适应度大于用户定义的阈值（在收敛状态下评估）。
+Overlap between the model mesh and data cloud is smaller than an user defined threshold (evaluated at the state of convergence).	模型网格与数据点云之间的重叠小于用户定义的阈值（在收敛状态下评估）。
+Integration: Reconstructs an initial model mesh (unorganized) and merges the registered data clouds (organized) with the model.	整合：重建初始模型网格（无组织），并将已配准的数据点云（有组织）与模型合并。
+Merging is done by searching for the nearest neighbors from the data cloud to the model mesh and averaging out corresponding points if the angle between their normals is smaller than a given threshold. If the squared Euclidean distance is higher than a given squared distance threshold the data points are added to the mesh as new vertices. The organized nature of the data cloud is used to connect the faces.	合并通过从数据点云到模型网格搜索最近邻，并且如果它们的法线夹角小于给定阈值，则对对应点取平均来完成。如果平方欧氏距离高于给定的平方距离阈值，则将数据点作为新顶点添加到网格中。数据点云的有组织特性用于连接面。
+The outlier rejection is based on the assumption that outliers can’t be observed from several distinct directions. Therefore each vertex stores a visibility confidence which is the number of unique directions from which it has been recorded. The vertices get a certain amount of time (maximum age) until they have to reach a minimum visibility confidence and else are removed from the mesh again. The vertices store an age which is initialized by zero and increased in each iteration. If the vertex had a correspondence in the current merging step the age is reset to zero. This setup makes sure that vertices that are currently being merged are always kept in the mesh regardless of their visibility confidence. Once the object has been turned around certain vertices can’t be seen anymore. The age increases until they reach the maximum age when it is decided if they are kept in the mesh or removed.	外点剔除基于这样一个假设：外点无法从多个<em>不同</em>方向被观察到。因此，每个顶点存储一个<em>可见性置信度</em>，即记录到它的唯一方向的数量。顶点获得一定的时间（最大年龄），在此期间必须达到最小可见性置信度，否则将再次从网格中移除。顶点存储一个年龄，初始化为零，并在每次迭代中增加。如果顶点在当前合并步骤中有对应关系，则年龄重置为零。这种设置确保当前正在合并的顶点始终保留在网格中，无论其可见性置信度如何。一旦物体转动了一定的程度，某些顶点就再也看不到了。年龄会增加，直到达到最大年龄，届时决定它们是保留在网格中还是移除。
+The application	应用
+The following image shows the general layout of the application.	下图显示了应用的一般布局。
+The main canvas (1) is used for visualization of the data and for showing general information. The viewpoint can be changed with the mouse:	主画布 (1) 用于可视化数据和显示一般信息。可以使用鼠标更改视点：
+Left button: Rotate	左键：旋转
+Middle button: Pan	中键：平移
+Right button & mouse wheel: Move towards to or away from the pivot of the virtual camera.	右键和鼠标滚轮：向虚拟相机的枢轴靠近或远离。
+The various states of the application can be triggered by keyboard shortcuts which are listed in the help (2) or shown in tooltips when moving the mouse over the buttons. Please click into the main canvas to make sure that key press events are processed (the canvas looses focus when parameters are changed in the settings).	应用的各种状态可以通过键盘快捷键触发，这些快捷键列在帮助 (2) 中，或在鼠标移到按钮上时显示在工具提示中。请点击主画布以确保按键事件被处理（当在设置中更改参数时，画布会失去焦点）。
+The buttons (3) above the main canvas change the current state of the application and allow triggering certain processing steps:	主画布上方的按钮 (3) 更改应用的当前状态，并允许触发某些处理步骤：
+‘Input’: Shows the input cloud from the device.	‘Input’：显示来自设备的输入点云。
+‘Processed’: Shows the cloud after it went through input data processing. The cropping volume is shown as a wireframe box. The points that are removed during color segmentation are drawn blue.	‘Processed’：显示经过输入数据处理后的点云。裁剪体积显示为线框盒。在颜色分割期间被移除的点绘制为蓝色。
+‘Continuous registration’: Registers and integrates new data to the first acquired scan continuously until it is stopped manually.	‘Continuous registration’：持续将新数据配准并整合到首次采集的扫描中，直到手动停止。
+‘Single registration’: Registers and integrates one new frame to the common model and returns to showing the processed input data.	‘Single registration’：将一个新帧配准并整合到公共模型中，然后返回显示处理后的输入数据。
+‘Show model’: Shows the scanned model without further distractions.	‘Show model’：显示扫描得到的模型，不显示其他干扰内容。
+‘Clean’: Removes all vertices that have a low visibility confidence.	‘Clean’：移除所有可见性置信度低的顶点。
+‘Reset’: Deletes the scanned model.	‘Reset’：删除扫描得到的模型。
+The buttons (4) set how the current data is drawn.	按钮 (4) 设置当前数据的绘制方式。
+‘Reset camera’: Resets the camera to the viewpoint of the device.	‘Reset camera’：将相机重置为设备的视点。
+‘Coloring’: Toggles between several coloring modes:	‘Coloring’：在几种着色模式之间切换：
+Original color of the data.	数据的原始颜色。
+One color for all points.	所有点使用同一种颜色。
+Colormap according to the visibility confidence (red = low, green = high).	根据可见性置信度着色的 colormap（红色 = 低，绿色 = 高）。
+‘Mesh representation’: Toggles the visualization type of the mesh:	‘Mesh representation’：在网格的可视化类型之间切换：
+Points	点
+Wireframe	线框
+Surface	表面
+The settings of the application are shown in the toolbox on the right (5). The values have been tuned for scanning small objects with the Kinect so most of them don’t have to be changed. The values that have to be adjusted before scanning are the ones in the ‘Input data processing’ tab as it is explained in the next section.	应用的设置显示在右侧的工具箱 (5) 中。这些值已针对使用 Kinect 扫描小物体进行了调整，因此大多数值无需更改。扫描前必须调整的值是 ‘Input data processing’ 选项卡中的值，下一节将对此进行说明。
+The scanned model can be saved from the menu bar (not shown).	扫描得到的模型可以从菜单栏保存（未显示）。
+How to use it	使用方法
+In the following section I will go through the steps to scan in a model of the ‘lion’ object which is about 15 cm high.	在下一节中，我将逐步介绍如何扫描 ‘lion’ 物体（约 15 厘米高）的模型。
+Once the application has connected to the device it shows the incoming data. The first step is to set up the thresholds for the object segmentation:	一旦应用连接到设备，它就会显示传入数据。第一步是为物体分割设置阈值：
+Press ‘2’ to show the processed data.	按 ‘2’ 显示处理后的数据。
+Go to the ‘Input Data Processing’ settings and adjust the values for the cropping volume and the color segmentation as shown in the next image.	转到 ‘Input Data Processing’ 设置，并按下图所示调整裁剪体积和颜色分割的值。
+The color mask can be inverted if needed.	如有需要，可以反转颜色掩码。
+Keep the ‘erode size’ as small as possible. Make the ‘dilate size’ just big enough to remove most of the points on the hands.	保持 ‘erode size’ 尽可能小。使 ‘dilate size’ 刚好足够大，以去除手部的大部分点。
+Now start with the continuous registration (press ‘3’). This automatically changes the coloring to a colormap according to the input confidence. The goal is to turn the object around until the whole surface becomes green. For this each point has to be recorded from as many different directions as possible. In the following image the object has been turned about the vertical axis. The newest points in the front have not been recorded by enough directions yet (red, orange, white) while the points on the right side have been scanned in sufficiently (green).	现在开始连续配准（按 ‘3’）。这会自动将着色更改为根据输入置信度着色的 colormap。目标是将物体转动，直到整个表面变为绿色。为此，每个点都需要从尽可能多的<em>不同</em>方向被记录。在下图中，物体绕垂直轴转动。前方最新的点尚未被足够多的方向记录（红色、橙色、白色），而右侧的点已被充分扫描（绿色）。
+Avoid occluding the object by the hands and try to turn the object in such a way that as many geometric features of the shape are shown as possible. For example the lion object has one flat surface at the bottom (blue circle). It is not good to point this side directly towards to the sensor because the almost planar side has very few geometric features resulting in a bad alignment. Therefore it is best to include other sides while scanning as shown in the image. This procedure also helps reducing the error accumulation (loop closure problem).	避免用手遮挡物体，并尽量以能展示形状中尽可能多几何特征的方式转动物体。例如，lion 物体底部有一个平面（蓝色圆圈）。将这个面直接朝向传感器并不好，因为几乎平坦的面几何特征非常少，会导致对齐效果差。因此，最好如图像所示在扫描时包含其他侧面。此过程还有助于减少误差累积（闭环问题）。
+After all sides have been scanned the registration can be stopped by pressing ‘5’ which shows the current model. Any remaining outliers can be removed by pressing ‘6’ (clean) as shown in the next image.	扫描完所有侧面后，可以按 ‘5’ 停止配准，这会显示当前模型。按 ‘6’（clean）可以移除任何剩余的外点，如下图所示。
+The eyes of the lion could not be scanned in because they were filtered out by the color segmentation. To circumvent this problem it is possible to resume the scanning procedure with the color segmentation disabled. Now one has to be very careful to keep the hands out of the cropping volume. This way it is possible to scan in additional parts as shown in the next image.	lion 的眼睛无法被扫描进去，因为它们被颜色分割过滤掉了。为了规避这个问题，可以在禁用颜色分割的情况下继续扫描过程。现在必须非常小心，使手保持不在裁剪体积内。这样，就可以扫描进额外的部分，如下图所示。
+The following image shows the final model where the eyes have been scanned in as well. However this resulted integrating a few more isolated surface patches into the mesh (light blue). There are still small holes in the mesh which in theory could be closed by the application but this would take a long time.	下图显示了最终模型，其中眼睛也被扫描进去了。然而，这导致将一些额外的孤立表面片整合到网格中（浅蓝色）。网格中仍然存在小孔，理论上应用可以封闭它们，但这将需要很长时间。
+The parameters in the ‘Registration’ and ‘Integration’ settings have not been covered so far. The registration parameters are described in the application’s help and there is usually no need to make big adjustments. You might want to tweak some of the integration settings:	到目前为止尚未涉及 ‘Registration’ 和 ‘Integration’ 设置中的参数。配准参数在应用的帮助中有描述，通常不需要进行大的调整。你可能想调整一些整合设置：
+Increasing the ‘maximum squared distance’ results in an increased mesh size for newly integrated points.	增加 ‘maximum squared distance’ 会使新整合的点的网格尺寸增加。
+Increasing the ‘maximum age’ keeps vertices with a low input confidence longer in the mesh (delays the check for the visibility confidence).	增加 ‘maximum age’ 会使具有低输入置信度的顶点在网格中保留更长时间（延迟对可见性置信度的检查）。
+Decreasing the ‘minimum directions’ (visibility confidence) increases the chance that points are kept in the mesh but this results a bigger noise and more accepted outliers as well.	减小 ‘minimum directions’（可见性置信度）会增加点保留在网格中的机会，但这也会导致更大的噪声并接受更多外点。
+Future work	未来工作
+Improvement of the speed of the registration. It currently spends a great amount of time during the correspondence estimation (kd-tree). I tried to use different methods but the faster ones are not as accurate as needed.	改进配准速度。目前它在对应关系估计（kd-tree）上花费了大量时间。我尝试过使用不同的方法，但更快的方法不够准确。
+There is currently no loop detection or loop closure implemented. The error accumulation is reduced by integrating new points into a common model but it is still possible that the borders don’t match when the object has been fully turned around.	目前没有实现回环检测或回环闭合。通过将新点整合到公共模型中可以减少误差累积，但当物体完全转动一圈后，边界仍可能不匹配。
+The application tries to reconstruct the final mesh directly while scanning. The current meshing algorithm creates a preliminary surface mesh quickly. However filling all small holes takes a long time. Therefore running a hole filling algorithm every few frames would help speeding up the process. An alternative would be to run a manually triggered surface reconstruction algorithm once the general geometry of the object has been recorded.	该应用尝试在扫描时直接重建最终网格。当前的网格化算法可以快速创建初步表面网格。然而，填充所有小孔需要很长时间。因此，每隔几帧运行一次孔洞填充算法有助于加快该过程。另一种替代方案是，在记录了物体的一般几何结构后，运行一次手动触发的曲面重建算法。
+© Copyright .	© 版权所有。

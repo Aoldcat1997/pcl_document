@@ -1,0 +1,7 @@
+# classpcl_1_1_functor_filter.html 中文翻译（页面专属条目）
+Constructor. More...	构造函数。<a href="classpcl_1_1_functor_filter.html#ace5352e8a029b848eb1f85d5ea913b7f">More...</a>
+Destructor. More...	析构函数。<a href="classpcl_1_1_p_c_l_base.html#ace0baa9034497232920bbe6e5a9f393b">More...</a>
+Set to true if you want to be able to extract the indices of points being removed (default = false).	若需要提取被移除点的索引则设为 true（默认 = false）。
+Filtered results are indexed by an indices array.	滤波结果由索引数组索引。
+The resultant indices.	得到的索引。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

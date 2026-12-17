@@ -1,0 +1,21 @@
+# pcl_painter2D.html 中文翻译
+__title__	PCLPainter2D — Point Cloud Library 1.15.1-dev 文档
+PCLPainter2D	PCLPainter2D
+PCLPainter2D class provides a very simple interface (just like PCLPlotter) to draw 2D figures in a canvas or a view. One can add figures by simple add*() methods and in the end, show the canvas by simple display*() methods.	PCLPainter2D 类提供了一个非常简单的接口（就像 PCLPlotter 一样），用于在画布或视图中绘制二维图形。可以通过简单的 <em>add*()</em> 方法添加图形，最后通过简单的 <em>display*()</em> 方法显示画布。
+Basic structure	基本结构
+Following is the usual way of using PCLPainter2D class.	以下是使用 PCLPainter2D 类的常规方式。
+Discussions	讨论
+I am keeping this discussion here so that the design decision gets highlighted and is not lost in an unnoticed blog. Users who just want to learn this class can safely go ahead to the next section showing a complete example.	我在此保留这段讨论，以便突出该设计决策，而不会淹没在不为人注意的博客中。只想学习这个类的用户可以放心地继续阅读下一节，那里展示了一个完整的示例。
+So, Lets see how 2D drawing works in VTK! The VTK user needs to first:	那么，让我们看看 VTK 中的二维绘图是如何工作的！VTK 用户首先需要：
+Make a subclass of vtkContextItem	创建一个 vtkContextItem 的子类
+Re-implement (override) Paint () of vtkContextItem. (shown in the figure)	重新实现（重写）vtkContextItem 的 Paint ()。（如图所示）
+It would be really nice to have a vtkContextItem class which cuts off the overhead of subclassing and allows user to draw directly from the function calls. Unfortunately, we don’t have any (out of vtkChart, vtkPlot, vtkAxis,…, etc.) vtkContextItem class with that kind of behavior.	如果有一个 vtkContextItem 类能够省去子类化的开销，并允许用户直接通过函数调用进行绘制，那将非常棒。不幸的是，我们并没有任何具有这种行为的 vtkContextItem 类（vtkChart、vtkPlot、vtkAxis 等均不例外）。
+Thus, it maybe wise to have a class like Painter2D which can avoid subclassing in PCL and its rendering could be further optimized in the future.	因此，创建一个类似 Painter2D 的类可能是明智的，它可以避免在 PCL 中进行子类化，并且其渲染在未来可以进一步优化。
+A complete example	完整示例
+Following is a complete example depcting many usage of the Plotter. Copy it into a file named pcl_painter2D_demo.cpp.	下面是一个展示 Plotter 多种用法的完整示例。将其复制到名为 <code class="docutils literal notranslate"><span class="pre">pcl_painter2D_demo.cpp</span></code> 的文件中。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 <cite>CMakeLists.txt</cite> 文件中：
+Compile and run the code by the following commands	使用以下命令编译并运行代码
+Video	视频
+The following video shows the the output of the demo.	以下视频展示了该演示的输出。
+© Copyright .	© 版权所有。

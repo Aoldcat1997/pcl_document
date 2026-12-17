@@ -1,0 +1,5 @@
+<map id="pcl::registration::TransformationEstimationPointToPlaneWeighted&lt; PointSource, PointTarget, MatScalar &gt;::Functor&lt; _Scalar, NX, NY &gt;" name="pcl::registration::TransformationEstimationPointToPlaneWeighted&lt; PointSource, PointTarget, MatScalar &gt;::Functor&lt; _Scalar, NX, NY &gt;">
+<area shape="rect" id="node1" title="Base functor all the models that need non linear optimization must define their own one and implement..." alt="" coords="5,60,248,145"/>
+<area shape="rect" id="node2" href="$structpcl_1_1registration_1_1_transformation_estimation_point_to_plane_weighted_1_1_optimization_functor.html" title=" " alt="" coords="296,5,575,91"/>
+<area shape="rect" id="node3" href="$structpcl_1_1registration_1_1_transformation_estimation_point_to_plane_weighted_1_1_optimization_functor_with_indices.html" title=" " alt="" coords="296,115,575,200"/>
+</map>

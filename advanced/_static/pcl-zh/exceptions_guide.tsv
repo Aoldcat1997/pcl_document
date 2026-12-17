@@ -1,0 +1,19 @@
+# exceptions_guide.html 中文翻译
+__title__	PCL 中的异常 — Point Cloud Library 1.15.1-dev 文档
+Exceptions in PCL	PCL 中的异常
+There have been a multitude of discussions in the past regarding exceptions in PCL (see http://www.pcl-developers.org/to-throw-or-not-to-throw-td4828759.html for an example). Herein, we discuss the major points with respect to writing and using exceptions.	过去关于 PCL 中的异常有过许多讨论（例如见 <a class="reference external" href="http://www.pcl-developers.org/to-throw-or-not-to-throw-td4828759.html">http://www.pcl-developers.org/to-throw-or-not-to-throw-td4828759.html</a>）。本文讨论有关编写和使用异常的主要要点。
+Adding a new Exception	添加新异常
+Any new exception should inherit from the PCLException class in pcl/exceptions.h	任何新异常都应继承 <a class="reference external" href="../doxygen-api/classpcl_1_1_p_c_l_exception.html">PCLException</a> 类，该类位于 <code class="docutils literal notranslate"><span class="pre">pcl/exceptions.h</span></code>
+Using Exceptions	使用异常
+For ease of use we provide this macro	为便于使用，我们提供了此宏
+Then in your code, add:	然后在你的代码中添加：
+This will set the file name and the line number thanks to the macro definition. Take care of the message: it is the most important part of the exception. You can profit of the std::ostringstream used in the macro, so you can append variable names to variable values and so on to make it really explicit. Also something really important is when the method you are writing can throw an exception, please add this to the the function documentation:	这将借助宏定义设置文件名和行号。注意消息：它是异常中最重要的部分。你可以利用宏中使用的 std::ostringstream，因此可以将变量名与变量值一起附加，等等，使其非常明确。另外非常重要的一点是，当你编写的方法 <code class="docutils literal notranslate"><span class="pre">can</span></code> 抛出异常时，请将其添加到函数文档中：
+This will be parsed by Doxygen and made available in the generated API documentation so the person that would use your function knows that they have to deal with an exception called MyException.	Doxygen 将解析它，并在生成的 API 文档中提供，这样使用你的函数的人就会知道他们必须处理一个名为 <code class="docutils literal notranslate"><span class="pre">MyException</span></code> 的异常。
+Exceptions handling	异常处理
+To properly handle exceptions you need to use the try… catch block.	要正确处理异常，你需要使用 <code class="docutils literal notranslate"><span class="pre">try</span></code>… <code class="docutils literal notranslate"><span class="pre">catch</span></code> 块。
+Exceptions handling is really context dependent so there is no general rule that can be applied but here are some of the most used guidelines:	异常处理非常依赖于上下文，因此没有可应用的通用规则，但以下是一些最常用的指导原则：
+exit with some error if the exception is critical	如果异常是关键的，则以某种错误退出
+modify the parameters for the function that threw the exception and recall it again	修改抛出异常的函数参数并再次调用它
+throw an exception with a meaningful message saying that you encountered an exception	抛出一个带有有意义消息的异常，说明你遇到了异常
+continue (really bad)	继续（非常糟糕）
+© Copyright .	© 版权所有。

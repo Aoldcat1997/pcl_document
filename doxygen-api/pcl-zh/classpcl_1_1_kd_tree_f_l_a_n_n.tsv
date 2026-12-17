@@ -1,0 +1,19 @@
+# classpcl_1_1_kd_tree_f_l_a_n_n.html 中文翻译（页面专属条目）
+KdTreeFLANN is a generic type of 3D spatial locator using kD-tree structures.	<a class="el" href="classpcl_1_1_kd_tree_f_l_a_n_n.html" title="KdTreeFLANN is a generic type of 3D spatial locator using kD-tree structures.">KdTreeFLANN</a> 是使用 kD 树结构的通用三维空间定位器类型。
+Set the search epsilon precision (error bound) for nearest neighbors searches.	设置最近邻搜索的搜索容差精度（误差界）。
+Provide a pointer to the point representation to use to convert points into k-D vectors.	设置用于把点转换为 k 维向量的点表示指针。
+Get the search epsilon precision (error bound) for nearest neighbors searches.	获取最近邻搜索的搜索容差精度（误差界）。
+Gets whether the results should be sorted (ascending in the distance) or not Otherwise the results may be returned in any order.	获取结果是否应排序（按距离升序），否则结果可能以任意顺序返回。
+Epsilon precision (error bound) for nearest neighbors searches.	最近邻搜索的容差精度（误差界）。
+Attention	注意
+the number of neighbors to search for	要搜索的邻域点数量
+the resultant indices of the neighboring points (must be resized to k a priori!)	得到的邻域点索引（必须预先将大小调整为 <em>k</em>！）
+the resultant squared distances to the neighboring points (must be resized to k a priori!)	得到的到邻域点的距离平方（必须预先将大小调整为 <em>k</em>！）
+number of neighbors found	找到的邻域点数量
+Exceptions	异常
+the radius of the sphere bounding all of p_q's neighbors	包住 p_q 全部邻域点的球半径
+the resultant indices of the neighboring points	得到的邻域点索引
+the resultant squared distances to the neighboring points	得到的到邻域点的距离平方
+number of neighbors found in radius	半径内找到的邻域点数量
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

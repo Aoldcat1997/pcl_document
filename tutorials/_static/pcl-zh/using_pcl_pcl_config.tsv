@@ -1,0 +1,47 @@
+# using_pcl_pcl_config.html 中文翻译
+__title__	在你自己的项目中使用 PCL — Point Cloud Library 1.15.1-dev 文档
+Using PCL in your own project	在你自己的项目中使用 PCL
+This tutorial explains how to use PCL in your own projects.	本教程解释如何在你自己的项目中使用 PCL。
+Prerequisites	前提条件
+We assume you have downloaded, compiled and installed PCL on your machine.	我们假设你已经在机器上下载、编译并安装了 PCL。
+Project settings	项目设置
+Let us say the project is placed under /PATH/TO/MY/GRAND/PROJECT that contains a lonely cpp file name pcd_write.cpp (copy it from the Writing Point Cloud data to PCD files tutorial). In the same folder, create a file named CMakeLists.txt that contains:	假设项目位于 /PATH/TO/MY/GRAND/PROJECT 下，其中包含一个名为 <code class="docutils literal notranslate"><span class="pre">pcd_write.cpp</span></code> 的单独 cpp 文件（可从<a class="reference internal" href="writing_pcd.html#writing-pcd"><span class="std std-ref">将点云数据写入 PCD 文件</span></a>教程中复制）。在同一文件夹中，创建一个名为 CMakeLists.txt 的文件，其中包含：
+The explanation	代码解析
+Now, let’s see what we did.	现在，我们来看一下我们做了什么。
+This is mandatory for cmake, and since we are making a very basic project we don’t need features from cmake 2.8 or higher.	这对 cmake 是必需的，而且由于我们构建的是一个非常基础的项目，我们不需要 cmake 2.8 或更高版本的功能。
+This line names your project and sets some useful cmake variables such as those to refer to the source directory (MY_GRAND_PROJECT_SOURCE_DIR) and the directory from which you are invoking cmake (MY_GRAND_PROJECT_BINARY_DIR).	这一行为你的项目命名，并设置一些有用的 cmake 变量，例如用于引用源码目录（MY_GRAND_PROJECT_SOURCE_DIR）以及调用 cmake 时所在目录（MY_GRAND_PROJECT_BINARY_DIR）的变量。
+We are requesting to find the PCL package at minimum version 1.3. We also say that it is REQUIRED meaning that cmake will fail gracefully if it can’t be found. As PCL is modular one can request:	我们请求查找最低版本为 1.3 的 PCL 包。我们还声明它是 <code class="docutils literal notranslate"><span class="pre">REQUIRED</span></code>，这意味着如果找不到 PCL，cmake 会优雅地失败。由于 PCL 是模块化的，可以请求：
+only one component: find_package(PCL 1.3 REQUIRED COMPONENTS io)	仅一个组件：find_package(PCL 1.3 REQUIRED COMPONENTS io)
+several: find_package(PCL 1.3 REQUIRED COMPONENTS io common)	多个组件：find_package(PCL 1.3 REQUIRED COMPONENTS io common)
+all existing: find_package(PCL 1.3 REQUIRED)	所有现有组件：find_package(PCL 1.3 REQUIRED)
+Here, we tell cmake that we are trying to make an executable file named pcd_write_test from one single source file pcd_write.cpp. CMake will take care of the suffix (.exe on Windows platform and blank on UNIX) and the permissions.	这里，我们告诉 cmake 我们试图从单个源文件 <code class="docutils literal notranslate"><span class="pre">pcd_write.cpp</span></code> 生成名为 <code class="docutils literal notranslate"><span class="pre">pcd_write_test</span></code> 的可执行文件。CMake 会处理后缀（Windows 平台上为 <code class="docutils literal notranslate"><span class="pre">.exe</span></code>，UNIX 上为空）和权限。
+The executable we are building makes calls to PCL functions. So far, we have only included the PCL headers so the compiler knows about the methods we are calling. We need also to make the linker know about the libraries we are linking against. As said before, the PCL found libraries are referred to using PCL_LIBRARIES variable, all that remains is to trigger the link operation which we do calling target_link_libraries() macro. PCLConfig.cmake uses a CMake special feature named EXPORT which allows for using others’ projects targets as if you built them yourself. When you are using such targets they are called imported targets and act just like any other target.	我们构建的可执行文件会调用 PCL 函数。到目前为止，我们只包含了 PCL 头文件，以便编译器了解我们正在调用的方法。我们还需要让链接器了解我们要链接的库。如前所述，找到的 PCL 库通过 <code class="docutils literal notranslate"><span class="pre">PCL_LIBRARIES</span></code> 变量引用，剩下要做的就是触发链接操作，我们通过调用 <code class="docutils literal notranslate"><span class="pre">target_link_libraries()</span></code> 宏来完成。PCLConfig.cmake 使用了 CMake 的一个名为 <cite>EXPORT</cite> 的特殊功能，它允许像使用自己构建的目标一样使用其他项目的目标。当你使用这样的目标时，它们被称为 <cite>导入目标</cite>，其行为与任何其他目标完全相同。
+CMake variables defined after finding PCL	找到 PCL 后定义的 CMake 变量
+When PCL is found, several related variables are set:	当找到 PCL 时，会设置几个相关变量：
+PCL_FOUND: set to 1 if PCL is found, otherwise unset	<cite>PCL_FOUND</cite>：如果找到 PCL，则设置为 1，否则未设置
+PCL_INCLUDE_DIRS: set to the paths to PCL installed headers and the dependency headers	<cite>PCL_INCLUDE_DIRS</cite>：设置为 PCL 已安装头文件和依赖项头文件的路径
+PCL_LIBRARIES: set to the file names of the built and installed PCL libraries	<cite>PCL_LIBRARIES</cite>：设置为已构建和已安装的 PCL 库的文件名
+PCL_LIBRARY_DIRS: set to the paths to where PCL libraries and 3rd party dependencies reside	<cite>PCL_LIBRARY_DIRS</cite>：设置为 PCL 库和第三方依赖项所在的路径
+PCL_VERSION: the version of the found PCL	<cite>PCL_VERSION</cite>：找到的 PCL 的版本
+PCL_COMPONENTS: lists all available components	<cite>PCL_COMPONENTS</cite>：列出所有可用的组件
+PCL_DEFINITIONS: lists the needed preprocessor definitions and compiler flags	<cite>PCL_DEFINITIONS</cite>：列出所需的预处理器定义和编译器标志
+In older PCL versions, it was necessary to explicitly tell CMake about PCL_INCLUDE_DIRS, PCL_LIBRARY_DIRS, and PCL_DEFINITIONS, but in newer PCL versions, the target_link_libraries call handles that automatically.	在较旧的 PCL 版本中，有必要明确告诉 CMake 关于 <cite>PCL_INCLUDE_DIRS</cite>、<cite>PCL_LIBRARY_DIRS</cite> 和 <cite>PCL_DEFINITIONS</cite> 的信息，但在较新的 PCL 版本中，<cite>target_link_libraries</cite> 调用会自动处理这些。
+Compiling and running the project	编译并运行项目
+Using command line CMake	使用命令行 CMake
+Make a directory called build, in which the compilation will be done. Do:	创建一个名为 <code class="docutils literal notranslate"><span class="pre">build</span></code> 的目录，编译将在其中进行。执行：
+You will see something similar to:	你将看到类似以下内容：
+If you want to see what is written on the CMake cache:	如果你想查看 CMake 缓存中写入的内容：
+Now, we can build up our project, simply typing:	现在，我们可以构建我们的项目，只需输入：
+The result should be as follow:	结果应如下所示：
+The project is now compiled, linked and ready to test:	项目现已编译、链接完毕，可以测试了：
+Which leads to this:	这会得到如下结果：
+Using CMake gui (e.g. Windows)	使用 CMake GUI（例如 Windows）
+Run CMake GUI, and fill these fields :	运行 CMake GUI，并填写以下字段：
+Where is the source code : this is the folder containing the CMakeLists.txt file and the sources.	<code class="docutils literal notranslate"><span class="pre">Where</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">source</span> <span class="pre">code</span></code>：这是包含 CMakeLists.txt 文件和源代码的文件夹。
+Where to build the binaries : this is where the Visual Studio project files will be generated	<code class="docutils literal notranslate"><span class="pre">Where</span> <span class="pre">to</span> <span class="pre">build</span> <span class="pre">the</span> <span class="pre">binaries</span></code>：这是将生成 Visual Studio 项目文件的位置
+Then, click Configure. You will be prompted for a generator/compiler. Then click the Generate button. If there are no errors, the project files will be generated into the Where to build the binaries folder.	然后，点击 <code class="docutils literal notranslate"><span class="pre">Configure</span></code>。系统会提示你选择生成器/编译器。接着点击 <code class="docutils literal notranslate"><span class="pre">Generate</span></code> 按钮。如果没有错误，项目文件将生成到 <code class="docutils literal notranslate"><span class="pre">Where</span> <span class="pre">to</span> <span class="pre">build</span> <span class="pre">the</span> <span class="pre">binaries</span></code> 文件夹中。
+Open the sln file, and build your project!	打开 sln 文件，并构建你的项目！
+Weird installations	非典型安装位置
+CMake has a list of default searchable paths where it seeks for FindXXX.cmake or XXXConfig.cmake. If you happen to install in some non-obvious repository (let us say in Documents for evils) then you can help cmake find PCLConfig.cmake adding this line:	CMake 有一份默认的可搜索路径列表，用于查找 FindXXX.cmake 或 XXXConfig.cmake。如果你碰巧安装在某个不显眼的位置（比如说出于某种原因装在 <cite>Documents</cite> 中），那么你可以添加以下这行来帮助 cmake 找到 PCLConfig.cmake：
+before this one:	放在这一行之前：
+© Copyright .	© 版权所有。

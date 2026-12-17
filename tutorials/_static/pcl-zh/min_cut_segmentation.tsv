@@ -1,0 +1,35 @@
+# min_cut_segmentation.html 中文翻译
+__title__	基于最小割的分割 — Point Cloud Library 1.15.1-dev 文档
+Min-Cut Based Segmentation	基于最小割的分割
+In this tutorial we will learn how to use the min-cut based segmentation algorithm implemented in the pcl::MinCutSegmentation class. This algorithm makes a binary segmentation of the given input cloud. Having objects center and its radius the algorithm divides the cloud on two sets: foreground and background points (points that belong to the object and those that do not belong).	在本教程中，我们将学习如何使用 <code class="docutils literal notranslate"><span class="pre">pcl::MinCutSegmentation</span></code> 类中实现的基于最小割的分割算法。该算法对给定的输入点云进行二值分割。给定物体中心及其半径，算法将点云划分为两个集合：前景点和背景点（属于物体的点和不属于物体的点）。
+Theoretical Primer	理论基础
+The idea of this algorithm is as follows:	该算法的思想如下：
+For the given point cloud algorithm constructs the graph that contains every single point of the cloud as a set of vertices and two more vertices called source and sink. Every vertex of the graph that corresponds to the point is connected with source and sink with the edges. In addition to these, every vertex (except source and sink) has edges that connect the corresponding point with its nearest neighbours.	对于给定的点云，算法构建一个图，其中点云的每个点都作为顶点集合中的一个顶点，另有两个顶点称为源点（source）和汇点（sink）。图中每个对应点的顶点都通过边与源点和汇点相连。除此之外，每个顶点（源点和汇点除外）都有将其对应点与其最近邻连接的边。
+Algorithm assigns weights for every edge. There are three different types of weight. Let’s examine them:	算法为每条边分配权重。共有三种不同类型的权重。让我们来看看它们：
+First of all it assigns weight to the edges between clouds points. This weight is called smooth cost and is calculated by the formula:	首先，它为点云点之间的边分配权重。该权重称为平滑代价，通过以下公式计算：
+Here is the distance between points. The farther away the points are, the more is probability that the edge will be cut.	这里 <img class="math" src="_images/math/76eee8a589a79a125a4bc90c67d65787c6631c59.png" alt="dist"> 是点之间的距离。点越远，边被切割的概率就越大。
+Next step the algorithm sets data cost. It consists of foreground and background penalties. The first one is the weight for those edges that connect clouds points with the source vertex and has the constant user-defined value. The second one is assigned to the edges that connect points with the sink vertex and is calculated by the formula:	下一步，算法设置数据代价。它由前景惩罚和背景惩罚组成。第一个是连接点云点与源顶点的边的权重，具有用户定义的恒定值。第二个分配给连接点与汇顶点的边，通过以下公式计算：
+Here is the distance to the expected center of the object in the horizontal plane:	这里 <img class="math" src="_images/math/2c7222aee67d17c716a0f6cbcddc72da121cbc39.png" alt="distanceToCenter"> 是到水平面内物体预期中心的距离：
+Radius that occurs in the formula is the input parameter for this algorithm and can be roughly considered as the range from objects center outside of which there are no points that belong to foreground (objects horizontal radius).	公式中出现的半径是该算法的输入参数，大致可视为从物体中心向外的范围，超出该范围就不存在属于前景的点（物体的水平半径）。
+After all the preparations the search of the minimum cut is made. Based on an analysis of this cut, cloud is divided on foreground and background points.	在所有准备工作完成之后，进行最小割搜索。基于对该割的分析，点云被划分为前景点和背景点。
+For more comprehensive information please refer to the article “Min-Cut Based Segmentation of Point Clouds”.	有关更全面的信息，请参阅文章 <a class="reference external" href="http://gfx.cs.princeton.edu/pubs/Golovinskiy_2009_MBS/index.php">“Min-Cut Based Segmentation of Point Clouds”</a>。
+The code	代码
+First of all you will need the point cloud for this tutorial. This is a good one for the purposes of the algorithm. Next what you need to do is to create a file min_cut_segmentation.cpp in any editor you prefer and copy the following code inside of it:	首先，你需要本教程所需的点云。<a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/min_cut_segmentation_tutorial.pcd">这个</a>点云非常适合该算法的目的。接下来，你需要在你喜欢的编辑器中创建一个文件 <code class="docutils literal notranslate"><span class="pre">min_cut_segmentation.cpp</span></code>，并将以下代码复制到其中：
+The explanation	代码解析
+Now let’s study out what is the purpose of this code. First few lines will be omitted, because they are obvious.	现在让我们分析一下这段代码的用途。前几行将被省略，因为它们很明显。
+These lines are simply loading the cloud from the .pcd file.	这些行只是从 .pcd 文件加载点云。
+The purpose of these lines is to show that pcl::MinCutSegmentation class can work with indices. Here, only the valid points are chosen for segmentation.	这些行的目的是展示 <code class="docutils literal notranslate"><span class="pre">pcl::MinCutSegmentation</span></code> 类可以处理索引。这里只选择有效的点进行分割。
+Here is the line where the instantiation of the pcl::MinCutSegmentation class takes place. It is the template class that has only one parameter - PointT - which says what type of points will be used.	这里是实例化 <code class="docutils literal notranslate"><span class="pre">pcl::MinCutSegmentation</span></code> 类的那一行。它是一个模板类，只有一个参数——PointT——它说明将使用什么类型的点。
+These lines provide the algorithm with the cloud that must be segmented and the indices.	这些行为算法提供必须分割的点云和索引。
+As mentioned before, algorithm requires point that is known to be the objects center. These lines provide it.	如前所述，算法需要已知为物体中心的点。这些行提供了它。
+These lines set and objects radius required for smooth cost calculation.	这些行设置了平滑代价计算所需的 <img class="math" src="_images/math/b52df27bfb0b1e3af0c2c68a7b9da459178c2a7d.png" alt="\sigma"> 和物体半径。
+This line tells how much neighbours to find when constructing the graph. The more neighbours is set, the more number of edges it will contain.	这一行告诉在构建图时要寻找多少个邻居。设置的邻居越多，图中包含的边就越多。
+Here is the line where foreground penalty is set.	这里是设置前景惩罚的那一行。
+These lines are responsible for launching the algorithm. After the segmentation clusters will contain the result.	这些行负责启动算法。分割之后，clusters 将包含结果。
+You can easily access the flow value that was computed during the graph cut. This is exactly what happening here.	你可以轻松访问图割期间计算的流值。这里正是这样做的。
+These lines simply create the instance of CloudViewer class for result visualization.	这些行简单地创建 <code class="docutils literal notranslate"><span class="pre">CloudViewer</span></code> 类的实例以进行结果可视化。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+After the segmentation the cloud viewer window will be opened and you will see something similar to those images:	分割完成后，将打开点云查看器窗口，你将看到类似以下图像的内容：
+© Copyright .	© 版权所有。

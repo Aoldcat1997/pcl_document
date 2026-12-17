@@ -1,0 +1,9 @@
+# group__io.html 中文翻译（页面专属条目）
+Overview	概述
+PCL is agnostic with respect to the data sources that are used to generate 3D point clouds. While OpenNI-compatible cameras have recently been at the center of attention in the 3D/robotics sensing community, many of the devices enumerated below have been used with PCL tools in the past:	PCL 对用于生成三维点云的数据源不作限定。尽管 OpenNI 兼容相机近来在三维/机器人感知领域备受关注，下面列出的许多设备过去也曾与 PCL 工具配合使用：
+Requirements	要求
+OpenNi for kinect handling	OpenNI（用于接入 Kinect）
+uEye and Ensenso SDK for Ensenso handling	uEye 与 Ensenso SDK（用于接入 Ensenso）
+Ascii Point Cloud Reader.	ASCII 点云读取器。
+Files	文件
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

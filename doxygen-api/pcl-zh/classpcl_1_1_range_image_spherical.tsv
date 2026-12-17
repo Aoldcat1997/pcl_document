@@ -1,0 +1,23 @@
+# classpcl_1_1_range_image_spherical.html 中文翻译（页面专属条目）
+Default constructor.	默认构造函数。
+Copy constructor from point cloud subset.	由点云子集拷贝的构造函数。
+Allocate constructor from point cloud subset.	由点云子集分配的构造函数。
+Add a point cloud to the current cloud.	将点云加到当前点云。
+Add a point cloud to another cloud.	将一个点云加到另一个点云。
+Obtain the point given by the (column, row) coordinates.	获取由 (column, row) 坐标指定的点。
+Return whether a dataset is organized (e.g., arranged in a structured grid).	返回数据集是否有序（例如按结构化网格排列）。
+Return an Eigen MatrixXf (assumes float values) mapped to the specified dimensions of the PointCloud.	返回 <a class="el" href="namespace_eigen.html">Eigen</a> MatrixXf（按 float 处理），它映射到 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的指定维度。
+Insert a new point in the cloud, at the end of the container.	在容器末尾向点云插入一个新点。
+Insert a new point in the cloud, given an iterator.	按给定迭代器向点云插入新点。
+Insert a new point in the cloud N times, given an iterator.	按给定迭代器向点云插入 N 次新点。
+Insert a new range of points in the cloud, at a certain position.	在点云中指定位置插入一个新的点区间。
+Erase a set of points given by a (first, last) iterator pair.	删除由 (first, last) 迭代器对给定的一组点。
+Swap a point cloud with another cloud.	与另一个点云交换内容。
+Removes all points in a cloud and sets the width and height to 0.	移除点云中的所有点，并把宽和高置为 0。
+Copy the cloud to the heap and return a smart pointer Note that deep copy is performed, so avoid using this function on non-empty clouds.	将点云拷贝到堆上并返回智能指针。注意：这里执行的是深拷贝，因此请避免对非空点云使用该函数。
+The point data.	点数据。
+The point cloud width (if organized as an image-structure).	点云宽度（若按图像结构组织）。
+The point cloud height (if organized as an image-structure).	点云高度（若按图像结构组织）。
+Sensor acquisition pose (origin/translation).	传感器采集位姿（原点/平移）。
+Sensor acquisition pose (rotation).	传感器采集位姿（旋转）。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

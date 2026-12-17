@@ -1,0 +1,24 @@
+# range_image_creation.html 中文翻译
+__title__	如何从点云创建距离图像 — Point Cloud Library 1.15.1-dev 文档
+How to create a range image from a point cloud	如何从点云创建距离图像
+This tutorial demonstrates how to create a range image from a point cloud and a given sensor position. The code creates an example point cloud of a rectangle floating in front of the observer.	本教程演示如何根据点云和给定的传感器位置创建距离图像。代码创建了一个示例点云，表示一个悬浮在观察者前方的矩形。
+The code	代码
+First, create a file called, let’s say, range_image_creation.cpp in your favorite editor, and place the following code inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">range_image_creation.cpp</span></code>，并在其中放入以下代码：
+Explanation	代码解析
+Lets look at this in parts:	让我们分段来看：
+This includes the necessary range image header, starts the main and generates a point cloud that represents a rectangle.	这部分包含了所需的距离图像头文件，启动 main 函数，并生成一个表示矩形的点云。
+This part defines the parameters for the range image we want to create.	这部分定义了我们想要创建的距离图像所需的参数。
+The angular resolution is supposed to be 1 degree, meaning the beams represented by neighboring pixels differ by one degree.	角分辨率应设置为 1 度，这意味着相邻像素所表示的光束相差 1 度。
+maxAngleWidth=360 and maxAngleHeight=180 mean that the range sensor we are simulating has a complete 360 degree view of the surrounding. You can always use this setting, since the range image will be cropped to only the areas where something was observed automatically. Yet you can save some computation by reducing the values. E.g. for a laser scanner with a 180 degree view facing forward, where no points behind the sensor can be observed, maxAngleWidth=180 is enough.	maxAngleWidth=360 和 maxAngleHeight=180 表示我们正在模拟的距离传感器具有 360 度的完整环视视野。你始终可以使用此设置，因为距离图像会被自动裁剪为仅包含实际观测到的区域。不过，通过减小这些值可以节省一些计算量。例如，对于视场朝前 180 度、无法观测到传感器后方任何点的激光扫描仪，maxAngleWidth=180 就足够了。
+sensorPose defines the 6DOF position of the virtual sensor as the origin with roll=pitch=yaw=0.	sensorPose 将虚拟传感器的 6DOF 位置定义为原点，roll=pitch=yaw=0。
+coordinate_frame=CAMERA_FRAME tells the system that x is facing right, y downwards and the z axis is forward. An alternative would be LASER_FRAME, with x facing forward, y to the left and z upwards.	coordinate_frame=CAMERA_FRAME 告诉系统 x 轴朝右、y 轴朝下、z 轴朝前。另一种选择是 LASER_FRAME，其 x 轴朝前、y 轴朝左、z 轴朝上。
+For noiseLevel=0 the range image is created using a normal z-buffer. Yet if you want to average over points falling in the same cell you can use a higher value. 0.05 would mean, that all points with a maximum distance of 5cm to the closest point are used to calculate the range.	当 noiseLevel=0 时，距离图像使用普通的 z 缓冲区创建。但如果你希望对落在同一单元格内的点求平均，可以使用更大的值。0.05 表示与最近点最大距离为 5cm 的所有点都将用于计算距离。
+If minRange is greater than 0, all points that are closer will be ignored.	如果 minRange 大于 0，则所有更近的点都会被忽略。
+borderSize greater than 0 will leave a border of unobserved points around the image when cropping it.	borderSize 大于 0 时，在裁剪图像时会在图像周围保留一圈未观测点的边界。
+The remaining code creates the range image from the point cloud with the given parameters and outputs some information on the terminal.	其余代码使用给定参数从点云创建距离图像，并在终端输出一些信息。
+The range image is derived from the PointCloud class and its points have the members x,y,z and range. There are three kinds of points. Valid points have a real range greater than zero. Unobserved points have x=y=z=NAN and range=-INFINITY. Far range points have x=y=z=NAN and range=INFINITY.	距离图像派生自 PointCloud 类，其点包含 x、y、z 和 range 成员。共有三种点：有效点的 range 为大于零的实数；未观测点的 x=y=z=NAN 且 range=-INFINITY；远距离点的 x=y=z=NAN 且 range=INFINITY。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You should see the following:	你应该会看到以下内容：
+© Copyright .	© 版权所有。

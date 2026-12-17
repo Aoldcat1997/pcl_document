@@ -1,0 +1,14 @@
+# classpcl_1_1_open_n_i_grabber.html 中文翻译（页面专属条目）
+virtual Destructor inherited from the Grabber interface.	继承自 <a class="el" href="classpcl_1_1_grabber.html" title="Grabber interface for PCL 1.x device drivers.">Grabber</a> 接口的虚析构函数。
+Default ctor.	默认构造函数。
+No copy ctor since Grabber can't be copied.	由于 <a class="el" href="classpcl_1_1_grabber.html" title="Grabber interface for PCL 1.x device drivers.">Grabber</a> 不可拷贝，因此没有拷贝构造函数。
+No copy assign operator since Grabber can't be copied.	由于 <a class="el" href="classpcl_1_1_grabber.html" title="Grabber interface for PCL 1.x device drivers.">Grabber</a> 不可拷贝，因此没有拷贝赋值运算符。
+Move ctor.	移动构造函数。
+Move assign operator.	移动赋值运算符。
+virtual destructor.	虚析构函数。
+registers a callback function/method to a signal with the corresponding signature	将回调函数/方法注册到具有相应签名的信号
+indicates whether a signal with given parameter-type exists or not	指示是否存在具有给定参数类型的信号
+For devices that are streaming, stopped streams are started and running stream are stopped.	对于正在流式传输的设备，已停止的流将被启动，正在运行的流将被停止。
+It never throws.	该函数不会抛出异常。
+Implements pcl::Grabber.	实现 <a class="el" href="classpcl_1_1_grabber.html#a1138d8eceb226dfe00daede422a9d941">pcl::Grabber</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

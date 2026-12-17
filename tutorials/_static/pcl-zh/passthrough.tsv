@@ -1,0 +1,20 @@
+# passthrough.html 中文翻译
+__title__	使用 PassThrough 滤波器过滤点云 — Point Cloud Library 1.15.1-dev 文档
+Filtering a PointCloud using a PassThrough filter	使用 PassThrough 滤波器过滤点云
+In this tutorial we will learn how to perform a simple filtering along a specified dimension – that is, cut off values that are either inside or outside a given user range.	本教程将介绍如何沿指定维度执行简单的滤波——即剔除取值落在给定用户范围之内或之外的点。
+The code	代码
+First, create a file, let’s say, passthrough.cpp in your favorite editor, and place the following inside it:	首先，使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">passthrough.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段解析这段代码。
+In the following lines, we define the Point Clouds structures, fill in the input cloud, and display its content to screen.	以下几行代码定义了点云结构体、填充输入点云，并将其内容显示到屏幕上。
+Then, we create the PassThrough filter object, and set its parameters. The filter field name is set to the z coordinate, and the accepted interval values are set to (0.0;1.0).	接着，我们创建 PassThrough 滤波器对象并设置其参数。滤波字段名设为 z 坐标，可接受的区间值设为 (0.0;1.0)。
+Finally we show the content of the filtered cloud.	最后，我们显示过滤后点云的内容。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似下面的输出：
+A graphical display of the filtering process is shown below.	滤波过程的图形化展示如下所示。
+Note that the coordinate axes are represented as red (x), green (y), and blue (z). The five points are represented with green as the points remaining after filtering and red as the points that have been removed by the filter.	注意坐标轴分别以红色（x）、绿色（y）和蓝色（z）表示。五个点中，绿色表示滤波后保留的点，红色表示被滤波器剔除的点。
+As an exercise, try uncommenting this line	作为练习，请尝试取消下面这一行的注释：
+and run the program again.	然后重新运行程序。
+© Copyright .	© 版权所有。

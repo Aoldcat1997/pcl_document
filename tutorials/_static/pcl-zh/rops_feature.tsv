@@ -1,0 +1,34 @@
+# rops_feature.html 中文翻译
+__title__	RoPs（旋转投影统计）特征 — Point Cloud Library 1.15.1-dev 文档
+RoPs (Rotational Projection Statistics) feature	RoPs（旋转投影统计）特征
+In this tutorial we will learn how to use the pcl::ROPSEstimation class in order to extract points features. The feature extraction method implemented in this class was proposed by Yulan Guo, Ferdous Sohel, Mohammed Bennamoun, Min Lu and Jianwei Wanalso in their article “Rotational Projection Statistics for 3D Local Surface Description and Object Recognition”	在本教程中，我们将学习如何使用 <cite>pcl::ROPSEstimation</cite> 类来提取点的特征。该类中实现的特征提取方法由 Yulan Guo、Ferdous Sohel、Mohammed Bennamoun、Min Lu 和 Jianwei Wanalso 在其文章 “Rotational Projection Statistics for 3D Local Surface Description and Object Recognition” 中提出。
+Theoretical Primer	理论入门
+The idea of the feature extraction method is as follows. Having a mesh and a set of points for which feature must be computed we perform some simple steps. First of all for a given point of interest the local surface is cropped. Local surface consists of the points and triangles that are within the given support radius. For the given local surface LRF (Local Reference Frame) is computed. LRF is simply a triplet of vectors, the comprehensive information about how these vectors are computed you can find in the article. What is really important is that using these vectors we can provide the invariance to the rotation of the cloud. To do that, we simply translate points of the local surface in such way that point of interest became the origin, after that we rotate local surface so that the LRF vectors were aligned with the Ox, Oy and Oz axes. Having this done, we then start the feature extraction. For every axis Ox, Oy and Oz the following steps are performed, we will refer to these axes as current axis:	该特征提取方法的思路如下。对于给定的网格和一组需要计算特征的点，我们执行一些简单的步骤。首先，对于给定的感兴趣点，裁剪出局部表面。局部表面由给定支撑半径内的点和三角形组成。对于给定的局部表面，计算 LRF（局部参考坐标系）。LRF 简单地说就是三个向量的三元组，关于这些向量如何计算的详细信息可以在文章中找到。真正重要的是，利用这些向量我们可以提供对点云旋转的不变性。为此，我们只需平移局部表面的点，使感兴趣点成为原点，然后将局部表面旋转，使 LRF 向量与 Ox、Oy 和 Oz 轴对齐。完成这些后，我们开始特征提取。对于每个轴 Ox、Oy 和 Oz，执行以下步骤，我们将这些轴称为当前轴：
+local surface is rotated around the current axis by a given angle;	将局部表面绕当前轴旋转给定角度；
+points of the rotated local surface are projected onto three planes XY, XZ and YZ;	将旋转后局部表面的点投影到 XY、XZ 和 YZ 三个平面上；
+for each projection distribution matrix is built, this matrix simply shows how much points fall onto each bin. Number of bins represents the matrix dimension and is the parameter of the algorithm, as well as the support radius;	为每个投影构建分布矩阵，该矩阵简单显示了落入每个 bin 的点数。bin 的数量表示矩阵维度，是算法的参数，支撑半径也是如此；
+for each distribution matrix central moments are calculated: M11, M12, M21, M22, E. Here E is the Shannon entropy;	为每个分布矩阵计算中心矩：M11、M12、M21、M22、E。其中 E 是香农熵；
+calculated values are then concatenated to form the sub-feature.	然后将计算出的值串联起来形成子特征。
+We iterate through these steps several times. Number of iterations depends on the given number of rotations. Sub-features for different axes are concatenated to form the final RoPS descriptor.	我们多次迭代这些步骤。迭代次数取决于给定的旋转次数。不同轴的子特征串联起来形成最终的 RoPS 描述子。
+The code	代码
+For this tutorial we will use the model from the Queen’s Dataset. You can choose any other point cloud, but in order to make the code work you will need to use the triangulation algorithm in order to obtain polygons. You can find the proposed model here:	在本教程中，我们将使用 Queen’s Dataset 中的模型。你可以选择任何其他点云，但要使代码正常工作，你需要使用三角化算法来获得多边形。你可以在这里找到建议的模型：
+points - contains the point cloud	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/test/rops_cloud.pcd">points</a> - 包含点云
+indices - contains indices of the points for which RoPs must be computed	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/test/rops_indices.txt">indices</a> - 包含需要为其计算 RoPs 的点的索引
+triangles - contains the polygons	<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/test/rops_triangles.txt">triangles</a> - 包含多边形
+Next what you need to do is to create a file rops_feature.cpp in any editor you prefer and copy the following code inside of it:	接下来你需要做的是在你喜欢的任何编辑器中创建一个文件 <code class="docutils literal notranslate"><span class="pre">rops_feature.cpp</span></code>，并将以下代码复制到其中：
+The explanation	代码解析
+Now let’s study out what is the purpose of this code.	现在让我们分析一下这段代码的用途。
+These lines are simply loading the cloud from the .pcd file.	这些代码行只是从 .pcd 文件加载点云。
+Here the indices of points for which RoPS feature must be computed are loaded. You can comment it and compute features for every single point in the cloud. if you want.	这里加载了需要为其计算 RoPS 特征的点的索引。如果需要，你可以将其注释掉，并为点云中的每个点计算特征。
+These lines are loading the information about the polygons. You can replace them with the code for the triangulation if you have only the point cloud instead of the mesh.	这些代码行加载有关多边形的信息。如果你只有点云而没有网格，可以用三角化代码替换它们。
+These code defines important algorithm parameters: support radius for local surface cropping, number of partition bins used to form the distribution matrix and the number of rotations. The last parameter affects the length of the descriptor.	这些代码定义了重要的算法参数：用于局部表面裁剪的支撑半径、用于形成分布矩阵的分区 bin 数量以及旋转次数。最后一个参数会影响描述子的长度。
+These lines set up the search method that will be used by the algorithm.	这些代码行设置了算法将使用的搜索方法。
+Here is the place where the instantiation of the pcl::ROPSEstimation class takes place. It has two parameters:	这里是实例化 <code class="docutils literal notranslate"><span class="pre">pcl::ROPSEstimation</span></code> 类的地方。它有两个参数：
+PointInT - type of the input points;	PointInT - 输入点的类型；
+PointOutT - type of the output points.	PointOutT - 输出点的类型。
+Immediately after that we set the input all the necessary data needed for the feature computation.	紧接着，我们设置特征计算所需的所有必要输入数据。
+Here is the place where the computational process is launched.	这里是启动计算过程的地方。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+© Copyright .	© 版权所有。

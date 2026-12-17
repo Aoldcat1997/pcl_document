@@ -1,0 +1,10 @@
+# group__common.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_common library contains the common data structures and methods used by the majority of PCL libraries. The core data structures include the PointCloud class and a multitude of point types that are used to represent points, surface normals, RGB color values, feature descriptors, etc. It also contains numerous functions for computing distances/norms, means and covariances, angular conversions, geometric transformations, and more.	<b>pcl_common</b> 库包含 PCL 大多数库共用的数据结构与方法。核心数据结构包括 PointCloud 类，以及用于表示点、表面法线、RGB 颜色值、特征描述子等的众多点类型。库中还提供大量函数，用于计算距离/范数、均值与协方差、角度转换、几何变换等。
+Requirements	要求
+This represents a bivariate polynomial and provides some functionality for it.	表示一个双变量多项式，并提供相应的功能。
+Files	文件
+Macros	宏
+Typedefs	类型定义
+Enumerations	枚举
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

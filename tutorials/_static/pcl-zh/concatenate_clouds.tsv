@@ -1,0 +1,27 @@
+# concatenate_clouds.html 中文翻译
+__title__	拼接两个点云的字段或点 — Point Cloud Library 1.15.1-dev 文档
+Concatenate the points of two Point Clouds	拼接两个点云的点
+In this tutorial we will learn how to concatenate the points of two different point clouds. The constraint imposed here is that the type and number of fields in the two datasets have to be equal. We will also learn how to concatenate the fields (e.g., dimensions) of two different point clouds. The constraint imposed here is that the number of points in the two datasets has to be equal.	本教程将介绍如何拼接两个不同点云的点。这里的约束条件是：两个数据集中的字段类型与数量必须相同。我们还将学习如何拼接两个不同点云的字段（例如维度），其约束条件是：两个数据集中的点数必须相同。
+The code	代码
+First, create a file, let’s say, concatenate_clouds.cpp in your favorite editor, and place the following code inside it:	首先，使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">concatenate_clouds.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段解析这段代码。
+In lines:	在以下代码行中：
+we define the five Point Clouds for use in concatenating clouds: three inputs (cloud_a, cloud_b and n_cloud_b), two outputs (cloud_c and p_n_cloud_c). Then we fill in the data for the two input point clouds we are using (for points cloud_a and cloud_b, for fields cloud_a and n_cloud_b).	我们定义了用于点云拼接的五个 PointCloud：三个输入（cloud_a、cloud_b 和 n_cloud_b），两个输出（cloud_c 和 p_n_cloud_c）。然后我们为所用到的两个输入点云填充数据（拼接点时使用 cloud_a 和 cloud_b，拼接字段时使用 cloud_a 和 n_cloud_b）。
+Then, lines:	然后，以下几行代码：
+display the content of cloud_a and either cloud_b or n_cloud_b (depending on the command line argument) to screen.	将 cloud_a 以及 cloud_b 或 n_cloud_b（取决于命令行参数）的内容显示到屏幕上。
+If we are trying to concatenate points then the code below:	如果我们是要<strong>拼接点</strong>，那么以下代码：
+creates cloud_c by concatenating the points of cloud_a and cloud_b together.	通过把 cloud_a 与 cloud_b 的点拼接在一起创建 cloud_c。
+Otherwise if we are attempting to concatenate fields then the code below:	否则，如果我们是要<strong>拼接字段</strong>，那么以下代码：
+creates p_n_cloud_c by concatenating the fields of cloud_a and cloud_b together.	通过把 cloud_a 与 cloud_b 的字段拼接在一起创建 p_n_cloud_c。
+Finally either:	最后，下面两者之一：
+or	或者
+is used to show the content of cloud_c or p_n_cloud_c to the screen depending on if we concatenated the points or fields of the PointClouds.	会根据我们拼接的是 PointCloud 的点还是字段，将 cloud_c 或 p_n_cloud_c 的内容显示到屏幕上。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+to concatenate points or do:	以拼接点，或者执行：
+to concatenate fields.	以拼接字段。
+You will see something similar to if concatenating points:	如果拼接点，你将看到类似下面的输出：
+and similar to this if concatenating fields:	如果拼接字段，你将看到类似下面的输出：
+© Copyright .	© 版权所有。

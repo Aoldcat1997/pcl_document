@@ -1,0 +1,7 @@
+<map id="pcl::geometry::VertexAroundFaceCirculator&lt; MeshT &gt;" name="pcl::geometry::VertexAroundFaceCirculator&lt; MeshT &gt;">
+<area shape="rect" id="Node000001" title="Circulates clockwise around a face and returns an index to the terminating vertex of the inner half&#45;e..." alt="" coords="424,67,631,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,328,89"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="342,64,424,73,423,79,341,69"/>
+<area shape="rect" id="Node000003" href="$class_mesh.html" title=" " alt="" coords="138,113,195,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,119,424,96,424,101,209,124"/>
+</map>

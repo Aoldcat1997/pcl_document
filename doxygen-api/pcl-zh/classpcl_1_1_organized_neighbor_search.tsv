@@ -1,0 +1,15 @@
+# classpcl_1_1_organized_neighbor_search.html 中文翻译（页面专属条目）
+Provide a pointer to the input data set.	设置指向输入数据集的指针。
+Get point at index from input pointcloud dataset.	从输入点云数据集中获取指定索引处的点。
+Pointer to input point cloud dataset.	指向输入点云数据集的指针。
+the number of neighbors to search for	要搜索的邻域点数量
+the resultant indices of the neighboring points (must be resized to k a priori!)	得到的邻域点索引（必须预先将大小调整为 <em>k</em>！）
+the resultant squared distances to the neighboring points (must be resized to k a priori!)	得到的到邻域点的距离平方（必须预先将大小调整为 <em>k</em>！）
+number of neighbors found	找到的邻域点数量
+the given query point	给定的查询点
+the radius of the sphere bounding all of p_q's neighbors	包住 p_q 全部邻域点的球半径
+the resultant indices of the neighboring points	得到的邻域点索引
+the resultant squared distances to the neighboring points	得到的到邻域点的距离平方
+number of neighbors found in radius	半径内找到的邻域点数量
+the const boost shared pointer to a PointCloud message	指向 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 消息的常量 boost 共享指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

@@ -1,0 +1,32 @@
+# classpcl_1_1octree_1_1_octree2_buf_base.html 中文翻译（页面专属条目）
+Octree double buffer class	<b>Octree</b> 双缓冲类
+Set the maximum amount of voxels per dimension.	设置每个维度的最大体素数。
+Set the maximum depth of the octree.	设置八叉树的最大深度。
+Get the maximum depth of the octree.	获取八叉树的最大深度。
+Create new leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	在 (idx_x_arg, idx_y_arg, idx_z_arg) 处创建新叶节点。
+Find leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	查找位于 (idx_x_arg, idx_y_arg, idx_z_arg) 处的叶节点。
+Remove leaf node at (idx_x_arg, idx_y_arg, idx_z_arg).	移除位于 (idx_x_arg, idx_y_arg, idx_z_arg) 处的叶节点。
+Return the amount of existing leafs in the octree.	返回八叉树中现有叶节点的数量。
+Delete the octree structure and its leaf nodes.	删除八叉树结构及其叶节点。
+Serialize octree into a binary output vector describing its branch node structure.	将八叉树序列化为描述其分支节点结构的二进制输出向量。
+Deserialize a binary octree description vector and create a corresponding octree structure.	反序列化二进制八叉树描述向量并创建相应的八叉树结构。
+Deserialize a binary octree description and create a corresponding octree structure.	反序列化二进制八叉树描述并创建相应的八叉树结构。
+Retrieve root node.	获取根节点。
+Find leaf node.	查找叶节点。
+Create a leaf node.	创建叶节点。
+Remove leaf node from octree.	从八叉树中移除叶节点。
+Check if branch is pointing to a particular child node.	检查分支是否指向某个特定子节点。
+Retrieve a child node pointer for child node at child_idx.	获取 child_idx 处子节点的指针。
+Assign new child node to branch.	为分支指定新的子节点。
+Create a leaf node at octree key.	在八叉树键处创建叶节点。
+Recursively search for a given leaf node and return a pointer.	递归搜索给定叶节点并返回其指针。
+Recursively search and delete leaf node.	递归搜索并删除叶节点。
+Test if octree is able to dynamically change its depth.	测试八叉树能否动态改变其深度。
+Amount of leaf nodes	叶节点数量
+Amount of branch nodes	分支节点数量
+Pointer to root branch node of octree	指向八叉树根分支节点的指针
+Depth mask based on octree depth	基于八叉树深度的深度掩码
+key range	键范围
+Octree depth.	八叉树深度。
+Enable dynamic_depth.	启用 dynamic_depth。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

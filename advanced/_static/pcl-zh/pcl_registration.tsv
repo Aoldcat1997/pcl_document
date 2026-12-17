@@ -1,0 +1,48 @@
+# pcl_registration.html 中文翻译
+__title__	PCL/registration — Point Cloud Library 1.15.1-dev 文档
+PCL/registration	PCL/registration
+Participants	参与者
+Michael Dixon	Michael Dixon
+Radu Rusu	Radu Rusu
+Nicola Fioraio	Nicola Fioraio
+Jochen Sprickerhof	Jochen Sprickerhof
+Existing Frameworks	现有框架
+SLAM6D	SLAM6D
+Toro	Toro
+Hogman	Hogman
+G2O	G2O
+MegaSLAM/MegaICP	MegaSLAM/MegaICP
+Mission	使命
+Provide a common interface/architecture for all of these and future SLAM ideas.	为所有这些以及未来的 SLAM 思路提供一个通用接口/架构。
+Ideas	思路
+Separate algorithms from data structures.	将算法与数据结构分离。
+strip down everything to it’s basics and define an interface.	将一切精简到最基本的形式，并定义接口。
+modify data structure in algorithms (you can copy them before if you need to).	在算法中修改数据结构（如有需要，可以事先复制它们）。
+point clouds are not transformed, only the translation and rotation is updated.	点云不被变换，只更新平移和旋转。
+Data structures	数据结构
+Note	注意
+These ideas are independent of actual data structures in the PCL for now. We can see later how to integrate them best.	目前这些想法独立于 PCL 中的实际数据结构。我们稍后可以看看如何最好地集成它们。
+Pose	Pose
+PointCloud	PointCloud
+PosedPointCloud	PosedPointCloud
+PointCloud* can be 0.	PointCloud* 可以为 0。
+Graph	Graph
+This should hold the SLAM graph. I would propose to use Boost::Graph for it, as it allows us to access a lot of algorithms.	它应当用于保存 SLAM 图。我建议使用 Boost::Graph 来实现，因为它允许我们访问大量算法。
+define abstract structure.	定义抽象结构。
+CovarianceMatrix	CovarianceMatrix
+Measurement	Measurement
+Idea: change the CovarianceMatrix into a function pointer.	想法：将 CovarianceMatrix 改为函数指针。
+Interfaces	接口
+GlobalRegistration	GlobalRegistration
+This will be the base class interface for every SLAM algorithm. At any point you can add point clouds and they will be processed. The poses can be either in a global or in a local coordinate system (meaning that they are incremental regarding the last one). Idea: Do we need the compute? Could it be included into the addPointCloud or getTF?	这将是每个 SLAM 算法的基类接口。你可以在任何时候添加点云，它们都会被处理。位姿既可以在全局坐标系中，也可以在局部坐标系中（意味着相对于上一个位姿是增量的）。想法：我们是否需要 compute？能否将其并入 addPointCloud 或 getTF？
+GraphOptimizer	GraphOptimizer
+LoopDetection	LoopDetection
+GraphHandler	GraphHandler
+I’m not sure about this one.	我对这一个不太确定。
+Example Implementations	示例实现
+PairwiseGlobalRegistration	PairwiseGlobalRegistration
+DistanceLoopDetection	DistanceLoopDetection
+ELCH	ELCH
+LUM	LUM
+Lu and Milios style scan matching (as in SLAM6D)	Lu 和 Milios 风格的扫描匹配（如 SLAM6D 中那样）
+© Copyright .	© 版权所有。

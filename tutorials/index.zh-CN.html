@@ -1,0 +1,1664 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简介 &mdash; Point Cloud Library 1.15.1-dev 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=494f4e94"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+  <style>
+    .lang-switch {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1000;
+      display: inline-flex;
+      border: 1px solid rgba(0, 0, 0, .14);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+      overflow: hidden;
+      font: 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .lang-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #4a5568;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: .02em;
+      transition: background .15s, color .15s;
+    }
+    .lang-switch button + button { border-left: 1px solid rgba(0, 0, 0, .10); }
+    .lang-switch button:hover { background: #f1f5f9; }
+    .lang-switch button.active { background: #2980b9; color: #fff; }
+    .lang-switch button:focus-visible { outline: 2px solid #2980b9; outline-offset: -2px; }
+  </style>
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="#" class="icon icon-home">
+            Point Cloud Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#" data-zh="简介" data-en="Introduction">简介</a></li>
+<li><a class="reference internal" href="#basic-usage" data-zh="基础用法" data-en="Basic Usage">基础用法</a></li>
+<li><a class="reference internal" href="#advanced-usage" data-zh="进阶用法" data-en="Advanced Usage">进阶用法</a></li>
+<li><a class="reference internal" href="#features" data-zh="特征" data-en="Features">特征</a></li>
+<li><a class="reference internal" href="#filtering" data-zh="滤波" data-en="Filtering">滤波</a></li>
+<li><a class="reference internal" href="#i-o" data-zh="输入/输出（I/O）" data-en="I/O">输入/输出（I/O）</a></li>
+<li><a class="reference internal" href="#keypoints" data-zh="关键点" data-en="Keypoints">关键点</a></li>
+<li><a class="reference internal" href="#kdtree" data-zh="KdTree（k-d 树）" data-en="KdTree">KdTree（k-d 树）</a></li>
+<li><a class="reference internal" href="#octree" data-zh="八叉树" data-en="Octree">八叉树</a></li>
+<li><a class="reference internal" href="#range-images" data-zh="距离图像" data-en="Range Images">距离图像</a></li>
+<li><a class="reference internal" href="#recognition" data-zh="识别" data-en="Recognition">识别</a></li>
+<li><a class="reference internal" href="#registration" data-zh="配准" data-en="Registration">配准</a></li>
+<li><a class="reference internal" href="#sample-consensus" data-zh="采样一致性" data-en="Sample Consensus">采样一致性</a></li>
+<li><a class="reference internal" href="#segmentation" data-zh="分割" data-en="Segmentation">分割</a></li>
+<li><a class="reference internal" href="#surface" data-zh="曲面" data-en="Surface">曲面</a></li>
+<li><a class="reference internal" href="#visualization" data-zh="可视化" data-en="Visualization">可视化</a></li>
+<li><a class="reference internal" href="#applications" data-zh="应用" data-en="Applications">应用</a></li>
+<li><a class="reference internal" href="#gpu" data-zh="GPU" data-en="GPU">GPU</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Point Cloud Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active" data-zh="简介" data-en="Introduction">简介</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <div class="toctree-wrapper compound">
+</div>
+<section id="introduction">
+<h1><span data-zh="简介" data-en="Introduction">简介</span><a class="headerlink" href="#introduction" title="链接到此标题"></a></h1>
+<p data-zh="以下链接介绍了一组 PCL 基础教程。请注意，这些教程的源代码可能已随 PCL 正式发行版一并提供，因此在开始复制粘贴代码之前，请先检查发行版中是否已有对应源码。下方教程列表由 git 仓库中的 reST 文件自动生成。" data-en="The following links describe a set of basic PCL tutorials. Please note that their source codes may already be provided as part of the PCL regular releases, so check there before you start copy &amp; pasting the code. The list of tutorials below is automatically generated from reST files located in our git repository.">以下链接介绍了一组 PCL 基础教程。请注意，这些教程的源代码可能已随 PCL 正式发行版一并提供，因此在开始复制粘贴代码之前，请先检查发行版中是否已有对应源码。下方教程列表由 git 仓库中的 reST 文件自动生成。</p>
+<div class="admonition note">
+<p class="admonition-title" data-zh="注意" data-en="Note">注意</p>
+<p><span data-zh="开始阅读之前，请务必先浏览更高层次的概览文档：" data-en="Before you start reading, please make sure that you go through the higher-level overview documentation at ">开始阅读之前，请务必先浏览更高层次的概览文档：</span><a class="reference external" href="../doxygen-api/index.html">http://www.pointclouds.org/documentation/</a><span data-zh=" 中的 " data-en=", under "> 中的 </span><strong data-zh="Getting Started（入门）" data-en="Getting Started">Getting Started（入门）</strong><span data-zh=" 部分。谢谢。" data-en=". Thank you."> 部分。谢谢。</span></p>
+</div>
+<p data-zh="我们一如既往地欢迎您对任何教程提出意见与建议，也欢迎您贡献内容。" data-en="As always, we would be happy to hear your comments and receive your contributions on any tutorial.">我们一如既往地欢迎您对任何教程提出意见与建议，也欢迎您贡献内容。</p>
+</section>
+<section id="basic-usage">
+<span id="id1"></span><h1><span data-zh="基础用法" data-en="Basic Usage">基础用法</span><a class="headerlink" href="#basic-usage" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="walkthrough.html#walkthrough"><span class="std std-ref" data-zh="PCL 功能导览" data-en="PCL Walkthrough">PCL 功能导览</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_0" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCL 功能导览" data-en="PCL Functionality Walkthrough">PCL 功能导览</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Razvan G. Mihalyi</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.6</p>
+<p data-zh="带领读者浏览 PCL 的所有模块，并对其功能进行基本说明。" data-en="Takes the reader through all of the PCL modules and offers basic explanations on their functionalities.">带领读者浏览 PCL 的所有模块，并对其功能进行基本说明。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="basic_structures.html#basic-structures"><span class="std std-ref" data-zh="入门 / 基本数据结构" data-en="Getting Started / Basic Structures">入门 / 基本数据结构</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_1" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="入门 / 基本数据结构" data-en="Getting Started / Basic Structures">入门 / 基本数据结构</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="介绍 PCL 中的基本数据结构，并通过简单的代码示例讨论其用法。" data-en="Presents the basic data structures in PCL and discusses their usage with a simple code example.">介绍 PCL 中的基本数据结构，并通过简单的代码示例讨论其用法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="using_pcl_pcl_config.html#using-pcl-pcl-config"><span class="std std-ref" data-zh="在自有项目中使用 PCL" data-en="Using PCL in your own project">在自有项目中使用 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_2" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在自有项目中使用 PCL" data-en="Using PCL in your own project">在自有项目中使用 PCL</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Nizar Sallem</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用 CMake 将自有项目链接到 PCL。" data-en="In this tutorial, we will learn how to link your own project to PCL using cmake.">本教程将介绍如何使用 CMake 将自有项目链接到 PCL。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="compiling_pcl_posix.html#compiling-pcl-posix"><span class="std std-ref" data-zh="在兼容 POSIX 的系统上从源码编译 PCL" data-en="Compiling PCL from source on POSIX compliant systems">在兼容 POSIX 的系统上从源码编译 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_12" src="_images/pcl_logo.png" style="height: 120px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在兼容 POSIX 的系统上从源码编译 PCL" data-en="Compiling PCL from source on POSIX compliant systems">在兼容 POSIX 的系统上从源码编译 PCL</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将说明如何在 POSIX/Unix 系统上从源码编译 PCL。" data-en="In this tutorial, we will explain how to compile PCL from sources on POSIX/Unix systems.">本教程将说明如何在 POSIX/Unix 系统上从源码编译 PCL。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="building_pcl.html#building-pcl"><span class="std std-ref" data-zh="自定义 PCL 构建流程" data-en="Customizing the PCL build process">自定义 PCL 构建流程</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_ccmake.png"><img alt="mi_3" src="_images/pcl_ccmake.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="解读 PCL 的 CMake 选项" data-en="Explaining PCL’s cmake options">解读 PCL 的 CMake 选项</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Nizar Sallem</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将解释 PCL 的基本 CMake 选项，以及如何调整这些选项以适配您的项目。" data-en="In this tutorial, we will explain the basic PCL cmake options, and ways to tweak them to fit your project.">本教程将解释 PCL 的基本 CMake 选项，以及如何调整这些选项以适配您的项目。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="pcl_vcpkg_windows.html#pcl-vcpkg-windows"><span class="std std-ref" data-zh="在 Windows 上配合 VCPKG 与 CMake 使用 PCL" data-en="Using PCL on windows with VCPKG and CMake">在 Windows 上配合 VCPKG 与 CMake 使用 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/windows_logo.png"><img alt="mi_4" src="_images/windows_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 VCPKG 安装 PCL" data-en="Install PCL using VCPKG">使用 VCPKG 安装 PCL</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Lars Glud</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span><span data-zh="适用于 VCPKG 上提供的 PCL 版本以及 master 分支（除非 VCPKG 在 PCL 适配某个依赖项之前就更新了该依赖）。" data-en="PCL version available on VCPKG and Master, unless VCPKG updates a dependency before PCL is ready for it.">适用于 VCPKG 上提供的 PCL 版本以及 master 分支（除非 VCPKG 在 PCL 适配某个依赖项之前就更新了该依赖）。</span></p>
+<p data-zh="本教程介绍如何安装 PCL 或 PCL 的依赖项。" data-en="In this tutorial,it is explained how to install PCL or PCL dependencies.">本教程介绍如何安装 PCL 或 PCL 的依赖项。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="compiling_pcl_dependencies_windows.html#compiling-pcl-dependencies-windows"><span class="std std-ref" data-zh="在 Windows 上从源码构建 PCL 的依赖项" data-en="Building PCL’s dependencies from source on Windows">在 Windows 上从源码构建 PCL 的依赖项</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/windows_logo.png"><img alt="mi_4" src="_images/windows_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在 Windows 上从源码编译 PCL 的依赖项" data-en="Compiling PCL’s dependencies from source on Windows">在 Windows 上从源码编译 PCL 的依赖项</strong></p>
+<p><span data-zh="作者：" data-en="Authors: ">作者：</span><em>Alessio Placitelli</em> <span data-zh="与" data-en="and">与</span> <em>Mourad Boufarguine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将说明如何在 Microsoft Windows 上从源码编译 PCL 的第三方依赖项。" data-en="In this tutorial, we will explain how to compile PCL’s 3rd party dependencies from source on Microsoft Windows.">本教程将说明如何在 Microsoft Windows 上从源码编译 PCL 的第三方依赖项。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="compiling_pcl_windows.html#compiling-pcl-windows"><span class="std std-ref" data-zh="在 Windows 上从源码编译 PCL" data-en="Compiling PCL from source on Windows">在 Windows 上从源码编译 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/windows_logo.png"><img alt="mi_5" src="_images/windows_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在 Windows 上编译 PCL" data-en="Compiling PCL on Windows">在 Windows 上编译 PCL</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Mourad Boufarguine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将说明如何在 Microsoft Windows 上编译 PCL。" data-en="In this tutorial, we will explain how to compile PCL on Microsoft Windows.">本教程将说明如何在 Microsoft Windows 上编译 PCL。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="compiling_pcl_macosx.html#compiling-pcl-macosx"><span class="std std-ref" data-zh="在 Mac OS X 上通过 MacPorts 与源码编译 PCL 及其依赖项" data-en="Compiling PCL and its dependencies from MacPorts and source on Mac OS X">在 Mac OS X 上通过 MacPorts 与源码编译 PCL 及其依赖项</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/macosx_logo.png"><img alt="mi_6" src="_images/macosx_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在 Mac OS X 上通过 MacPorts 与源码编译 PCL 及其依赖项" data-en="Compiling PCL and its dependencies from MacPorts and source on Mac OS X">在 Mac OS X 上通过 MacPorts 与源码编译 PCL 及其依赖项</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Justin Rosen</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p><span data-zh="本教程说明如何在 Mac OS X 平台上" data-en="This tutorial explains how to build the Point Cloud Library ">本教程说明如何在 Mac OS X 平台上</span><strong data-zh="通过 MacPorts 与源码" data-en="from MacPorts and source">通过 MacPorts 与源码</strong><span data-zh="构建点云库（Point Cloud Library）。" data-en=" on Mac OS X platforms.">构建点云库（Point Cloud Library）。</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="compiling_pcl_docker.html#compiling-pcl-docker"><span class="std std-ref" data-zh="使用 Docker 从源码编译 PCL" data-en="Compiling PCL from source using Docker">使用 Docker 从源码编译 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_13" src="_images/pcl_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 Docker 编译 PCL" data-en="Compiling PCL using docker">使用 Docker 编译 PCL</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Theodoros Nikolaou</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.12</p>
+<p data-zh="本教程说明如何使用 Docker 从源码构建并安装 PCL。" data-en="This tutorial explains how to build and install PCL from source using docker">本教程说明如何使用 Docker 从源码构建并安装 PCL。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="installing_homebrew.html#installing-homebrew"><span class="std std-ref" data-zh="在 Mac OS X 上使用 Homebrew 安装" data-en="Installing on Mac OS X using Homebrew">在 Mac OS X 上使用 Homebrew 安装</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/macosx_logo.png"><img alt="mi_7" src="_images/macosx_logo.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在 Mac OS X 上使用 Homebrew 安装" data-en="Installing on Mac OS X using Homebrew">在 Mac OS X 上使用 Homebrew 安装</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Geoffrey Biggs</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.2</p>
+<p data-zh="本教程说明如何在 Mac OS X 上使用 Homebrew 安装点云库。内容涵盖直接安装以及从源码编译 PCL 两种方式。" data-en="This tutorial explains how to install the Point Cloud Library on Mac OS X using Homebrew. Both direct installation and compiling PCL from source are explained.">本教程说明如何在 Mac OS X 上使用 Homebrew 安装点云库。内容涵盖直接安装以及从源码编译 PCL 两种方式。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="using_pcl_with_eclipse.html#using-pcl-with-eclipse"><span class="std std-ref" data-zh="配合 Eclipse 使用 PCL" data-en="Using PCL with Eclipse">配合 Eclipse 使用 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/eclipse.png"><img alt="mi_8" src="_images/eclipse.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 Eclipse 作为 PCL 编辑器" data-en="Using Eclipse as your PCL editor">使用 Eclipse 作为 PCL 编辑器</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Koen Buys</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>PCL git master</p>
+<p data-zh="本教程介绍如何将 PCL 作为项目导入 Eclipse。" data-en="This tutorial shows you how to get your PCL as a project in Eclipse.">本教程介绍如何将 PCL 作为项目导入 Eclipse。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="generate_local_doc.html#generate-local-doc"><span class="std std-ref" data-zh="为 PCL 生成本地文档" data-en="Generate a local documentation for PCL">为 PCL 生成本地文档</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="mi_11" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="为 PCL 生成本地文档" data-en="Generate a local documentation for PCL">为 PCL 生成本地文档</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>PCL &gt; 1.0</p>
+<p data-zh="本教程展示如何生成并使用 PCL 的本地文档。" data-en="This tutorial shows you how to generate and use a local documentation for PCL.">本教程展示如何生成并使用 PCL 的本地文档。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="matrix_transform.html#matrix-transform"><span class="std std-ref" data-zh="使用矩阵变换点云" data-en="Using a matrix to transform a point cloud">使用矩阵变换点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/cube.png"><img alt="mi_10" src="_images/cube.png" style="height: 120px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用矩阵变换点云" data-en="Using matrixes to transform a point cloud">使用矩阵变换点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.5</p>
+<p data-zh="本教程展示如何使用矩阵对点云进行变换。" data-en="This tutorial shows you how to transform a point cloud using a matrix.">本教程展示如何使用矩阵对点云进行变换。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="advanced-usage">
+<span id="id2"></span><h1><span data-zh="进阶用法" data-en="Advanced Usage">进阶用法</span><a class="headerlink" href="#advanced-usage" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="adding_custom_ptype.html#adding-custom-ptype"><span class="std std-ref" data-zh="添加自定义 PointT 类型" data-en="Adding your own custom PointT type">添加自定义 PointT 类型</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="au_1" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="添加自定义 PointT 点类型" data-en="Adding your own custom PointT point type">添加自定义 PointT 点类型</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 0.9, &lt; PCL 2.0</p>
+<p><span data-zh="本文解释 PCL 中的模板化点类型是什么、为什么存在，以及如何创建并使用自定义的 " data-en="This document explains what templated point types are in PCL, why do they exist, and how to create and use your own ">本文解释 PCL 中的模板化点类型是什么、为什么存在，以及如何创建并使用自定义的 </span><cite>PointT</cite><span data-zh=" 点类型。" data-en=" point type."> 点类型。</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="writing_new_classes.html#writing-new-classes"><span class="std std-ref" data-zh="编写新的 PCL 类" data-en="Writing a new PCL class">编写新的 PCL 类</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="au_2" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="编写新的 PCL 类" data-en="Writing a new PCL class">编写新的 PCL 类</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu, Luca Penasa</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 0.9, &lt; PCL 2.0</p>
+<p data-zh="这份简短指南既可作为编写新 PCL 类的操作指南（HowTo），也可作为常见问题解答（FAQ），适用于从零编写或改造旧代码两种情形。" data-en="This short guide is to serve as both a HowTo and a FAQ for writing new PCL classes, either from scratch, or by adapting old code.">这份简短指南既可作为编写新 PCL 类的操作指南（HowTo），也可作为常见问题解答（FAQ），适用于从零编写或改造旧代码两种情形。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="features">
+<span id="features-tutorial"></span><h1><span data-zh="特征" data-en="Features">特征</span><a class="headerlink" href="#features" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="how_features_work.html#how-3d-features-work"><span class="std std-ref" data-zh="PCL 中 3D 特征的工作原理" data-en="How 3D Features work in PCL">PCL 中 3D 特征的工作原理</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/good_features_small.jpg"><img alt="fe_1" src="_images/good_features_small.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="3D 特征的工作原理" data-en="How 3D features work">3D 特征的工作原理</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本文对 PCL 中的 3D 特征估计方法学进行基础介绍。" data-en="This document presents a basic introduction to the 3D feature estimation methodologies in PCL.">本文对 PCL 中的 3D 特征估计方法学进行基础介绍。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="normal_estimation.html#normal-estimation"><span class="std std-ref" data-zh="估计点云中的表面法线" data-en="Estimating Surface Normals in a PointCloud">估计点云中的表面法线</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/normal_estimation.png"><img alt="fe_2" src="_images/normal_estimation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="估计点云中的表面法线" data-en="Estimating Surface Normals in a PointCloud">估计点云中的表面法线</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程讨论 PCL 中表面法线估计模块的理论与实现细节。" data-en="This tutorial discusses the theoretical and implementation details of the surface normal estimation module in PCL.">本教程讨论 PCL 中表面法线估计模块的理论与实现细节。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="normal_estimation_using_integral_images.html#normal-estimation-using-integral-images"><span class="std std-ref" data-zh="使用积分图估计法线" data-en="Normal Estimation Using Integral Images">使用积分图估计法线</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/normal_estimation_ii.png"><img alt="fe_3" src="_images/normal_estimation_ii.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用积分图估计法线" data-en="Normal Estimation Using Integral Images">使用积分图估计法线</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Stefan Holzer</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用积分图为有序点云计算法线。" data-en="In this tutorial we will learn how to compute normals for an organized point cloud using integral images.">本教程将介绍如何使用积分图为有序点云计算法线。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="pfh_estimation.html#pfh-estimation"><span class="std std-ref" data-zh="点特征直方图（PFH）描述子" data-en="Point Feature Histograms (PFH) descriptors">点特征直方图（PFH）描述子</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pfh_estimation.png"><img alt="fe_4" src="_images/pfh_estimation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="点特征直方图（PFH）描述子" data-en="Point Feature Histograms (PFH) descriptors">点特征直方图（PFH）描述子</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程介绍一类名为 PFH（Point Feature Histograms，点特征直方图）的 3D 特征描述子，并从 PCL 的角度讨论其实现细节。" data-en="This tutorial introduces a family of 3D feature descriptors called PFH (Point Feature Histograms) and discusses their implementation details from PCL’s perspective.">本教程介绍一类名为 PFH（Point Feature Histograms，点特征直方图）的 3D 特征描述子，并从 PCL 的角度讨论其实现细节。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="fpfh_estimation.html#fpfh-estimation"><span class="std std-ref" data-zh="快速点特征直方图（FPFH）描述子" data-en="Fast Point Feature Histograms (FPFH) descriptors">快速点特征直方图（FPFH）描述子</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/fpfh_estimation.jpg"><img alt="fe_5" src="_images/fpfh_estimation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="快速点特征直方图（FPFH）描述子" data-en="Fast Point Feature Histograms (FPFH) descriptors">快速点特征直方图（FPFH）描述子</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程介绍 FPFH（Fast Point Feature Histograms，快速点特征直方图）3D 描述子，并从 PCL 的角度讨论其实现细节。" data-en="This tutorial introduces the FPFH (Fast Point Feature Histograms) 3D descriptor and discusses their implementation details from PCL’s perspective.">本教程介绍 FPFH（Fast Point Feature Histograms，快速点特征直方图）3D 描述子，并从 PCL 的角度讨论其实现细节。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="vfh_estimation.html#vfh-estimation"><span class="std std-ref" data-zh="为一组点估计 VFH 签名" data-en="Estimating VFH signatures for a set of points">为一组点估计 VFH 签名</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/vfh_estimation.png"><img alt="fe_6" src="_images/vfh_estimation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="为一组点估计 VFH 签名" data-en="Estimating VFH signatures for a set of points">为一组点估计 VFH 签名</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 0.8</p>
+<p data-zh="本文介绍视点特征直方图（VFH，Viewpoint Feature Histogram）描述子——一种面向点簇（例如物体）识别与 6DOF（六自由度）位姿估计问题的新型点簇表示方法。" data-en="This document describes the Viewpoint Feature Histogram (VFH) descriptor, a novel representation for point clusters for the problem of Cluster (e.g., Object) Recognition and 6DOF Pose Estimation.">本文介绍视点特征直方图（VFH，Viewpoint Feature Histogram）描述子——一种面向点簇（例如物体）识别与 6DOF（六自由度）位姿估计问题的新型点簇表示方法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="narf_feature_extraction.html#narf-feature-extraction"><span class="std std-ref" data-zh="如何从距离图像中提取 NARF 特征" data-en="How to extract NARF Features from a range image">如何从距离图像中提取 NARF 特征</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/narf_keypoint_extraction.png"><img alt="fe_7" src="_images/narf_keypoint_extraction.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何从距离图像中提取 NARF 特征" data-en="How to extract NARF features from a range image">如何从距离图像中提取 NARF 特征</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Bastian Steder</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; 1.3</p>
+<p data-zh="本教程将介绍如何从距离图像中提取 NARF（法线对齐径向特征）特征。" data-en="In this tutorial, we will learn how to extract NARF features from a range image.">本教程将介绍如何从距离图像中提取 NARF（法线对齐径向特征）特征。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="moment_of_inertia.html#moment-of-inertia"><span class="std std-ref" data-zh="基于惯性矩与偏心率的描述子" data-en="Moment of inertia and eccentricity based descriptors">基于惯性矩与偏心率的描述子</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/moment_of_inertia.png"><img alt="fe_8" src="_images/moment_of_inertia.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="基于惯性矩与偏心率的描述子" data-en="Moment of inertia and eccentricity based descriptors">基于惯性矩与偏心率的描述子</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程将介绍如何计算点云的惯性矩与偏心率，此外还将介绍如何提取 AABB（轴对齐包围盒）与 OBB（有向包围盒）。" data-en="In this tutorial we will learn how to compute moment of inertia and eccentricity of the cloud. In addition to this we will learn how to extract AABB and OBB.">本教程将介绍如何计算点云的惯性矩与偏心率，此外还将介绍如何提取 AABB（轴对齐包围盒）与 OBB（有向包围盒）。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="rops_feature.html#rops-feature"><span class="std std-ref" data-zh="RoPS（旋转投影统计量）特征" data-en="RoPs (Rotational Projection Statistics) feature">RoPS（旋转投影统计量）特征</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/rops_feature.png"><img alt="fe_9" src="_images/rops_feature.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="RoPS（旋转投影统计量）特征" data-en="RoPs (Rotational Projection Statistics) feature">RoPS（旋转投影统计量）特征</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程将介绍如何计算 RoPS（Rotational Projection Statistics，旋转投影统计量）特征。" data-en="In this tutorial we will learn how to compute RoPS feature.">本教程将介绍如何计算 RoPS（Rotational Projection Statistics，旋转投影统计量）特征。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="gasd_estimation.html#gasd-estimation"><span class="std std-ref" data-zh="全局对齐空间分布（GASD）描述子" data-en="Globally Aligned Spatial Distribution (GASD) descriptors">全局对齐空间分布（GASD）描述子</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/gasd_estimation.png"><img alt="fe_10" src="_images/gasd_estimation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="全局对齐空间分布（GASD）描述子" data-en="Globally Aligned Spatial Distribution (GASD) descriptors">全局对齐空间分布（GASD）描述子</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Joao Paulo Lima</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.9</p>
+<p data-zh="本文介绍全局对齐空间分布（GASD，Globally Aligned Spatial Distribution）全局描述子，可用于高效的目标识别与位姿估计。" data-en="This document describes the Globally Aligned Spatial Distribution (GASD) global descriptor to be used for efficient object recognition and pose estimation.">本文介绍全局对齐空间分布（GASD，Globally Aligned Spatial Distribution）全局描述子，可用于高效的目标识别与位姿估计。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="filtering">
+<span id="filtering-tutorial"></span><h1><span data-zh="滤波" data-en="Filtering">滤波</span><a class="headerlink" href="#filtering" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="passthrough.html#passthrough"><span class="std std-ref" data-zh="使用 PassThrough 滤波器过滤点云" data-en="Filtering a PointCloud using a PassThrough filter">使用 PassThrough 滤波器过滤点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/passthrough.png"><img alt="fi_1" src="_images/passthrough.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 PassThrough（直通）滤波器过滤点云" data-en="Filtering a PointCloud using a PassThrough filter">使用 PassThrough（直通）滤波器过滤点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何沿指定维度，移除取值落在用户给定区间之内/之外的点。" data-en="In this tutorial, we will learn how to remove points whose values fall inside/outside a user given interval along a specified dimension.">本教程将介绍如何沿指定维度，移除取值落在用户给定区间之内/之外的点。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="voxel_grid.html#voxelgrid"><span class="std std-ref" data-zh="使用 VoxelGrid 滤波器对点云降采样" data-en="Downsampling a PointCloud using a VoxelGrid filter">使用 VoxelGrid 滤波器对点云降采样</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/voxel_grid.jpg"><img alt="fi_2" src="_images/voxel_grid.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 VoxelGrid（体素网格）滤波器对点云降采样" data-en="Downsampling a PointCloud using a VoxelGrid filter">使用 VoxelGrid（体素网格）滤波器对点云降采样</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何对点云进行降采样（即减少点的数量）。" data-en="In this tutorial, we will learn how to downsample (i.e., reduce the number of points) a Point Cloud.">本教程将介绍如何对点云进行降采样（即减少点的数量）。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="statistical_outlier.html#statistical-outlier-removal"><span class="std std-ref" data-zh="使用 StatisticalOutlierRemoval 滤波器去除离群点" data-en="Removing outliers using a StatisticalOutlierRemoval filter">使用 StatisticalOutlierRemoval 滤波器去除离群点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/statistical_removal.jpg"><img alt="fi_3" src="_images/statistical_removal.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 StatisticalOutlierRemoval 去除稀疏离群点" data-en="Removing sparse outliers using StatisticalOutlierRemoval">使用 StatisticalOutlierRemoval 去除稀疏离群点</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用 StatisticalOutlierRemoval 从带噪数据中去除稀疏离群点。" data-en="In this tutorial, we will learn how to remove sparse outliers from noisy data, using StatisticalRemoval.">本教程将介绍如何使用 StatisticalOutlierRemoval 从带噪数据中去除稀疏离群点。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="project_inliers.html#project-inliers"><span class="std std-ref" data-zh="使用参数化模型投影点" data-en="Projecting points using a parametric model">使用参数化模型投影点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/project_inliers.png"><img alt="fi_4" src="_images/project_inliers.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用参数化模型投影点" data-en="Projecting points using a parametric model">使用参数化模型投影点</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何将点投影到参数化模型（例如平面）上。" data-en="In this tutorial, we will learn how to project points to a parametric model (i.e., plane).">本教程将介绍如何将点投影到参数化模型（例如平面）上。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="extract_indices.html#extract-indices"><span class="std std-ref" data-zh="从点云中提取索引" data-en="Extracting indices from a PointCloud">从点云中提取索引</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/extract_indices.jpg"><img alt="fi_5" src="_images/extract_indices.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从点云中提取索引" data-en="Extracting indices from a PointCloud">从点云中提取索引</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何提取由分割算法给出的一组索引。" data-en="In this tutorial, we will learn how to extract a set of indices given by a segmentation algorithm.">本教程将介绍如何提取由分割算法给出的一组索引。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="remove_outliers.html#remove-outliers"><span class="std std-ref" data-zh="使用 Conditional 或 RadiusOutlier 去除离群点" data-en="Removing outliers using a Conditional or RadiusOutlier removal">使用 Conditional 或 RadiusOutlier 去除离群点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/radius_outlier.png"><img alt="fi_6" src="_images/radius_outlier.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 Conditional 或 RadiusOutlier 去除离群点" data-en="Removing outliers using a Conditional or RadiusOutlier removal">使用 Conditional 或 RadiusOutlier 去除离群点</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用 ConditionalRemoval（条件滤波）与 RadiusOutlierRemoval（半径离群点去除）从带噪数据中去除离群点。" data-en="In this tutorial, we will learn how to remove outliers from noisy data, using ConditionalRemoval, RadiusOutlierRemoval.">本教程将介绍如何使用 ConditionalRemoval（条件滤波）与 RadiusOutlierRemoval（半径离群点去除）从带噪数据中去除离群点。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="i-o">
+<span id="id3"></span><h1><span data-zh="输入/输出（I/O）" data-en="I/O">输入/输出（I/O）</span><a class="headerlink" href="#i-o" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="pcd_file_format.html#pcd-file-format"><span class="std std-ref" data-zh="PCD（点云数据）文件格式" data-en="The PCD (Point Cloud Data) file format">PCD（点云数据）文件格式</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/PCD_icon.png"><img alt="i_o0" src="_images/PCD_icon.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCD（点云数据）文件格式" data-en="The PCD (Point Cloud Data) file format">PCD（点云数据）文件格式</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 0.9</p>
+<p data-zh="本文介绍 PCD 文件格式及其在 PCL 中的使用方式。" data-en="This document describes the PCD file format, and the way it is used inside PCL.">本文介绍 PCD 文件格式及其在 PCL 中的使用方式。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="reading_pcd.html#reading-pcd"><span class="std std-ref" data-zh="从 PCD 文件读取点云数据" data-en="Reading Point Cloud data from PCD files">从 PCD 文件读取点云数据</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/read_pcd.jpg"><img alt="i_o1" src="_images/read_pcd.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 PCD 文件读取点云数据" data-en="Reading Point Cloud data from PCD files">从 PCD 文件读取点云数据</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何从 PCD 文件中读取点云。" data-en="In this tutorial, we will learn how to read a Point Cloud from a PCD file.">本教程将介绍如何从 PCD 文件中读取点云。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="writing_pcd.html#writing-pcd"><span class="std std-ref" data-zh="将点云数据写入 PCD 文件" data-en="Writing Point Cloud data to PCD files">将点云数据写入 PCD 文件</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/write_pcd.jpg"><img alt="i_o2" src="_images/write_pcd.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="将点云数据写入 PCD 文件" data-en="Writing Point Cloud data to PCD files">将点云数据写入 PCD 文件</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何将点云写入 PCD 文件。" data-en="In this tutorial, we will learn how to write a Point Cloud to a PCD file.">本教程将介绍如何将点云写入 PCD 文件。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="concatenate_clouds.html#concatenate-clouds"><span class="std std-ref" data-zh="拼接两个点云的字段或点" data-en="Concatenate the points of two Point Clouds">拼接两个点云的字段或点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/concatenate_fields.jpg"><img alt="i_o3" src="_images/concatenate_fields.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="拼接两个点云的字段或点" data-en="Concatenate the fields or points of two Point Clouds">拼接两个点云的字段或点</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary / Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p><span data-zh="本教程将介绍如何同时拼接两个点云的字段与点数据。当拼接字段时，一个点云仅包含 " data-en="In this tutorial, we will learn how to concatenate both the fields and the point data of two Point Clouds. When concatenating fields, one PointClouds contains only ">本教程将介绍如何同时拼接两个点云的字段与点数据。当拼接字段时，一个点云仅包含 </span><em data-zh="XYZ" data-en="XYZ">XYZ</em><span data-zh=" 数据，另一个点云则包含" data-en=" data, and the other contains "> 数据，另一个点云则包含</span><em data-zh="表面法线" data-en="Surface Normal">表面法线</em><span data-zh="信息。" data-en=" information.">信息。</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="openni_grabber.html#openni-grabber"><span class="std std-ref" data-zh="PCL 中的 OpenNI 采集器框架" data-en="The OpenNI Grabber Framework in PCL">PCL 中的 OpenNI 采集器框架</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/openni_grabber.png"><img alt="i_o4" src="_images/openni_grabber.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 OpenNI 相机采集点云" data-en="Grabbing Point Clouds from an OpenNI camera">从 OpenNI 相机采集点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Nico Blodow</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何从 OpenNI 相机获取点云数据。" data-en="In this tutorial, we will learn how to acquire point cloud data from an OpenNI camera.">本教程将介绍如何从 OpenNI 相机获取点云数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="hdl_grabber.html#hdl-grabber"><span class="std std-ref" data-zh="Velodyne 高分辨率激光雷达（HDL）采集器" data-en="The Velodyne High Definition LiDAR (HDL) Grabber">Velodyne 高分辨率激光雷达（HDL）采集器</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/hdl_grabber.png"><img alt="i_o5" src="_images/hdl_grabber.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 Velodyne 高分辨率激光雷达（HDL）采集点云" data-en="Grabbing Point Clouds from a Velodyne High Definition LiDAR (HDL)">从 Velodyne 高分辨率激光雷达（HDL）采集点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Keven Ring</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何从 Velodyne HDL 激光雷达获取点云数据。" data-en="In this tutorial, we will learn how to acquire point cloud data from a Velodyne HDL.">本教程将介绍如何从 Velodyne HDL 激光雷达获取点云数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="dinast_grabber.html#dinast-grabber"><span class="std std-ref" data-zh="PCL Dinast 采集器框架" data-en="The PCL Dinast Grabber Framework">PCL Dinast 采集器框架</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/dinast_cyclopes.png"><img alt="i_o6" src="_images/dinast_cyclopes.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 Dinast 相机采集点云" data-en="Grabbing Point Clouds from Dinast Cameras">从 Dinast 相机采集点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Marco A. Gutierrez</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何从 Dinast 相机获取点云数据。" data-en="In this tutorial, we will learn how to acquire point cloud data from a Dinast camera.">本教程将介绍如何从 Dinast 相机获取点云数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="ensenso_cameras.html#ensenso-cameras"><span class="std std-ref" data-zh="从 Ensenso 相机采集点云" data-en="Grabbing point clouds from Ensenso cameras">从 Ensenso 相机采集点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/ids.png"><img alt="i_o7" src="_images/ids.png" style="height: 165px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 Ensenso 相机采集点云" data-en="Grabbing point clouds from Ensenso cameras">从 Ensenso 相机采集点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.8.0</p>
+<p data-zh="本教程将介绍如何从 IDS-Imaging Ensenso 相机获取点云数据。" data-en="In this tutorial, we will learn how to acquire point cloud data from an IDS-Imaging Ensenso camera.">本教程将介绍如何从 IDS-Imaging Ensenso 相机获取点云数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="davidsdk.html#david-sdk"><span class="std std-ref" data-zh="从 davidSDK 扫描仪采集点云 / 网格" data-en="Grabbing point clouds / meshes from davidSDK scanners">从 davidSDK 扫描仪采集点云 / 网格</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/david.png"><img alt="i_o8" src="_images/david.png" style="height: 70px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 davidSDK 扫描仪采集点云 / 网格" data-en="Grabbing point clouds / meshes from davidSDK scanners">从 davidSDK 扫描仪采集点云 / 网格</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.8.0</p>
+<p data-zh="本教程将介绍如何从 davidSDK 扫描仪获取点云或网格数据。" data-en="In this tutorial, we will learn how to acquire point cloud or mesh data from a davidSDK scanner.">本教程将介绍如何从 davidSDK 扫描仪获取点云或网格数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="depth_sense_grabber.html#depth-sense-grabber"><span class="std std-ref" data-zh="从 DepthSense 相机采集点云" data-en="Grabbing point clouds from DepthSense cameras">从 DepthSense 相机采集点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/creative_camera.jpg"><img alt="i_o9" src="_images/creative_camera.jpg" style="height: 70px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从 DepthSense 相机采集点云" data-en="Grabbing point clouds from DepthSense cameras">从 DepthSense 相机采集点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Alexandrov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.8.0</p>
+<p data-zh="本教程将介绍如何在 Linux 与 Windows 平台上配置并使用 PCL 支持的 DepthSense 相机。" data-en="In this tutorial we will learn how to setup and use DepthSense cameras within PCL on both Linux and Windows platforms.">本教程将介绍如何在 Linux 与 Windows 平台上配置并使用 PCL 支持的 DepthSense 相机。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="keypoints">
+<span id="keypoints-tutorial"></span><h1><span data-zh="关键点" data-en="Keypoints">关键点</span><a class="headerlink" href="#keypoints" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="narf_keypoint_extraction.html#narf-keypoint-extraction"><span class="std std-ref" data-zh="如何从距离图像中提取 NARF 关键点" data-en="How to extract NARF keypoint from a range image">如何从距离图像中提取 NARF 关键点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/narf_keypoint_extraction.png"><img alt="kp_1" src="_images/narf_keypoint_extraction.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何从距离图像中提取 NARF 关键点" data-en="How to extract NARF keypoints from a range image">如何从距离图像中提取 NARF 关键点</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Bastian Steder</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; 1.3</p>
+<p data-zh="本教程将介绍如何从距离图像中提取 NARF 关键点。" data-en="In this tutorial, we will learn how to extract NARF keypoints from a range image.">本教程将介绍如何从距离图像中提取 NARF 关键点。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="kdtree">
+<span id="kdtree-tutorial"></span><h1><span data-zh="KdTree（k-d 树）" data-en="KdTree">KdTree（k-d 树）</span><a class="headerlink" href="#kdtree" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="kdtree_search.html#kdtree-search"><span class="std std-ref" data-zh="如何使用 KdTree 进行搜索" data-en="How to use a KdTree to search">如何使用 KdTree 进行搜索</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/kdtree_search.png"><img alt="kd_1" src="_images/kdtree_search.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="KdTree 搜索" data-en="KdTree Search">KdTree 搜索</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用 k-d 树的最近邻方法进行搜索。" data-en="In this tutorial, we will learn how to search using the nearest neighbor method for k-d trees">本教程将介绍如何使用 k-d 树的最近邻方法进行搜索。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="octree">
+<span id="octree-tutorial"></span><h1><span data-zh="八叉树" data-en="Octree">八叉树</span><a class="headerlink" href="#octree" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="compression.html#octree-compression"><span class="std std-ref" data-zh="点云压缩" data-en="Point Cloud Compression">点云压缩</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/compression_tutorial.png"><img alt="oc_1" src="_images/compression_tutorial.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="点云压缩" data-en="Point cloud compression">点云压缩</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Julius Kammerl</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何压缩单个点云以及点云流。" data-en="In this tutorial, we will learn how to compress a single point cloud and streams of point clouds.">本教程将介绍如何压缩单个点云以及点云流。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="octree.html#octree-search"><span class="std std-ref" data-zh="使用八叉树进行空间划分与搜索操作" data-en="Spatial Partitioning and Search Operations with Octrees">使用八叉树进行空间划分与搜索操作</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/octree_img.png"><img alt="oc_2" src="_images/octree_img.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用八叉树进行空间划分与近邻搜索" data-en="Octrees for spatial partitioning and neighbor search">使用八叉树进行空间划分与近邻搜索</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Julius Kammerl</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用八叉树进行空间划分和最近邻搜索。" data-en="In this tutorial, we will learn how to use octrees for spatial partitioning and nearest neighbor search.">本教程将介绍如何使用八叉树进行空间划分和最近邻搜索。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="octree_change.html#octree-change-detection"><span class="std std-ref" data-zh="无序点云数据的空间变化检测" data-en="Spatial change detection on unorganized point cloud data">无序点云数据的空间变化检测</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/changedetectionThumb.png"><img alt="oc_3" src="_images/changedetectionThumb.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="无序点云数据的空间变化检测" data-en="Spatial change detection on unorganized point cloud data">无序点云数据的空间变化检测</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Julius Kammerl</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用八叉树检测点云内部的空间变化。" data-en="In this tutorial, we will learn how to use octrees for detecting spatial changes within point clouds.">本教程将介绍如何使用八叉树检测点云内部的空间变化。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="range-images">
+<span id="id4"></span><h1><span data-zh="距离图像" data-en="Range Images">距离图像</span><a class="headerlink" href="#range-images" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="range_image_creation.html#range-image-creation"><span class="std std-ref" data-zh="如何从点云创建距离图像" data-en="How to create a range image from a point cloud">如何从点云创建距离图像</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/range_image_visualization.png"><img alt="ri_1" src="_images/range_image_visualization.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从点云创建距离图像" data-en="Creating Range Images from Point Clouds">从点云创建距离图像</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Bastian Steder</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程演示如何根据给定传感器位置，从点云创建距离图像。" data-en="This tutorial demonstrates how to create a range image from a point cloud and a given sensor position.">本教程演示如何根据给定传感器位置，从点云创建距离图像。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="range_image_border_extraction.html#range-image-border-extraction"><span class="std std-ref" data-zh="如何从距离图像中提取边界" data-en="How to extract borders from range images">如何从距离图像中提取边界</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/range_image_border_points.png"><img alt="ri_2" src="_images/range_image_border_points.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="从距离图像中提取边界" data-en="Extracting borders from Range Images">从距离图像中提取边界</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Bastian Steder</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程演示如何从距离图像中提取边界（即前景到背景的跳变）。" data-en="This tutorial demonstrates how to extract borders (traversals from foreground to background) from a range image.">本教程演示如何从距离图像中提取边界（即前景到背景的跳变）。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="recognition">
+<span id="recognition-tutorial"></span><h1><span data-zh="识别" data-en="Recognition">识别</span><a class="headerlink" href="#recognition" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="correspondence_grouping.html#correspondence-grouping"><span class="std std-ref" data-zh="基于对应点分组的 3D 目标识别" data-en="3D Object Recognition based on Correspondence Grouping">基于对应点分组的 3D 目标识别</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/correspondence_grouping.jpg"><img alt="rc_1" src="_images/correspondence_grouping.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCL 识别 API" data-en="The PCL Recognition API">PCL 识别 API</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Tommaso Cavallari, Federico Tombari</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.6</p>
+<p data-zh="本教程旨在说明如何基于 pcl_recognition 模块执行 3D 目标识别。" data-en="This tutorial aims at explaining how to perform 3D Object Recognition based on the pcl_recognition module.">本教程旨在说明如何基于 pcl_recognition 模块执行 3D 目标识别。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="implicit_shape_model.html#implicit-shape-model"><span class="std std-ref" data-zh="隐式形状模型（Implicit Shape Model，ISM）" data-en="Implicit Shape Model">隐式形状模型（Implicit Shape Model，ISM）</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/implicit_shape_model.png"><img alt="rc_2" src="_images/implicit_shape_model.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="隐式形状模型" data-en="Implicit Shape Model">隐式形状模型</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程将介绍隐式形状模型算法的工作原理，以及如何使用它来寻找目标中心。" data-en="In this tutorial we will learn how the Implicit Shape Model algorithm works and how to use it for finding objects centers.">本教程将介绍隐式形状模型算法的工作原理，以及如何使用它来寻找目标中心。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="global_hypothesis_verification.html#global-hypothesis-verification"><span class="std std-ref" data-zh="教程：3D 目标识别的假设验证" data-en="Tutorial: Hypothesis Verification for 3D Object Recognition">教程：3D 目标识别的假设验证</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/multiple.png"><img alt="rc_3" src="_images/multiple.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="3D 目标识别的假设验证" data-en="Hypothesis Verification for 3D Object Recognition">3D 目标识别的假设验证</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Daniele De Gregorio, Federico Tombari</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程旨在说明如何在杂乱的、存在严重遮挡的 3D 场景中，通过验证模型假设来完成杂乱场景下的 3D 目标识别。" data-en="This tutorial aims at explaining how to do 3D object recognition in clutter by verifying model hypotheses in cluttered and heavily occluded 3D scenes.">本教程旨在说明如何在杂乱的、存在严重遮挡的 3D 场景中，通过验证模型假设来完成杂乱场景下的 3D 目标识别。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="registration">
+<span id="registration-tutorial"></span><h1><span data-zh="配准" data-en="Registration">配准</span><a class="headerlink" href="#registration" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="registration_api.html#registration-api"><span class="std std-ref" data-zh="PCL 配准 API" data-en="The PCL Registration API">PCL 配准 API</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/registration_api.png"><img alt="re_1" src="_images/registration_api.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCL 配准 API" data-en="The PCL Registration API">PCL 配准 API</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Dirk Holz, Radu B. Rusu, Jochen Sprickerhof</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.5</p>
+<p data-zh="本文介绍点云配准 API 及其各模块：点对应关系的估计与剔除，以及刚体变换的估计。" data-en="In this document, we describe the point cloud registration API and its modules: the estimation and rejection of point correspondences, and the estimation of rigid transformations.">本文介绍点云配准 API 及其各模块：点对应关系的估计与剔除，以及刚体变换的估计。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="iterative_closest_point.html#iterative-closest-point"><span class="std std-ref" data-zh="如何使用迭代最近点（ICP）算法" data-en="How to use iterative closest point">如何使用迭代最近点（ICP）算法</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/iterative_closest_point.gif"><img alt="re_2" src="_images/iterative_closest_point.gif" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何使用迭代最近点算法" data-en="How to use iterative closest point algorithm">如何使用迭代最近点算法</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程给出一个示例，说明如何使用迭代最近点（ICP）算法来判断一个点云是否只是另一个点云经过刚体变换后的结果。" data-en="This tutorial gives an example of how to use the iterative closest point algorithm to see if one PointCloud is just a rigid transformation of another PointCloud.">本教程给出一个示例，说明如何使用迭代最近点（ICP）算法来判断一个点云是否只是另一个点云经过刚体变换后的结果。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="pairwise_incremental_registration.html#pairwise-incremental-registration"><span class="std std-ref" data-zh="如何增量配准成对点云" data-en="How to incrementally register pairs of clouds">如何增量配准成对点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/iterative_closest_point.gif"><img alt="re_3" src="_images/iterative_closest_point.gif" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何增量配准成对点云" data-en="How to incrementally register pairs of clouds">如何增量配准成对点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Raphael Favier</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.4</p>
+<p data-zh="本文演示如何使用迭代最近点（ICP）算法，以两两递进的方式增量配准一系列点云。" data-en="This document demonstrates using the Iterative Closest Point algorithm in order to incrementally register a series of point clouds two by two.">本文演示如何使用迭代最近点（ICP）算法，以两两递进的方式增量配准一系列点云。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="interactive_icp.html#interactive-icp"><span class="std std-ref" data-zh="交互式迭代最近点（Interactive ICP）" data-en="Interactive Iterative Closest Point">交互式迭代最近点（Interactive ICP）</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/monkey.png"><img alt="re_7" src="_images/monkey.png" style="height: 120px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="交互式 ICP" data-en="Interactive ICP">交互式 ICP</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.5</p>
+<p data-zh="本教程将教你如何构建一个交互式 ICP 程序。" data-en="This tutorial will teach you how to build an interactive ICP program">本教程将教你如何构建一个交互式 ICP 程序。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="normal_distributions_transform.html#normal-distributions-transform"><span class="std std-ref" data-zh="如何使用正态分布变换（NDT）" data-en="How to use Normal Distributions Transform">如何使用正态分布变换（NDT）</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/normal_distributions_transform.gif"><img alt="re_4" src="_images/normal_distributions_transform.gif" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何使用正态分布变换算法" data-en="How to use the Normal Distributions Transform algorithm">如何使用正态分布变换算法</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Brian Okorn</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.6</p>
+<p data-zh="本文演示如何使用正态分布变换（NDT）算法配准两个大规模点云。" data-en="This document demonstrates using the Normal Distributions Transform algorithm to register two large point clouds.">本文演示如何使用正态分布变换（NDT）算法配准两个大规模点云。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="in_hand_scanner.html#in-hand-scanner"><span class="std std-ref" data-zh="面向小型物体的手持扫描仪" data-en="In-hand scanner for small objects">面向小型物体的手持扫描仪</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/ihs_lion_model.png"><img alt="re_5" src="_images/ihs_lion_model.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何使用面向小型物体的手持扫描仪" data-en="How to use the In-hand scanner for small objects">如何使用面向小型物体的手持扫描仪</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Martin Saelzle</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本文展示如何使用手持扫描仪应用，利用 RGB-D 相机获取小型物体的彩色模型。" data-en="This document shows how to use the In-hand scanner applications to obtain colored models of small objects with RGB-D cameras.">本文展示如何使用手持扫描仪应用，利用 RGB-D 相机获取小型物体的彩色模型。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="alignment_prerejective.html#alignment-prerejective"><span class="std std-ref" data-zh="刚体目标的鲁棒位姿估计" data-en="Robust pose estimation of rigid objects">刚体目标的鲁棒位姿估计</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/alignment_prerejective_1.png"><img alt="re_6" src="_images/alignment_prerejective_1.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="刚体目标的鲁棒位姿估计" data-en="Robust pose estimation of rigid objects">刚体目标的鲁棒位姿估计</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Anders Glent Buch</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程展示如何在存在杂乱物体与遮挡的场景中，求解刚体目标的对齐位姿。" data-en="In this tutorial, we show how to find the alignment pose of a rigid object in a scene with clutter and occlusions.">本教程展示如何在存在杂乱物体与遮挡的场景中，求解刚体目标的对齐位姿。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="sample-consensus">
+<span id="id5"></span><h1><span data-zh="采样一致性" data-en="Sample Consensus">采样一致性</span><a class="headerlink" href="#sample-consensus" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="random_sample_consensus.html#random-sample-consensus"><span class="std std-ref" data-zh="如何使用随机采样一致性（RANSAC）模型" data-en="How to use Random Sample Consensus model">如何使用随机采样一致性（RANSAC）模型</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/ransac_outliers_plane.png"><img alt="sc_1" src="_images/ransac_outliers_plane.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="如何使用随机采样一致性模型" data-en="How to use Random Sample Consensus model">如何使用随机采样一致性模型</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何使用随机采样一致性（RANSAC）配合平面模型，提取与该模型拟合的点云。" data-en="In this tutorial we learn how to use a RandomSampleConsensus with a plane model to obtain the cloud fitting to this model.">本教程将介绍如何使用随机采样一致性（RANSAC）配合平面模型，提取与该模型拟合的点云。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="segmentation">
+<span id="segmentation-tutorial"></span><h1><span data-zh="分割" data-en="Segmentation">分割</span><a class="headerlink" href="#segmentation" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="planar_segmentation.html#planar-segmentation"><span class="std std-ref" data-zh="平面模型分割" data-en="Plane model segmentation">平面模型分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/planar_segmentation.jpg"><img alt="se_1" src="_images/planar_segmentation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="平面模型分割" data-en="Plane model segmentation">平面模型分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程将介绍如何从给定点云数据集中分割出任意平面模型。" data-en="In this tutorial, we will learn how to segment arbitrary plane models from a given point cloud dataset.">本教程将介绍如何从给定点云数据集中分割出任意平面模型。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="cylinder_segmentation.html#cylinder-segmentation"><span class="std std-ref" data-zh="圆柱体模型分割" data-en="Cylinder model segmentation">圆柱体模型分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/cylinder_segmentation.jpg"><img alt="se_2" src="_images/cylinder_segmentation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="圆柱体模型分割" data-en="Cylinder model segmentation">圆柱体模型分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程将介绍如何从给定点云数据集中分割出任意圆柱体模型。" data-en="In this tutorial, we will learn how to segment arbitrary cylindrical models from a given point cloud dataset.">本教程将介绍如何从给定点云数据集中分割出任意圆柱体模型。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="cluster_extraction.html#cluster-extraction"><span class="std std-ref" data-zh="欧氏聚类提取" data-en="Euclidean Cluster Extraction">欧氏聚类提取</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/cluster_extraction.jpg"><img alt="se_3" src="_images/cluster_extraction.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="欧氏聚类提取" data-en="Euclidean Cluster Extraction">欧氏聚类提取</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Serkan Tuerker</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p><span data-zh="本教程将介绍如何使用 " data-en="In this tutorial we will learn how to extract Euclidean clusters with the ">本教程将介绍如何使用 </span><code class="docutils literal notranslate"><span class="pre">pcl::EuclideanClusterExtraction</span></code><span data-zh=" 类提取欧氏聚类。" data-en=" class."> 类提取欧氏聚类。</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="region_growing_segmentation.html#region-growing-segmentation"><span class="std std-ref" data-zh="区域生长分割" data-en="Region growing segmentation">区域生长分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/region_growing_segmentation.jpg"><img alt="se_4" src="_images/region_growing_segmentation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="区域生长分割" data-en="Region Growing Segmentation">区域生长分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何使用区域生长分割算法。" data-en="In this tutorial we will learn how to use region growing segmentation algorithm.">本教程将介绍如何使用区域生长分割算法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="region_growing_rgb_segmentation.html#region-growing-rgb-segmentation"><span class="std std-ref" data-zh="基于颜色的区域生长分割" data-en="Color-based region growing segmentation">基于颜色的区域生长分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/region_growing_rgb_segmentation.jpg"><img alt="se_5" src="_images/region_growing_rgb_segmentation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="基于颜色的区域生长分割" data-en="Color-based Region Growing Segmentation">基于颜色的区域生长分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何使用基于颜色的区域生长分割算法。" data-en="In this tutorial we will learn how to use color-based region growing segmentation algorithm.">本教程将介绍如何使用基于颜色的区域生长分割算法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="min_cut_segmentation.html#min-cut-segmentation"><span class="std std-ref" data-zh="基于最小割的分割" data-en="Min-Cut Based Segmentation">基于最小割的分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/min_cut_segmentation.jpg"><img alt="se_6" src="_images/min_cut_segmentation.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="基于最小割的分割" data-en="Min-Cut Based Segmentation">基于最小割的分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Sergey Ushakov</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何使用基于最小割的分割算法。" data-en="In this tutorial we will learn how to use min-cut based segmentation algorithm.">本教程将介绍如何使用基于最小割的分割算法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="conditional_euclidean_clustering.html#conditional-euclidean-clustering"><span class="std std-ref" data-zh="条件欧氏聚类" data-en="Conditional Euclidean Clustering">条件欧氏聚类</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/conditional_euclidean_clustering.jpg"><img alt="se_7" src="_images/conditional_euclidean_clustering.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="条件欧氏聚类" data-en="Conditional Euclidean Clustering">条件欧氏聚类</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Frits Florentinus</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程介绍如何使用 PCL 中的条件欧氏聚类类（Conditional Euclidean Clustering）：该分割算法同时基于欧氏距离与一个用户可自定义、必须满足的条件来对点进行聚类。" data-en="This tutorial describes how to use the Conditional Euclidean Clustering class in PCL: A segmentation algorithm that clusters points based on Euclidean distance and a user-customizable condition that needs to hold.">本教程介绍如何使用 PCL 中的条件欧氏聚类类（Conditional Euclidean Clustering）：该分割算法同时基于欧氏距离与一个用户可自定义、必须满足的条件来对点进行聚类。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="don_segmentation.html#don-segmentation"><span class="std std-ref" data-zh="基于法线差分（DoN）的分割" data-en="Difference of Normals Based Segmentation">基于法线差分（DoN）的分割</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/don_segmentation.png"><img alt="se_8" src="_images/don_segmentation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="基于法线差分（DoN）的分割" data-en="Difference of Normals Based Segmentation">基于法线差分（DoN）的分割</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Yani Ioannou</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程将介绍如何使用法线差分（Difference of Normals）特征进行分割。" data-en="In this tutorial we will learn how to use the difference of normals feature for segmentation.">本教程将介绍如何使用法线差分（Difference of Normals）特征进行分割。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="supervoxel_clustering.html#supervoxel-clustering"><span class="std std-ref" data-zh="将点云聚类为超体素——理论基础" data-en="Clustering of Pointclouds into Supervoxels - Theoretical primer">将点云聚类为超体素——理论基础</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/supervoxel_clustering_small.png"><img alt="se_9" src="_images/supervoxel_clustering_small.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="超体素聚类" data-en="Supervoxel Clustering">超体素聚类</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Jeremie Papon</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.8</p>
+<p data-zh="本教程展示如何将点云分解为中级表示形式——超体素（supervoxel）。" data-en="In this tutorial, we show to break a pointcloud into the mid-level supervoxel representation.">本教程展示如何将点云分解为中级表示形式——超体素（supervoxel）。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="progressive_morphological_filtering.html#progressive-morphological-filtering"><span class="std std-ref" data-zh="使用 ProgressiveMorphologicalFilter 分割识别地面点" data-en="Identifying ground returns using ProgressiveMorphologicalFilter segmentation">使用 ProgressiveMorphologicalFilter 分割识别地面点</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/progressive_morphological_filter.png"><img alt="se_10" src="_images/progressive_morphological_filter.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="渐进形态学滤波" data-en="Progressive Morphological Filtering">渐进形态学滤波</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Brad Chambers</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.8</p>
+<p data-zh="本教程展示如何将点云分割为地面点与非地面点回波。" data-en="In this tutorial, we show how to segment a point cloud into ground and non-ground returns.">本教程展示如何将点云分割为地面点与非地面点回波。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="model_outlier_removal.html#model-outlier-removal"><span class="std std-ref" data-zh="使用 ModelOutlierRemoval 过滤点云" data-en="Filtering a PointCloud using ModelOutlierRemoval">使用 ModelOutlierRemoval 过滤点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_logo.png"><img alt="se_11" src="_images/pcl_logo.png" style="height: 75px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="模型离群点去除" data-en="Model outlier removal">模型离群点去除</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Timo Häckel</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7.2</p>
+<p data-zh="本教程介绍如何使用 SAC 模型从点云中提取点。" data-en="This tutorial describes how to extract points from a point cloud using SAC models">本教程介绍如何使用 SAC 模型从点云中提取点。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="surface">
+<span id="surface-tutorial"></span><h1><span data-zh="曲面" data-en="Surface">曲面</span><a class="headerlink" href="#surface" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="resampling.html#moving-least-squares"><span class="std std-ref" data-zh="基于多项式重构的平滑与法线估计" data-en="Smoothing and normal estimation based on polynomial reconstruction">基于多项式重构的平滑与法线估计</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/resampling.jpg"><img alt="su_1" src="_images/resampling.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="基于多项式重构的平滑与法线估计" data-en="Smoothing and normal estimation based on polynomial reconstruction">基于多项式重构的平滑与法线估计</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Zoltan-Csaba Marton, Alexandru E. Ichim</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.6</p>
+<p data-zh="本教程将介绍如何构建并运行移动最小二乘（MLS）算法，以获得平滑后的 XYZ 坐标与法线。" data-en="In this tutorial, we will learn how to construct and run a Moving Least Squares (MLS) algorithm to obtain smoothed XYZ coordinates and normals.">本教程将介绍如何构建并运行移动最小二乘（MLS）算法，以获得平滑后的 XYZ 坐标与法线。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="hull_2d.html#hull-2d"><span class="std std-ref" data-zh="为平面模型构建凹包或凸包多边形" data-en="Construct a concave or convex hull polygon for a plane model">为平面模型构建凹包或凸包多边形</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/convex_hull_2d.jpg"><img alt="su_2" src="_images/convex_hull_2d.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="为平面模型构建凹包或凸包多边形" data-en="Construct a concave or convex hull polygon for a plane model">为平面模型构建凹包或凸包多边形</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Gabe O’Leary, Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何为平面支撑的一组点计算简单的二维凹包或凸包多边形。" data-en="In this tutorial we will learn how to calculate a simple 2D concave or convex hull polygon for a set of points supported by a plane.">本教程将介绍如何为平面支撑的一组点计算简单的二维凹包或凸包多边形。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="greedy_projection.html#greedy-triangulation"><span class="std std-ref" data-zh="无序点云的快速三角化" data-en="Fast triangulation of unordered point clouds">无序点云的快速三角化</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/greedy_triangulation.png"><img alt="su_3" src="_images/greedy_triangulation.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="无序点云的快速三角化" data-en="Fast triangulation of unordered point clouds">无序点云的快速三角化</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Zoltan-Csaba Marton</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程将介绍如何对带法线的点云运行贪婪三角化（greedy triangulation）算法，基于局部邻域的投影获得三角网格。" data-en="In this tutorial we will learn how to run a greedy triangulation algorithm on a PointCloud with normals to obtain a triangle mesh based on projections of the local neighborhood.">本教程将介绍如何对带法线的点云运行贪婪三角化（greedy triangulation）算法，基于局部邻域的投影获得三角网格。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="bspline_fitting.html#bspline-fitting"><span class="std std-ref" data-zh="将截断 B 样条拟合到无序点云" data-en="Fitting trimmed B-splines to unordered point clouds">将截断 B 样条拟合到无序点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/bspline_bunny.png"><img alt="su_4" src="_images/bspline_bunny.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="将截断 B 样条拟合到无序点云" data-en="Fitting trimmed B-splines to unordered point clouds">将截断 B 样条拟合到无序点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Thomas Mörwald</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程将介绍如何通过拟合截断 B 样条，从无序点云重建光滑曲面。" data-en="In this tutorial we will learn how to reconstruct a smooth surface from an unordered point-cloud by fitting trimmed B-splines.">本教程将介绍如何通过拟合截断 B 样条，从无序点云重建光滑曲面。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="visualization">
+<span id="visualization-tutorial"></span><h1><span data-zh="可视化" data-en="Visualization">可视化</span><a class="headerlink" href="#visualization" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="cloud_viewer.html#cloud-viewer"><span class="std std-ref" data-zh="CloudViewer（点云查看器）" data-en="The CloudViewer">CloudViewer（点云查看器）</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/cloud_viewer.jpg"><img alt="vi_1" src="_images/cloud_viewer.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="可视化点云" data-en="Visualizing Point Clouds">可视化点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Ethan Rublee</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.0</p>
+<p data-zh="本教程演示如何使用 PCL 可视化工具。" data-en="This tutorial demonstrates how to use the pcl visualization tools.">本教程演示如何使用 PCL 可视化工具。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="range_image_visualization.html#range-image-visualization"><span class="std std-ref" data-zh="如何可视化距离图像" data-en="How to visualize a range image">如何可视化距离图像</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/range_image_visualization.png"><img alt="vi_2" src="_images/range_image_visualization.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="可视化距离图像" data-en="Visualizing Range Images">可视化距离图像</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Bastian Steder</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程演示如何使用 PCL 可视化工具显示距离图像。" data-en="This tutorial demonstrates how to use the pcl visualization tools for range images.">本教程演示如何使用 PCL 可视化工具显示距离图像。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="pcl_visualizer.html#pcl-visualizer"><span class="std std-ref" data-zh="PCLVisualizer" data-en="PCLVisualizer">PCLVisualizer</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_visualizer_viewports.png"><img alt="vi_3" src="_images/pcl_visualizer_viewports.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCLVisualizer" data-en="PCLVisualizer">PCLVisualizer</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Geoffrey Biggs</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程演示如何使用 PCLVisualizer 类对点云及相关数据进行强大的可视化。" data-en="This tutorial demonstrates how to use the PCLVisualizer class for powerful visualisation of point clouds and related data.">本教程演示如何使用 PCLVisualizer 类对点云及相关数据进行强大的可视化。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="pcl_plotter.html#pcl-plotter"><span class="std std-ref" data-zh="PCLPlotter" data-en="PCLPlotter">PCLPlotter</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/pcl_plotter_comprational.png"><img alt="vi_4" src="_images/pcl_plotter_comprational.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCLPlotter" data-en="PCLPlotter">PCLPlotter</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Kripasindhu Sarkar</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.7</p>
+<p data-zh="本教程演示如何使用 PCLPlotter 类，对原始数据和显式函数绘制高质量的可视化图表、曲线与直方图。" data-en="This tutorial demonstrates how to use the PCLPlotter class for powerful visualisation of plots, charts and histograms of raw data and explicit functions.">本教程演示如何使用 PCLPlotter 类，对原始数据和显式函数绘制高质量的可视化图表、曲线与直方图。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="walkthrough.html#visualization"><span class="std std-ref" data-zh="可视化" data-en="Visualization">可视化</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/visualization_small.png"><img alt="vi_5" src="_images/visualization_small.png" style="height: 120px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="PCL 可视化概述" data-en="PCL Visualization overview">PCL 可视化概述</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.0</p>
+<p data-zh="本教程将概述 PCL 可视化工具的用法。" data-en="This tutorial will give an overview on the usage of the PCL visualization tools.">本教程将概述 PCL 可视化工具的用法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="qt_visualizer.html#qt-visualizer"><span class="std std-ref" data-zh="使用 CMake 在 Qt 中创建 PCL 可视化器" data-en="Create a PCL visualizer in Qt with cmake">使用 CMake 在 Qt 中创建 PCL 可视化器</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/qt.png"><img alt="vi_6" src="_images/qt.png" style="height: 128px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 CMake 在 Qt 中创建 PCL 可视化器" data-en="Create a PCL visualizer in Qt with cmake">使用 CMake 在 Qt 中创建 PCL 可视化器</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.5</p>
+<p data-zh="本教程展示如何在 Qt 应用程序中创建 PCL 可视化器。" data-en="This tutorial shows you how to create a PCL visualizer within a Qt application.">本教程展示如何在 Qt 应用程序中创建 PCL 可视化器。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="qt_colorize_cloud.html#qt-colorize-cloud"><span class="std std-ref" data-zh="在 Qt 中创建 PCL 可视化器以对点云着色" data-en="Create a PCL visualizer in Qt to colorize clouds">在 Qt 中创建 PCL 可视化器以对点云着色</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/qt.png"><img alt="vi_7" src="_images/qt.png" style="height: 128px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="在 Qt 中创建 PCL 可视化器以对点云着色" data-en="Create a PCL visualizer in Qt to colorize clouds">在 Qt 中创建 PCL 可视化器以对点云着色</strong></p>
+<blockquote>
+<div><p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Victor Lamoine</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.5</p>
+<p data-zh="本教程展示如何在 Qt 应用程序中对点云进行着色。" data-en="This tutorial shows you how to color point clouds within a Qt application.">本教程展示如何在 Qt 应用程序中对点云进行着色。</p>
+</div></blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="applications">
+<span id="applications-tutorial"></span><h1><span data-zh="应用" data-en="Applications">应用</span><a class="headerlink" href="#applications" title="链接到此标题"></a></h1>
+<blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="template_alignment.html#template-alignment"><span class="std std-ref" data-zh="将物体模板对齐到点云" data-en="Aligning object templates to a point cloud">将物体模板对齐到点云</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/template_alignment_1.jpg"><img alt="ap_1" src="_images/template_alignment_1.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="将物体模板对齐到点云" data-en="Aligning object templates to a point cloud">将物体模板对齐到点云</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Michael Dixon</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程给出一个示例，说明如何将前面教程中介绍的工具组合起来解决一个更高层次的问题——将先前采集的物体模型对齐到新采集的数据。" data-en="This tutorial gives an example of how some of the tools covered in the previous tutorials can be combined to solve a higher level problem — aligning a previously captured model of an object to some newly captured data.">本教程给出一个示例，说明如何将前面教程中介绍的工具组合起来解决一个更高层次的问题——将先前采集的物体模型对齐到新采集的数据。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="vfh_recognition.html#vfh-recognition"><span class="std std-ref" data-zh="使用 VFH 描述子的聚类识别与 6DOF 位姿估计" data-en="Cluster Recognition and 6DOF Pose Estimation using VFH descriptors">使用 VFH 描述子的聚类识别与 6DOF 位姿估计</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/vfh_recognition.jpg"><img alt="ap_2" src="_images/vfh_recognition.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 VFH 描述子的聚类识别与 6DOF 位姿估计" data-en="Cluster Recognition and 6DOF Pose Estimation using VFH descriptors">使用 VFH 描述子的聚类识别与 6DOF 位姿估计</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Radu B. Rusu</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 0.8</p>
+<p data-zh="本教程展示如何利用视点特征直方图（VFH）描述子，在几何形态方面识别相似的聚类。" data-en="In this tutorial we show how the Viewpoint Feature Histogram (VFH) descriptor can be used to recognize similar clusters in terms of their geometry.">本教程展示如何利用视点特征直方图（VFH）描述子，在几何形态方面识别相似的聚类。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="mobile_streaming.html#mobile-streaming"><span class="std std-ref" data-zh="将点云流式传输到移动设备并实时可视化" data-en="Point Cloud Streaming to Mobile Devices with Real-time Visualization">将点云流式传输到移动设备并实时可视化</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/mobile_streaming_1.jpg"><img alt="ap_3" src="_images/mobile_streaming_1.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="将点云流式传输到移动设备并实时可视化" data-en="Point Cloud Streaming to Mobile Devices with Real-time Visualization">将点云流式传输到移动设备并实时可视化</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Pat Marion</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt; PCL 1.3</p>
+<p data-zh="本教程介绍如何通过网络将点云数据从桌面服务器端发送到运行在移动设备上的客户端。" data-en="This tutorial describes how to send point cloud data over the network from a desktop server to a client running on a mobile device.">本教程介绍如何通过网络将点云数据从桌面服务器端发送到运行在移动设备上的客户端。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="ground_based_rgbd_people_detection.html#ground-based-rgbd-people-detection"><span class="std std-ref" data-zh="使用 RGB-D 数据检测地面平面上的人员" data-en="Detecting people on a ground plane with RGB-D data">使用 RGB-D 数据检测地面平面上的人员</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/Index_photo.jpg"><img alt="ap_5" src="_images/Index_photo.jpg" style="height: 120px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 RGB-D 数据检测地面平面上的人员" data-en="Detecting people on a ground plane with RGB-D data">使用 RGB-D 数据检测地面平面上的人员</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Matteo Munaro</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>&gt;= PCL 1.7</p>
+<p data-zh="本教程介绍一种利用 RGB-D 数据检测地面平面上人员的方法。" data-en="This tutorial presents a method for detecting people on a ground plane with RGB-D data.">本教程介绍一种利用 RGB-D 数据检测地面平面上人员的方法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="gpu">
+<span id="id6"></span><h1><span data-zh="GPU" data-en="GPU">GPU</span><a class="headerlink" href="#gpu" title="链接到此标题"></a></h1>
+<blockquote>
+<div><blockquote>
+<div><ul>
+<li><p><a class="reference internal" href="gpu_install.html#gpu-install"><span class="std std-ref" data-zh="配置您的 PC 以配合 Nvidia GPU 使用 PCL" data-en="Configuring your PC to use your Nvidia GPU with PCL">配置您的 PC 以配合 Nvidia GPU 使用 PCL</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/PCD_icon.png"><img alt="gp_1" src="_images/PCD_icon.png" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="GPU 安装" data-en="GPU Installation">GPU 安装</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Koen Buys</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>PCL git master</p>
+<p data-zh="本教程说明如何配置 PCL 以配合 Nvidia GPU 使用。" data-en="This tutorial explains how to configure PCL to use with a Nvidia GPU">本教程说明如何配置 PCL 以配合 Nvidia GPU 使用。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="using_kinfu_large_scale.html#using-kinfu-large-scale"><span class="std std-ref" data-zh="使用 Kinfu Large Scale 生成带纹理的网格" data-en="Using Kinfu Large Scale to generate a textured mesh">使用 Kinfu Large Scale 生成带纹理的网格</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/using_kinfu_large_scale.jpg"><img alt="ap_4" src="_images/using_kinfu_large_scale.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="使用 Kinfu Large Scale 生成带纹理的网格" data-en="Using Kinfu Large Scale to generate a textured mesh">使用 Kinfu Large Scale 生成带纹理的网格</strong></p>
+<p><span data-zh="作者：" data-en="Authors: ">作者：</span><em>Francisco Heredia</em> <span data-zh="与" data-en="and">与</span> <em>Raphael Favier</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>PCL git master</p>
+<p data-zh="本教程演示如何使用 KinFu Large Scale 从房间场景生成网格，并在后处理阶段应用纹理信息以获得更佳的视觉效果。" data-en="This tutorial demonstrates how to use KinFu Large Scale to produce a mesh from a room, and apply texture information in post-processing for a more appealing visual result.">本教程演示如何使用 KinFu Large Scale 从房间场景生成网格，并在后处理阶段应用纹理信息以获得更佳的视觉效果。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+<li><p><a class="reference internal" href="gpu_people.html#gpu-people"><span class="std std-ref" data-zh="使用点云库检测人体及其姿态" data-en="Detecting people and their poses using PointCloud Library">使用点云库检测人体及其姿态</span></a></p>
+<blockquote>
+<div><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_images/c2_100.jpg"><img alt="gp_2" src="_images/c2_100.jpg" style="height: 100px;" /></a></p></td>
+<td><p><span data-zh="标题：" data-en="Title: ">标题：</span><strong data-zh="人体检测" data-en="People Detection">人体检测</strong></p>
+<p><span data-zh="作者：" data-en="Author: ">作者：</span><em>Koen Buys</em></p>
+<p><span data-zh="兼容性：" data-en="Compatibility: ">兼容性：</span>PCL git master</p>
+<p data-zh="本教程介绍一种人体及其姿态检测的方法。" data-en="This tutorial presents a method for people and pose detection.">本教程介绍一种人体及其姿态检测的方法。</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <span data-zh="版权所有。" data-en="Copyright.">版权所有。</span></p>
+  </div>
+
+  <span data-zh="使用 " data-en="Built with ">使用 </span><a href="https://www.sphinx-doc.org/">Sphinx</a><span data-zh=" 构建，主题由 " data-en=" using a theme provided by "> 构建，主题由 </span>
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    <span data-zh=" 提供（" data-en=" provided by "> 提供（</span><a href="https://readthedocs.org">Read the Docs</a><span data-zh="）。" data-en=").">）。</span>
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+  <script>
+(function () {
+  var TITLES = {
+    zh: "简介 — Point Cloud Library 1.15.1-dev 文档",
+    en: "Introduction — Point Cloud Library 1.15.1-dev documentation"
+  };
+  var PLACEHOLDERS = { zh: "搜索文档", en: "Search docs" };
+  var ARIA = { zh: "搜索文档", en: "Search docs" };
+  var STORAGE_KEY = "pcl-docs-lang";
+
+  function apply(lang) {
+    var isZh = lang === "zh";
+    document.documentElement.lang = isZh ? "zh-CN" : "en";
+    document.title = TITLES[lang];
+    document.querySelectorAll("[data-zh][data-en]").forEach(function (el) {
+      el.textContent = isZh ? el.dataset.zh : el.dataset.en;
+    });
+    var q = document.querySelector("#rtd-search-form input[name='q']");
+    if (q) {
+      q.placeholder = PLACEHOLDERS[lang];
+      q.setAttribute("aria-label", ARIA[lang]);
+    }
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      var active = b.dataset.lang === lang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var box = document.createElement("div");
+    box.className = "lang-switch";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "语言切换 / Language");
+    box.innerHTML = '<button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button>';
+    document.body.appendChild(box);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (b) apply(b.dataset.lang);
+    });
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    apply(saved === "en" ? "en" : "zh");
+  });
+})();
+  </script>
+
+</body>
+</html>

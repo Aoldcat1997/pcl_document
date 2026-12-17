@@ -1,0 +1,21 @@
+# cylinder_segmentation.html 中文翻译
+__title__	圆柱模型分割 — Point Cloud Library 1.15.1-dev 文档
+Cylinder model segmentation	圆柱模型分割
+This tutorial exemplifies how to run a Sample Consensus segmentation for cylindrical models. To make the example a bit more practical, the following operations are applied to the input dataset (in order):	本教程演示如何对圆柱模型运行采样一致性分割。为了使示例更实用一些，对输入数据集按顺序执行以下操作：
+data points further away than 1.5 meters are filtered	过滤掉距离超过 1.5 米的数据点
+surface normals at each point are estimated	估计每个点的表面法线
+a plane model (describing the table in our demo dataset) is segmented and saved to disk	分割出一个平面模型（描述我们演示数据集中的桌面），并将其保存到磁盘
+a cylindrical model (describing the mug in our demo dataset) is segmented and saved to disk	分割出一个圆柱模型（描述我们演示数据集中的杯子），并将其保存到磁盘
+Note	注意
+The cylindrical model is not perfect due to the presence of noise in the data.	由于数据中存在噪声，圆柱模型并不完美。
+The code	代码
+First, download the dataset table_scene_mug_stereo_textured.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_mug_stereo_textured.pcd">table_scene_mug_stereo_textured.pcd</a> 并将其保存到磁盘上的某个位置。
+Then, create a file, let’s say, cylinder_segmentation.cpp in your favorite editor, and place the following inside it:	然后，在你喜欢的编辑器中创建一个文件，比如命名为 <code class="docutils literal notranslate"><span class="pre">cylinder_segmentation.cpp</span></code>，并在其中放入以下内容：
+The explanation	代码解析
+The only relevant lines are the lines below, as the other operations are already described in the other tutorials.	只有下面这些代码行是相关的，因为其他操作已在其他教程中介绍过。
+As seen, we’re using a RANSAC robust estimator to obtain the cylinder coefficients, and we’re imposing a distance threshold from each inlier point to the model no greater than 5cm. In addition, we set the surface normals influence to a weight of 0.1, and we limit the radius of the cylindrical model to be smaller than 10cm.	如你所见，我们使用 RANSAC 稳健估计器来获得圆柱系数，并限定每个内点到模型的距离阈值不超过 5cm。此外，我们将表面法线的影响权重设置为 0.1，并限制圆柱模型的半径小于 10cm。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

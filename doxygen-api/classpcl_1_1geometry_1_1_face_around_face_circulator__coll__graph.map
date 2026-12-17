@@ -1,0 +1,7 @@
+<map id="pcl::geometry::FaceAroundFaceCirculator&lt; MeshT &gt;" name="pcl::geometry::FaceAroundFaceCirculator&lt; MeshT &gt;">
+<area shape="rect" id="Node000001" title="Circulates clockwise around a face and returns an index to the face of the outer half&#45;edge (the targe..." alt="" coords="401,67,596,107"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,305,89"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="319,64,401,73,401,79,319,69"/>
+<area shape="rect" id="Node000003" href="$class_mesh.html" title=" " alt="" coords="127,113,184,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,119,401,96,402,101,199,124"/>
+</map>

@@ -1,0 +1,15 @@
+# classpcl_1_1_s_h_o_t_color_estimation_o_m_p.html 中文翻译（页面专属条目）
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+Default virtual destructor.	默认虚析构函数。
+Provide a pointer to the input dataset that contains the local reference frames of the XYZ dataset.	设置指向包含 XYZ 数据集局部参考系的输入数据集的指针。
+Get a pointer to the local reference frames.	获取指向局部参考系的指针。
+Search for k-nearest neighbors using the spatial locator from setSearchmethod, and the given surface from setSearchSurface.	使用 <em>setSearchmethod</em> 给出的空间定位器和 <em>setSearchSurface</em> 给出的曲面进行 k 近邻搜索。
+The number of threads the scheduler should use.	调度器应使用的线程数。
+The actual search parameter (from either search_radius_ or k_).	实际搜索参数（来自 <em>search_radius_</em> 或 <em>k_</em>）。
+If no surface is given, we use the input PointCloud as the surface.	若未给出曲面，则使用输入的 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 作为曲面。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+A boost shared pointer to the local reference frames.	指向局部参考系的 boost 共享指针。
+The user has never set the frames.	用户从未设置参考系。
+Check if frames_ has been correctly initialized and compute it if needed.	检查 frames_ 是否正确初始化，必要时进行计算。
+If you use this code in any academic work, please cite:	若在任何学术工作中使用本代码，请引用：
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

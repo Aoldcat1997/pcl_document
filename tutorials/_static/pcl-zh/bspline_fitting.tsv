@@ -1,0 +1,76 @@
+# bspline_fitting.html 中文翻译
+__title__	将裁剪 B 样条拟合到无序点云 — Point Cloud Library 1.15.1-dev 文档
+Fitting trimmed B-splines to unordered point clouds	将裁剪 B 样条拟合到无序点云
+This tutorial explains how to run a B-spline fitting algorithm on a point-cloud, to obtain a smooth, parametric surface representation. The algorithm consists of the following steps:	本教程介绍如何在点云上运行 B 样条拟合算法，以获得光滑的参数化曲面表示。该算法包含以下步骤：
+Initialization of the B-spline surface by using the Principal Component Analysis (PCA). This assumes that the point-cloud has two main orientations, i.e. that it is roughly planar.	使用主成分分析（PCA）初始化 B 样条曲面。这假设点云有两个主要朝向，即它大致是平面的。
+Refinement and fitting of the B-spline surface.	B 样条曲面的细化与拟合。
+Circular initialization of the B-spline curve. Here we assume that the point-cloud is compact, i.e. no separated clusters.	B 样条曲线的圆形初始化。这里我们假设点云是紧凑的，即没有分离的聚类。
+Fitting of the B-spline curve.	B 样条曲线的拟合。
+Triangulation of the trimmed B-spline surface.	裁剪 B 样条曲面的三角化。
+In this video, the algorithm is applied to the frontal scan of the stanford bunny (204800 points):	在这个视频中，该算法被应用于斯坦福兔子的正面扫描（204800 个点）：
+Theoretical background	理论背景
+Theoretical information on the algorithm can be found in this report and in my PhD thesis.	有关该算法的理论信息可以在<a class="reference external" href="http://pointclouds.org/blog/trcs/moerwald/index.php">这份报告</a>以及我的<a class="reference external" href="http://users.acin.tuwien.ac.at/tmoerwald/?site=3">博士论文</a>中找到。
+PCL installation settings	PCL 安装设置
+Please note that the modules for NURBS and B-splines are not enabled by default. Make sure you enable “BUILD_surface_on_nurbs” in your ccmake configuration, by setting it to ON.	请注意，NURBS 和 B 样条模块默认未启用。请确保在 ccmake 配置中将“BUILD_surface_on_nurbs”设置为 ON。
+If your license permits, also enable “USE_UMFPACK” for sparse linear solving. This requires SuiteSparse (libsuitesparse-dev in Ubuntu) which is faster, allows more degrees of freedom (i.e. control points) and more data points.	如果许可证允许，还可以启用“USE_UMFPACK”用于稀疏线性求解。这需要 SuiteSparse（Ubuntu 中的 libsuitesparse-dev），它速度更快，允许更多的自由度（即控制点）和更多的数据点。
+The program created during this tutorial is available in pcl/examples/surface/example_nurbs_fitting_surface.cpp and is built when “BUILD_examples” is set to ON. This will create the binary called pcl_example_nurbs_fitting_surface in your bin folder.	本教程中创建的程序位于 <em>pcl/examples/surface/example_nurbs_fitting_surface.cpp</em>，当“BUILD_examples”设置为 ON 时会被构建。这将在你的 <em>bin</em> 文件夹中生成名为 <em>pcl_example_nurbs_fitting_surface</em> 的二进制文件。
+The code	代码
+The cpp file used in this tutorial can be found in pcl/doc/tutorials/content/sources/bspline_fitting/bspline_fitting.cpp. You can find the input file at pcl/test/bunny.pcd.	本教程使用的 cpp 文件位于 <em>pcl/doc/tutorials/content/sources/bspline_fitting/bspline_fitting.cpp</em>。输入文件位于 <em>pcl/test/bunny.pcd</em>。
+The explanation	代码解析
+Now, let’s break down the code piece by piece. Lets start with the choice of the parameters for B-spline surface fitting:	现在，我们逐段分析代码。首先来看 B 样条曲面拟合的参数选择：
+order is the polynomial order of the B-spline surface.	<em>order</em> 是 B 样条曲面的多项式阶数。
+refinement is the number of refinement iterations, where for each iteration control-points are inserted, approximately doubling the control points in each parametric direction of the B-spline surface.	<em>refinement</em> 是细化迭代次数，每次迭代都会插入控制点，使 B 样条曲面每个参数方向上的控制点数量大约翻倍。
+iterations is the number of iterations that are performed after refinement is completed.	<em>iterations</em> 是细化完成后所执行的迭代次数。
+mesh_resolution the number of vertices in each parametric direction, used for triangulation of the B-spline surface.	<em>mesh_resolution</em> 是每个参数方向上的顶点数，用于 B 样条曲面的三角化。
+Fitting:	拟合：
+interior_smoothness is the smoothness of the surface interior.	<em>interior_smoothness</em> 是曲面内部的平滑度。
+interior_weight is the weight for optimization for the surface interior.	<em>interior_weight</em> 是曲面内部优化的权重。
+boundary_smoothness is the smoothness of the surface boundary.	<em>boundary_smoothness</em> 是曲面边界的平滑度。
+boundary_weight is the weight for optimization for the surface boundary.	<em>boundary_weight</em> 是曲面边界优化的权重。
+Note, that the boundary in this case is not the trimming curve used later on. The boundary can be used when a point-set exists that defines the boundary. Those points can be declared in pcl::on_nurbs::NurbsDataSurface::boundary. In that case, when the boundary_weight is greater than 0.0, the algorithm tries to align the domain boundaries to these points. In our example we are trimming the surface anyway, so there is no need for aligning the boundary.	注意，这里的边界并不是稍后使用的裁剪曲线。当存在定义边界的点集时，可以使用边界。这些点可以在 <em>pcl::on_nurbs::NurbsDataSurface::boundary</em> 中声明。在这种情况下，当 <em>boundary_weight</em> 大于 0.0 时，算法会尝试将区域边界对齐到这些点。在我们的示例中，我们无论如何都会裁剪曲面，因此不需要对齐边界。
+Initialization of the B-spline surface	B 样条曲面的初始化
+The command initNurbsPCABoundingBox uses PCA to create a coordinate systems, where the principal eigenvectors point into the direction of the maximum, middle and minimum extension of the point-cloud. The center of the coordinate system is located at the mean of the points. To estimate the extension of the B-spline surface domain, a bounding box is computed in the plane formed by the maximum and middle eigenvectors. That bounding box is used to initialize the B-spline surface with its minimum number of control points, according to the polynomial degree chosen.	<em>initNurbsPCABoundingBox</em> 命令使用 PCA 创建一个坐标系，其中主特征向量分别指向点云最大、中等和最小延伸方向。坐标系的原点位于点的均值处。为了估计 B 样条曲面区域的延伸范围，在由最大和中等特征向量构成的平面中计算一个包围盒。根据所选择的多项式阶数，该包围盒用于以最少控制点数初始化 B 样条曲面。
+The surface fitting class pcl::on_nurbs::FittingSurface is initialized with the point data and the initial B-spline.	曲面拟合类 <em>pcl::on_nurbs::FittingSurface</em> 使用点数据和初始 B 样条进行初始化。
+The on_nurbs::Triangulation class allows easy conversion between the ON_NurbsSurface and the PolygonMesh class, for visualization of the B-spline surfaces. Note that NURBS are a generalization of B-splines, and are therefore a valid container for B-splines, with all control-point weights = 1.	<em>on_nurbs::Triangulation</em> 类可以方便地在 <em>ON_NurbsSurface</em> 和 <em>PolygonMesh</em> 类之间进行转换，以便可视化 B 样条曲面。请注意，NURBS 是 B 样条的推广，因此是 B 样条的有效容器，其中所有控制点权重 = 1。
+Refinement and fitting of the B-spline surface	B 样条曲面的细化与拟合
+At this point of the code we have a B-spline surface with minimal number of control points. Typically they are not enough to represent finer details of the underlying geometry of the point-cloud. However, if we increase the control-points to our desired level of detail and subsequently fit the refined B-spline, we run into problems. For robust fitting B-spline surfaces the rule is: “The higher the degree of freedom of the B-spline surface, the closer we have to be to the points to be approximated”.	在代码的这一部分，我们拥有一个具有最少控制点数的 B 样条曲面。通常它们不足以表示点云底层几何形状的更精细细节。然而，如果我们将控制点增加到所需的细节水平，然后拟合细化后的 B 样条，就会遇到问题。对于稳健拟合 B 样条曲面，其规则是：“B 样条曲面的自由度越高，我们就必须越接近要逼近的点”。
+This is the reason why we iteratively increase the degree of freedom by refinement in both directions (line 85-86), and fit the B-spline surface to the point-cloud, getting closer to the final solution.	这就是为什么我们在两个方向上迭代地通过细化增加自由度（第 85-86 行），并将 B 样条曲面拟合到点云，从而逐渐接近最终解的原因。
+After we reached the final level of refinement, the surface is further fitted to the point-cloud for a pleasing end result.	达到最终细化级别后，曲面会进一步拟合到点云，以获得令人满意的最终结果。
+Initialization of the B-spline curve	B 样条曲线的初始化
+Now that we have the surface fitted to the point-cloud, we want to cut off the overlapping regions of the surface. To achieve this we project the point-cloud into the parametric domain using the closest points to the B-spline surface. In this domain of R^2 we perform the weighted B-spline curve fitting, that creates a closed trimming curve that approximately contains all the points.	现在我们已获得拟合到点云的曲面，接下来我们想要裁掉曲面的重叠区域。为此，我们使用 B 样条曲面上最近的点将点云投影到参数域中。在这个 R^2 域中，我们执行加权 B 样条曲线拟合，创建一条大致包含所有点的闭合裁剪曲线。
+The topic of curve fitting goes a bit deeper into the thematics of B-splines. Here we assume that you are familiar with the concept of B-splines, knot vectors, control-points, and so forth. Please consider the curve being split into supporting regions which is bound by consecutive knots. Also note that points that are inside and outside the curve are distinguished.	曲线拟合这一主题更深入地涉及 B 样条的理论。这里我们假设你熟悉 B 样条、节点向量、控制点等概念。请考虑将曲线划分为由连续节点界定的支撑区域。另请注意，曲线内部和外部的点是区分开来的。
+addCPsAccuracy the distance of the supporting region of the curve to the closest data points has to be below this value, otherwise a control point is inserted.	<em>addCPsAccuracy</em> 曲线支撑区域到最近数据点的距离必须低于该值，否则就会插入一个控制点。
+addCPsIteration inner iterations without inserting control points.	<em>addCPsIteration</em> 不插入控制点的内部迭代次数。
+maxCPs the maximum total number of control-points.	<em>maxCPs</em> 控制点的最大总数。
+accuracy the average fitting accuracy of the curve, w.r.t. the supporting regions.	<em>accuracy</em> 曲线相对于支撑区域的平均拟合精度。
+iterations maximum number of iterations performed.	<em>iterations</em> 执行的最大迭代次数。
+closest_point_resolution number of control points that must lie within each supporting region. (0 turns this constraint off)	<em>closest_point_resolution</em> 每个支撑区域内必须包含的控制点数量。（0 表示关闭此约束）
+closest_point_weight weight for fitting the curve to its closest points.	<em>closest_point_weight</em> 将曲线拟合到其最近点的权重。
+closest_point_sigma2 threshold for closest points (disregard points that are further away from the curve).	<em>closest_point_sigma2</em> 最近点的阈值（忽略距离曲线更远的点）。
+interior_sigma2 threshold for interior points (disregard points that are further away from and lie within the curve).	<em>interior_sigma2</em> 内部点的阈值（忽略距离更远且位于曲线内部的点）。
+smooth_concavity value that leads to inward bending of the curve (0 = no bending; <0 inward bending; >0 outward bending).	<em>smooth_concavity</em> 使曲线向内弯曲的值（0 = 不弯曲；&lt;0 向内弯曲；&gt;0 向外弯曲）。
+smoothness weight of smoothness term.	<em>smoothness</em> 平滑项的权重。
+The curve is initialized using a minimum number of control points to represent a circle, with the center located at the mean of the point-cloud and the radius of the maximum distance of a point to the center. Please note that interior weighting is enabled for all points with the command curve_data.interior_weight_function.push_back (true).	曲线使用表示圆所需的最少控制点数进行初始化，其中心位于点云的均值处，半径为点到中心的最大距离。请注意，通过命令 <em>curve_data.interior_weight_function.push_back (true)</em> 为所有点启用了内部加权。
+Fitting of the B-spline curve	B 样条曲线的拟合
+Similar to the surface fitting approach, the curve is iteratively fitted and refined, as shown in the video. Note how the curve tends to bend inwards at regions where it is not supported by any points.	与曲面拟合方法类似，曲线会进行迭代拟合和细化，如视频所示。请注意，在没有点支撑的区域，曲线会倾向于向内弯曲。
+Triangulation of the trimmed B-spline surface	裁剪 B 样条曲面的三角化
+After the curve fitting terminated, our geometric representation consists of a B-spline surface and a closed B-spline curved, defined within the parametric domain of the B-spline surface. This is called trimmed B-spline surface. In line 140 we can use the trimmed B-spline to create a triangular mesh. The triangulation algorithm first triangulates the whole domain and afterwards removes triangles that lie outside of the trimming curve. Vertices of triangles that intersect the trimming curve are clamped to the curve.	曲线拟合终止后，我们的几何表示由一个 B 样条曲面和一条闭合 B 样条曲线组成，该曲线定义在 B 样条曲面的参数域内。这被称为裁剪 B 样条曲面。在第 140 行，我们可以使用裁剪 B 样条来创建三角网格。三角化算法首先对整个区域进行三角化，然后移除位于裁剪曲线外部的三角形。与裁剪曲线相交的三角形的顶点会被钳制到曲线上。
+When running this example and switch to wire-frame mode (w), you will notice that the triangles are ordered in a rectangular way, which is a result of the rectangular domain of the surface.	运行此示例并切换到线框模式（w）时，你会注意到三角形按矩形方式排列，这是曲面矩形区域的结果。
+Some hints	一些提示
+Please bear in mind that the robustness of this algorithm heavily depends on the underlying data. The parameters for B-spline fitting are designed to model the characteristics of this data.	请记住，该算法的稳健性在很大程度上取决于底层数据。B 样条拟合的参数是为了对这种数据的特性进行建模而设计的。
+If you have holes or steps in your data, you might want to work with lower refinement levels and lower accuracy to prevent the B-spline from folding and twisting. Moderately increasing of the smoothness might also work.	如果你的数据中存在孔洞或台阶，你可能需要使用较低的细化级别和较低的精度，以防止 B 样条折叠和扭曲。适度增加平滑度也可能有效。
+Try to introduce as much pre-conditioning and constraints to the parameters. E.g. if you know, that the trimming curve is rather simple, then limit the number of maximum control points.	尝试为参数引入尽可能多的预处理和约束。例如，如果你知道裁剪曲线相当简单，则可以限制最大控制点数量。
+Start simple! Before giving up on gaining control over twisting and bending B-splines, I highly recommend to start your fitting trials with a small number of control points (low refinement), low accuracy but also low smoothness (B-splines have implicit smoothing property).	从简单开始！在放弃控制 B 样条的扭曲和弯曲之前，我强烈建议从较少的控制点数（低细化）、低精度以及低平滑度（B 样条具有隐式平滑特性）开始拟合试验。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+$ ./bspline_fitting ${PCL_ROOT}/test/bunny.pcd	<code>$ ./bspline_fitting ${PCL_ROOT}/test/bunny.pcd</code>
+Saving and viewing the result	保存并查看结果
+Saving as OpenNURBS (3dm) file	保存为 OpenNURBS（3dm）文件
+You can save the B-spline surface by using the commands provided by OpenNurbs:	你可以使用 OpenNurbs 提供的命令保存 B 样条曲面：
+The files generated can be viewed with the pcl/examples/surface/example_nurbs_viewer_surface.cpp.	生成的文件可以使用 pcl/examples/surface/example_nurbs_viewer_surface.cpp 查看。
+Saving as triangle mesh into a vtk file	将三角网格保存为 vtk 文件
+You can save the triangle mesh for example by saving into a VTK file by:	例如，你可以通过以下方式将三角网格保存为 VTK 文件：
+#include <pcl/io/vtk_io.h> … pcl::io::saveVTKFile (“mesh.vtk”, mesh);	<code>#include <pcl/io/vtk_io.h> … pcl::io::saveVTKFile (“mesh.vtk”, mesh);</code>
+PCL also provides vtk conversion into other formats (PLY, OBJ).	PCL 还支持将 vtk 转换为其他格式（PLY、OBJ）。
+© Copyright .	© 版权所有。

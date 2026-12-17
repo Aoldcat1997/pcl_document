@@ -1,0 +1,8 @@
+# single_compile_unit.html 中文翻译
+__title__	单一编译单元 — Point Cloud Library 1.15.1-dev 文档
+Single compilation units	单一编译单元
+Even before reading [1], we noticed a great speed up in compile time for all PCL libraries if instead of compiling N object files and linking them together, we compile only one, and include all the sources of the N files in this main source. If you peek at an older version of PCL, you might notice things along the lines of:	即使在阅读 <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 之前，我们就注意到，如果不编译 N 个目标文件并将它们链接在一起，而是只编译一个目标文件并把 N 个文件的所有源文件都包含进这个主源文件中，那么所有 PCL 库的编译时间都会大大加快。如果你查看旧版本的 PCL，可能会注意到类似如下内容：
+and in CMakeLists.txt:	以及在 CMakeLists.txt 中：
+For more information on how/why this works, see [1].	有关其工作原理/原因的更多信息，请参见 <a class="footnote-reference brackets" href="#id3" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>。
+http://gamesfromwithin.com/physical-structure-and-c-part-2-build-times	<a class="reference external" href="http://gamesfromwithin.com/physical-structure-and-c-part-2-build-times">http://gamesfromwithin.com/physical-structure-and-c-part-2-build-times</a>
+© Copyright .	© 版权所有。

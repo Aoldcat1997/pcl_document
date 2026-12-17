@@ -1,0 +1,14 @@
+# classpcl_1_1_plane_refinement_comparator.html 中文翻译（页面专属条目）
+Set the input cloud for the comparator.	设置比较器的输入点云。
+Provide a pointer to the input normals.	设置输入法线指针。
+Get the input normals.	获取输入法线。
+Provide a pointer to a vector of the d-coefficient of the planes' hessian normal form.	设置指向平面 Hessian 标准型 d 系数向量的指针。
+Get a pointer to the vector of the d-coefficient of the planes' hessian normal form.	获取指向平面 Hessian 标准型 d 系数向量的指针。
+Set the tolerance in radians for difference in normal direction between neighboring points, to be considered part of the same plane.	设置判定相邻点属于同一平面的法线方向差容差（单位：弧度）。
+Get the angular threshold in radians for difference in normal direction between neighboring points, to be considered part of the same plane.	获取判定相邻点属于同一平面的法线方向差角度阈值（单位：弧度）。
+Set the tolerance in meters for difference in perpendicular distance (d component of plane equation) to the plane between neighboring points, to be considered part of the same plane.	设置判定相邻点属于同一平面的、到该平面垂直距离（平面方程的 d 分量）差的容差（单位：米）。
+Get the distance threshold in meters (d component of plane equation) between neighboring points, to be considered part of the same plane.	获取判定相邻点属于同一平面的距离阈值（单位：米，即平面方程的 d 分量）。
+Empty constructor for comparator.	比较器的空构造函数。
+Empty destructor for comparator.	比较器的空析构函数。
+Get the input cloud this comparator operates on.	获取该比较器所作用的输入点云。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

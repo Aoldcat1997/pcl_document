@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Removing outliers using a StatisticalOutlierRemoval filter &mdash; Point Cloud Library 1.15.1-dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=494f4e94"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Point Cloud Library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">Removing outliers using a StatisticalOutlierRemoval filter</a></li>
+<li><a class="reference internal" href="#background">Background</a></li>
+<li><a class="reference internal" href="#the-code">The code</a></li>
+<li><a class="reference internal" href="#the-explanation">The explanation</a></li>
+<li><a class="reference internal" href="#compiling-and-running-the-program">Compiling and running the program</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Point Cloud Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Removing outliers using a StatisticalOutlierRemoval filter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="removing-outliers-using-a-statisticaloutlierremoval-filter">
+<span id="statistical-outlier-removal"></span><h1>Removing outliers using a StatisticalOutlierRemoval filter<a class="headerlink" href="#removing-outliers-using-a-statisticaloutlierremoval-filter" title="Link to this heading"></a></h1>
+<p>In this tutorial we will learn how to remove noisy measurements, e.g. outliers,
+from a point cloud dataset using statistical analysis techniques.</p>
+<iframe title="Removing outliers using a StatisticalOutlierRemoval filter" width="480" height="390" src="https://www.youtube.com/embed/RjQPp2_GRnI?rel=0" frameborder="0" allowfullscreen></iframe></section>
+<section id="background">
+<h1>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h1>
+<p>Laser scans typically generate point cloud datasets of varying point densities.
+Additionally, measurement errors lead to sparse outliers which corrupt the
+results even more.  This complicates the estimation of local point cloud
+characteristics such as surface normals or curvature changes, leading to
+erroneous values, which in turn might cause point cloud registration failures.
+Some of these irregularities can be solved by performing a statistical analysis
+on each point’s neighborhood, and trimming those which do not meet a certain
+criterion.  Our sparse outlier removal is based on the computation of the
+distribution of point to neighbors distances in the input dataset. For each
+point, we compute the mean distance from it to all its neighbors. By assuming
+that the resulted distribution is Gaussian with a mean and a standard
+deviation, all points whose mean distances are outside an interval defined by
+the global distances mean and standard deviation can be considered as outliers
+and trimmed from the dataset.</p>
+<p>The following picture shows the effects of the sparse outlier analysis and
+removal: the original dataset is shown on the left, while the resultant one on
+the right. The graphic shows the mean k-nearest neighbor distances in a point
+neighborhood before and after filtering.</p>
+<img alt="_images/statistical_removal_2.jpg" src="_images/statistical_removal_2.jpg" />
+</section>
+<section id="the-code">
+<h1>The code<a class="headerlink" href="#the-code" title="Link to this heading"></a></h1>
+<p>First, download the dataset <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_lms400.pcd">table_scene_lms400.pcd</a>
+and save it somewhere to disk.</p>
+<p>Then, create a file, let’s say, <code class="docutils literal notranslate"><span class="pre">statistical_removal.cpp</span></code> in your favorite
+editor, and place the following inside it:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="linenos"> 2</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pcl/io/pcd_io.h&gt;</span>
+<span class="linenos"> 3</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pcl/point_types.h&gt;</span>
+<span class="linenos"> 4</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pcl/filters/statistical_outlier_removal.h&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="kt">int</span>
+<span class="linenos"> 7</span><span class="nf">main</span><span class="w"> </span><span class="p">()</span>
+<span class="linenos"> 8</span><span class="p">{</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;::</span><span class="n">Ptr</span><span class="w"> </span><span class="n">cloud</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">pcl</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="linenos">10</span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;::</span><span class="n">Ptr</span><span class="w"> </span><span class="n">cloud_filtered</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">pcl</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="w">  </span><span class="c1">// Fill in the cloud data</span>
+<span class="linenos">13</span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PCDReader</span><span class="w"> </span><span class="n">reader</span><span class="p">;</span>
+<span class="linenos">14</span><span class="w">  </span><span class="c1">// Replace the path below with the path where you saved your file</span>
+<span class="linenos">15</span><span class="w">  </span><span class="n">reader</span><span class="p">.</span><span class="n">read</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud</span><span class="p">);</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Cloud before filtering: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">18</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">cloud</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="w">  </span><span class="c1">// Create the filtering object</span>
+<span class="linenos">21</span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">StatisticalOutlierRemoval</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sor</span><span class="p">;</span>
+<span class="linenos">22</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setInputCloud</span><span class="w"> </span><span class="p">(</span><span class="n">cloud</span><span class="p">);</span>
+<span class="linenos">23</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setMeanK</span><span class="w"> </span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="linenos">24</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setStddevMulThresh</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>
+<span class="linenos">25</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">);</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Cloud after filtering: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">28</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">cloud_filtered</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PCDWriter</span><span class="w"> </span><span class="n">writer</span><span class="p">;</span>
+<span class="linenos">31</span><span class="w">  </span><span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400_inliers.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setNegative</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="linenos">34</span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">);</span>
+<span class="linenos">35</span><span class="w">  </span><span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400_outliers.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="linenos">38</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="the-explanation">
+<h1>The explanation<a class="headerlink" href="#the-explanation" title="Link to this heading"></a></h1>
+<p>Now, let’s break down the code piece by piece.</p>
+<p>The following lines of code will read the point cloud data from disk.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">// Fill in the cloud data</span>
+<span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PCDReader</span><span class="w"> </span><span class="n">reader</span><span class="p">;</span>
+<span class="w">  </span><span class="c1">// Replace the path below with the path where you saved your file</span>
+<span class="w">  </span><span class="n">reader</span><span class="p">.</span><span class="n">read</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Then, a <em>pcl::StatisticalOutlierRemoval</em> filter is created. The number of
+neighbors to analyze for each point is set to 50, and the standard deviation
+multiplier to 1. What this means is that all points who have a distance larger
+than 1 standard deviation of the mean distance to the query point will be
+marked as outliers and removed. The output is computed and stored in
+<em>cloud_filtered</em>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">// Create the filtering object</span>
+<span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">StatisticalOutlierRemoval</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sor</span><span class="p">;</span>
+<span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setInputCloud</span><span class="w"> </span><span class="p">(</span><span class="n">cloud</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setMeanK</span><span class="w"> </span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setStddevMulThresh</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The remaining data (inliers) is written to disk for later inspection.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="n">pcl</span><span class="o">::</span><span class="n">PCDWriter</span><span class="w"> </span><span class="n">writer</span><span class="p">;</span>
+<span class="w">  </span><span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400_inliers.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Then, the filter is called with the same parameters, but with the output
+negated, to obtain the outliers (e.g., the points that were filtered).</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">setNegative</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sor</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>And the data is written back to disk.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="o">&lt;</span><span class="n">pcl</span><span class="o">::</span><span class="n">PointXYZ</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;table_scene_lms400_outliers.pcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cloud_filtered</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="compiling-and-running-the-program">
+<h1>Compiling and running the program<a class="headerlink" href="#compiling-and-running-the-program" title="Link to this heading"></a></h1>
+<p>Add the following lines to your CMakeLists.txt file:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.5</span><span class="w"> </span><span class="s">FATAL_ERROR</span><span class="p">)</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="nb">project</span><span class="p">(</span><span class="s">statistical_removal</span><span class="p">)</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="nb">find_package</span><span class="p">(</span><span class="s">PCL</span><span class="w"> </span><span class="s">1.2</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="linenos">6</span>
+<span class="linenos">7</span><span class="nb">add_executable</span><span class="w"> </span><span class="p">(</span><span class="s">statistical_removal</span><span class="w"> </span><span class="s">statistical_removal.cpp</span><span class="p">)</span>
+<span class="linenos">8</span><span class="nb">target_link_libraries</span><span class="w"> </span><span class="p">(</span><span class="s">statistical_removal</span><span class="w"> </span><span class="o">${</span><span class="nv">PCL_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>After you have made the executable, you can run it. Simply do:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ./statistical_removal
+</pre></div>
+</div>
+<p>You will see something similar to:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Cloud</span> <span class="n">before</span> <span class="n">filtering</span><span class="p">:</span>
+<span class="n">header</span><span class="p">:</span>
+<span class="n">seq</span><span class="p">:</span> <span class="mi">0</span>
+<span class="n">stamp</span><span class="p">:</span> <span class="mf">0.000000000</span>
+<span class="n">frame_id</span><span class="p">:</span>
+<span class="n">points</span><span class="p">[]:</span> <span class="mi">460400</span>
+<span class="n">width</span><span class="p">:</span> <span class="mi">460400</span>
+<span class="n">height</span><span class="p">:</span> <span class="mi">1</span>
+<span class="n">is_dense</span><span class="p">:</span> <span class="mi">0</span>
+
+<span class="n">Cloud</span> <span class="n">after</span> <span class="n">filtering</span><span class="p">:</span>
+<span class="n">header</span><span class="p">:</span>
+<span class="n">seq</span><span class="p">:</span> <span class="mi">0</span>
+<span class="n">stamp</span><span class="p">:</span> <span class="mf">0.000000000</span>
+<span class="n">frame_id</span><span class="p">:</span>
+<span class="n">points</span><span class="p">[]:</span> <span class="mi">429398</span>
+<span class="n">width</span><span class="p">:</span> <span class="mi">429398</span>
+<span class="n">height</span><span class="p">:</span> <span class="mi">1</span>
+<span class="n">is_dense</span><span class="p">:</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<script>window.PCL_ZH_PAGE = "statistical_outlier.html";</script>
+<script src="_static/pcl-zh-overlay.js"></script>
+</body>
+</html>

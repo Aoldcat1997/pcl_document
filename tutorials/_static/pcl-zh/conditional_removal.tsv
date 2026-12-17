@@ -1,0 +1,16 @@
+# conditional_removal.html 中文翻译
+__title__	使用 ConditionalRemoval 滤波器去除离群点 — Point Cloud Library 1.15.1-dev 文档
+Removing outliers using a ConditionalRemoval filter	使用 ConditionalRemoval 滤波器去除离群点
+This document demonstrates how to use the ConditionalRemoval filter to remove points from a PointCloud that do not satisfy a specific or multiple conditions.	本文档演示如何使用 ConditionalRemoval 滤波器从 PointCloud 中移除不满足单个或多个条件的点。
+The code	代码
+First, create a file, let’s say, conditional_removal.cpp in you favorite editor, and place the following inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 conditional_removal.cpp，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+In the following Lines, we define the PointCloud structures, fill in the input cloud, and display it’s content to screen.	在接下来的代码行中，我们定义了 PointCloud 结构，填入输入点云，并将其内容显示到屏幕上。
+Then, we create the condition which a given point must satisfy so that it remains in our PointCloud. To do this we must add two comparisons to the condition, greater than 0.0, and less than 0.8. This condition is then used to build the filter.	然后，我们创建条件，给定的点必须满足该条件才能保留在我们的 PointCloud 中。为此，我们必须向条件中添加两个比较：大于 0.0 和小于 0.8。随后使用该条件来构建滤波器。
+This last bit of code just applies the filter to our original PointCloud, and removes all of the points that do not satisfy the conditions we specified. Then it outputs all of the points remaining in the PointCloud.	最后这部分代码只是将滤波器应用于原始 PointCloud，并移除所有不满足我们指定条件的点。然后输出 PointCloud 中剩余的所有点。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

@@ -1,0 +1,9 @@
+# classpcl_1_1_feature.html 中文翻译（页面专属条目）
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+Search for k-nearest neighbors using the spatial locator from setSearchmethod, and the given surface from setSearchSurface.	使用 <em>setSearchmethod</em> 给出的空间定位器和 <em>setSearchSurface</em> 给出的曲面进行 k 近邻搜索。
+The actual search parameter (from either search_radius_ or k_).	实际搜索参数（来自 <em>search_radius_</em> 或 <em>k_</em>）。
+If no surface is given, we use the input PointCloud as the surface.	若未给出曲面，则使用输入的 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 作为曲面。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+Attention	注意
+the resultant point cloud model dataset containing the estimated features	得到的、包含所估计特征的点云模型数据集
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

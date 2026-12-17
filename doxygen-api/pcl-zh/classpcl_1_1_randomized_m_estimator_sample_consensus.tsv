@@ -1,0 +1,34 @@
+# classpcl_1_1_randomized_m_estimator_sample_consensus.html 中文翻译（页面专属条目）
+RandomizedMEstimatorSampleConsensus represents an implementation of the RMSAC (Randomized M-estimator SAmple Consensus) algorithm, which basically adds a Td,d test (see RandomizedRandomSampleConsensus) to an MSAC estimator (see MEstimatorSampleConsensus).	<b><a class="el" href="classpcl_1_1_randomized_m_estimator_sample_consensus.html" title="RandomizedMEstimatorSampleConsensus represents an implementation of the RMSAC (Randomized M-estimator...">RandomizedMEstimatorSampleConsensus</a></b> 表示 RMSAC（随机化 M 估计采样一致性）算法的实现，它基本上是把 Td,d 检验（见 <em><a class="el" href="classpcl_1_1_randomized_random_sample_consensus.html" title="RandomizedRandomSampleConsensus represents an implementation of the RRANSAC (Randomized RANdom SAmple...">RandomizedRandomSampleConsensus</a></em>）加到 MSAC 估计器（见 <em><a class="el" href="classpcl_1_1_m_estimator_sample_consensus.html" title="MEstimatorSampleConsensus represents an implementation of the MSAC (M-estimator SAmple Consensus) alg...">MEstimatorSampleConsensus</a></em>）上。
+Compute the actual model and find the inliers.	计算实际模型并查找内点。
+Constructor for base SAC.	基类 SAC 的构造函数。
+Set the Sample Consensus model to use.	设置要使用的采样一致性模型。
+Get the Sample Consensus model used.	获取所用的采样一致性模型。
+Destructor for base SAC.	基类 SAC 的析构函数。
+Set the distance to model threshold.	设置到模型的距离阈值。
+Get the distance to model threshold, as set by the user.	获取用户设置的到模型的距离阈值。
+Set the maximum number of iterations.	设置最大迭代次数。
+Get the maximum number of iterations, as set by the user.	获取用户设置的最大迭代次数。
+Set the desired probability of choosing at least one sample free from outliers.	设置期望至少选到一个不含外点样本的概率。
+Obtain the probability of choosing at least one sample free from outliers, as set by the user.	获取用户设置的至少选到一个不含外点样本的概率。
+Set the number of threads to use or turn off parallelization.	设置使用的线程数或关闭并行化。
+Get the number of threads, as set by the user.	获取用户设置的线程数。
+Refine the model found.	细化所找到的模型。
+Get a set of randomly selected indices.	获取一组随机选择的索引。
+Return the best model found so far.	返回目前找到的最佳模型。
+Return the best set of inliers found so far for this model.	返回该模型目前找到的最佳内点集合。
+Return the model coefficients of the best model found so far.	返回目前找到的最佳模型的模型系数。
+The underlying data model used (i.e.	所用的底层数据模型（即
+The model found after the last computeModel () as point cloud indices.	上次 computeModel() 后找到的模型（以点云索引表示）。
+The indices of the points that were chosen as inliers after the last computeModel () call.	上次调用 computeModel() 后被选为内点的点索引。
+The coefficients of our model computed directly from the model found.	由所找到模型直接计算得到的模型系数。
+Desired probability of choosing at least one sample free from outliers.	期望至少选到一个不含外点样本的概率。
+Total number of internal loop iterations that we've done so far.	目前已完成的内层循环迭代总数。
+Distance to model threshold.	到模型的距离阈值。
+Maximum number of iterations before giving up.	放弃前的最大迭代次数。
+The number of threads the scheduler should use, or a negative number if no parallelization is wanted.	调度器应使用的线程数；若不需要并行化则为负数。
+a Sample Consensus model	采样一致性模型
+distance to model threshold	到模型的距离阈值
+enable/disable on-screen debug information and set the verbosity level	启用/禁用屏幕上的调试信息并设置详细级别
+Implements pcl::SampleConsensus< PointT >.	实现 <a class="el" href="classpcl_1_1_sample_consensus.html#a6bb9db27c2f0226aaa1e0c2af2b3439e">pcl::SampleConsensus&lt; PointT &gt;</a>。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

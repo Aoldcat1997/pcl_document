@@ -1,0 +1,14 @@
+# cloud_viewer.html 中文翻译
+__title__	CloudViewer — Point Cloud Library 1.15.1-dev 文档
+The CloudViewer	CloudViewer
+The CloudViewer is a straight forward, simple point cloud visualization, meant to get you up and viewing clouds in as little code as possible.	CloudViewer 是一种直接、简单的点云可视化工具，旨在让你用尽可能少的代码就能上手查看点云。
+Note	注意
+The CloudViewer class is NOT meant to be used in multi-threaded applications! Please check the documentation on PCLVisualizer or read the PCLVisualizer tutorial for thread safe visualization.	CloudViewer 类<strong>不</strong>适合在多线程应用程序中使用！请查阅 <a class="reference external" href="../doxygen-api/classpcl_1_1visualization_1_1_p_c_l_visualizer.html">PCLVisualizer</a> 的文档，或阅读 <a class="reference internal" href="pcl_visualizer.html#pcl-visualizer"><span class="std std-ref">PCLVisualizer</span></a> 教程以了解线程安全的可视化。
+Simple Cloud Visualization	简单点云可视化
+If you just want to visualize something in your app with a few lines of code, use a snippet like the following one:	如果你只希望在应用中用几行代码可视化一些内容，可以使用类似以下的代码片段：
+A more complete sample:	更完整的示例：
+The following shows how to run code on the visualization thread. The PCLVisualizer is the back end of the CloudViewer, but its running in its own thread. To access it you must use callback functions, to avoid the visualization concurrency issues. However care must be taken to avoid race conditions in your code, as the callbacks will be called from the visualization thread.	以下内容展示了如何在可视化线程上运行代码。PCLVisualizer 是 CloudViewer 的后端，但它在自己的线程中运行。要访问它，必须使用回调函数，以避免可视化并发问题。但是，必须注意避免代码中的竞态条件，因为回调将从可视化线程中调用。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下行添加到你的 <cite>CMakeLists.txt</cite> 文件中：
+After you have made the executable, you can run it like so:	创建可执行文件后，你可以这样运行它：
+© Copyright .	© 版权所有。

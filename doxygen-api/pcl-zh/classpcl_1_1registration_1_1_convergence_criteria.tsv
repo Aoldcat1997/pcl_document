@@ -1,0 +1,4 @@
+# classpcl_1_1registration_1_1_convergence_criteria.html 中文翻译（页面专属条目）
+ConvergenceCriteria represents an abstract base class for different convergence criteria used in registration loops.	<b><a class="el" href="classpcl_1_1registration_1_1_convergence_criteria.html" title="ConvergenceCriteria represents an abstract base class for different convergence criteria used in regi...">ConvergenceCriteria</a></b> 表示配准循环中所用各类收敛判据的抽象基类。
+Pure virtual.	纯虚函数。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

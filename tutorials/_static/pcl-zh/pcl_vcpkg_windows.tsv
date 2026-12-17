@@ -1,0 +1,73 @@
+# pcl_vcpkg_windows.html 中文翻译
+__title__	在 Windows 上使用 VCPKG 和 CMake 使用 PCL — Point Cloud Library 1.15.1-dev 文档
+Using PCL on windows with VCPKG and CMake	在 Windows 上使用 VCPKG 和 CMake 使用 PCL
+This tutorial explains how to acquire Point Cloud Library on Microsoft Windows platforms using VCPKG.	本教程介绍如何在 Microsoft Windows 平台上使用 <a class="reference external" href="https://github.com/microsoft/vcpkg">VCPKG</a> 获取点云库（Point Cloud Library）。
+For additional information how to use VCPKG, please see their documentation.	有关如何使用 VCPKG 的更多信息，请参阅其<a class="reference external" href="https://github.com/microsoft/vcpkg/blob/master/docs/README.md">文档</a>。
+Last updated: 22. December 2021	最后更新：2021 年 12 月 22 日
+Contents	目录
+Requirements	<a class="reference internal" href="#requirements" id="id5">环境要求</a>
+PCL’s dependencies	<a class="reference internal" href="#pcl-s-dependencies" id="id6">PCL 的依赖项</a>
+Install PCL for usage	<a class="reference internal" href="#install-pcl-for-usage" id="id7">安装 PCL 以供使用</a>
+Using dependencies installed with VCPKG in CMake projects	<a class="reference internal" href="#using-dependencies-installed-with-vcpkg-in-cmake-projects" id="id8">在 CMake 项目中使用通过 VCPKG 安装的依赖项</a>
+Find PCL using CMake	<a class="reference internal" href="#find-pcl-using-cmake" id="id9">使用 CMake 查找 PCL</a>
+Install PCL dependencies for contributions	<a class="reference internal" href="#install-pcl-dependencies-for-contributions" id="id10">为贡献而安装 PCL 依赖项</a>
+Download VCPKG sources to eg. c:\vcpkg preferably by cloning their repository.	下载 VCPKG 源码到例如 <em>c:\vcpkg</em>，最好通过克隆其仓库来获取。
+Navigate to c:\vcpkg in powershell and run	在 <strong>powershell</strong> 中导航到 <em>c:\vcpkg</em> 并运行
+.\bootstrap-vcpkg.bat	<code>.\bootstrap-vcpkg.bat</code>
+This will download vcpkg.exe.	这将下载 vcpkg.exe。
+PCL’s required dependencies available on VCPKG are:	VCPKG 上可用的 PCL 必需依赖项包括：
+Boost	Boost
+FLANN	FLANN
+Eigen3	Eigen3
+PCL’s optional dependencies available on VCPKG are:	VCPKG 上可用的 PCL 可选依赖项包括：
+VTK - for visualization module	VTK - 用于 visualization 模块
+Feature OpenGL - required	Feature OpenGL - 必需
+Feature Qt - optional for QVTK, used in apps	Feature Qt - QVTK 可选，用于应用程序
+GLEW - for simulation module	GLEW - 用于 simulation 模块
+Qhull - for convex/concave in surface module	Qhull - 用于 surface 模块中的凸/凹包
+Qt - for apps that use Qt for GUI	Qt - 用于使用 Qt 作为 GUI 的应用程序
+Google Test - for unit tests	Google Test - 用于单元测试
+Google Benchmark - for benchmarks	Google Benchmark - 用于基准测试
+OpenNI2	OpenNI2
+Realsense2	Realsense2
+PNG - for a single openni app	PNG - 用于单个 openni 应用程序
+Pcap - for Velodyne HDL driver	Pcap - 用于 Velodyne HDL 驱动程序
+PCL’s optional dependencies not on VCPKG	VCPKG 上没有的 PCL 可选依赖项
+CUDA - only a port that verify its installed (version 10.1).	CUDA - 仅有一个用于验证其是否安装的 port（版本 10.1）。
+GLUT	GLUT
+OpenNI	OpenNI
+Ensenso	Ensenso
+davidSDK	davidSDK
+DSSDK	DSSDK
+RSSDK	RSSDK
+Running the following command in powershell in the VCPKG directory, will install PCL with default options as well as default triplet type (ie. x86).	在 VCPKG 目录下的 powershell 中运行以下命令，将使用默认选项以及默认三元组类型（即 x86）安装 PCL。
+./vcpkg install pcl	<code>./vcpkg install pcl</code>
+Note	注意
+This will build executables 2 times in release mode, as default host triplet is x64-windows on most modern PC systems, but vcpkg install x86 by default. So to fix it you can set host-triplet same as default triplet.	这将以 release 模式构建可执行文件 2 次，因为在大多数现代 PC 系统上默认宿主三元组是 x64-windows，而 vcpkg 默认安装 x86。因此要解决此问题，你可以将 host-triplet 设置为与默认三元组相同。
+./vcpkg install pcl –host-triplet x86-windows	<code>./vcpkg install pcl –host-triplet x86-windows</code>
+Or, you can use same custom triplet for both –triplet and –host-triplet	或者，你可以为 –triplet 和 –host-triplet 使用相同的自定义三元组
+./vcpkg install pcl –triplet <same_custom_triplet_type> –host-triplet <same_custom_triplet_type>	<code>./vcpkg install pcl –triplet <same_custom_triplet_type> –host-triplet <same_custom_triplet_type></code>
+If there are new features or bugfixes that are not yet part of a release, you can try to use –head, which downloads the master of PCL.	如果有尚未包含在发布版本中的新功能或错误修复，你可以尝试使用 <cite>–head</cite>，它会下载 PCL 的 master 分支。
+You can see the available PCL version and options in VCPKG here.	你可以<a class="reference external" href="https://github.com/microsoft/vcpkg/blob/master/ports/pcl/vcpkg.json">在此处</a>查看 VCPKG 中可用的 PCL 版本和选项。
+To enable specific features, you need to write:	要启用特定功能，需要编写：
+./vcpkg install pcl[qt,vtk]	<code>./vcpkg install pcl[qt,vtk]</code>
+And all features:	以及所有功能：
+./vcpkg install pcl[*]	<code>./vcpkg install pcl[*]</code>
+If you want to use anything from the PCL visualization module (like the PCLVisualizer for example), you need to explicitly request this from vcpkg by ./vcpkg install pcl[visualization] or ./vcpkg install pcl[*] (it is disabled by default).	如果你想使用 PCL visualization 模块中的任何内容（例如 <cite>PCLVisualizer</cite>），需要通过 <cite>./vcpkg install pcl[visualization]</cite> 或 <cite>./vcpkg install pcl[*]</cite> 显式向 vcpkg 请求（默认情况下它被禁用）。
+If you want to install with a different triplet type, the easiest way is:	如果你想使用不同的三元组类型安装，最简单的方式是：
+./vcpkg install pcl –triplet triplet_type	<code>./vcpkg install pcl –triplet triplet_type</code>
+ie.	即。
+./vcpkg install pcl –triplet x64-windows	<code>./vcpkg install pcl –triplet x64-windows</code>
+This will acquire all the dependencies, build them and place the binaries in vcpkg/installed/triplet_type/bin for release and vcpkg/installed/triplet_type/debug/bin for debug.	这将获取所有依赖项、构建它们，并将二进制文件放置在 release 的 vcpkg/installed/triplet_type/bin 和 debug 的 vcpkg/installed/triplet_type/debug/bin 中。
+Use CMake to configure projects and remember to pass vcpkg\scripts\buildsystems\vcpkg.cmake as toolchain file to enable CMake to find all the dependencies installed with VCPKG.	使用 <a class="reference external" href="https://cmake.org/download">CMake</a> 配置项目，并记住将 <strong>vcpkg\scripts\buildsystems\vcpkg.cmake</strong> 作为工具链文件传递，以便 CMake 能够找到通过 VCPKG 安装的所有依赖项。
+See example below using the cmake window:	参见下面使用 cmake 窗口的示例：
+Fig 1. Cmake configuration	<span class="caption-text">图 1. Cmake 配置</span>
+Fig 2. Cmake configuration with vcpkg tool chain	<span class="caption-text">图 2. 使用 vcpkg 工具链的 Cmake 配置</span>
+To use PCL in CMake project, take a look at Kunal Tyagi’s minimal example in this repository	要在 CMake 项目中使用 PCL，请查看 Kunal Tyagi 在<a class="reference external" href="https://github.com/kunaltyagi/pcl-cmake-minimum">此仓库</a>中的最小示例
+You may get errors when your program is linked if you use specific point types that are not used so often (so for example pcl::PointXYZ and pcl::PointXYZI are usually not affected). Of course, the first thing you should check is whether you correctly link to all PCL libraries (target_link_libraries(<my_executable> ${PCL_LIBRARIES}) in CMake). The next thing you can try is adding #define PCL_NO_PRECOMPILE before including any PCL headers. The background is that on Windows, PCL is always compiled with PCL_ONLY_CORE_POINT_TYPES enabled, otherwise some PCL modules (e.g. pcl_features) would fail to build due to limitations of the Windows linker. The effect is that the templated classes are only instantiated for some commonly used point types, not for all. For further explanations, see the Adding your own custom PointT type tutorial.	如果你使用不常用的特定点类型，程序在链接时可能会出错（例如 <cite>pcl::PointXYZ</cite> 和 <cite>pcl::PointXYZI</cite> 通常不受影响）。当然，你首先应该检查是否正确链接了所有 PCL 库（CMake 中的 <cite>target_link_libraries(&lt;my_executable&gt; ${PCL_LIBRARIES})</cite>）。接下来可以尝试在包含任何 PCL 头文件之前添加 <cite>#define PCL_NO_PRECOMPILE</cite>。其背景是，在 Windows 上，PCL 始终在启用 <cite>PCL_ONLY_CORE_POINT_TYPES</cite> 的情况下编译，否则某些 PCL 模块（例如 pcl_features）会因 Windows 链接器的限制而构建失败。其效果是模板类只会为一些常用的点类型实例化，而不是所有类型。更多解释请参见<a class="reference internal" href="adding_custom_ptype.html#adding-custom-ptype"><span class="std std-ref">添加自定义 PointT 类型</span></a>教程。
+If you want to contribute to PCL, the easiest way to get dependencies using vcpkg is to run the install command from our docker file	如果你想为 PCL 做出贡献，使用 vcpkg 获取依赖项的最简单方法是从我们的<a class="reference external" href="https://github.com/PointCloudLibrary/pcl/blob/master/.dev/docker/windows/Dockerfile">docker 文件</a>中运行安装命令
+./vcpkg install dependencies_here –triplet triplet_type	<code>./vcpkg install dependencies_here –triplet triplet_type</code>
+Remember to omit the –clean-after-build, as this removes the source code of the dependencies and limit debugging capabilities for those.	记得省略 <em>–clean-after-build</em>，因为它会删除依赖项的源代码并限制对这些依赖项的调试能力。
+To build PCL, you would have to get the source, preferably clone it using git.	要构建 PCL，你需要获取<a class="reference external" href="https://github.com/PointCloudLibrary/pcl">源代码</a>，最好使用 git 克隆它。
+Use CMake to configure PCL.	使用 <a class="reference external" href="https://cmake.org/download">CMake</a> 配置 PCL。
+© Copyright .	© 版权所有。

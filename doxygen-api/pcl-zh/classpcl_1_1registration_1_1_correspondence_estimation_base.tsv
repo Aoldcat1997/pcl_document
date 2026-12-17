@@ -1,0 +1,24 @@
+# classpcl_1_1registration_1_1_correspondence_estimation_base.html 中文翻译（页面专属条目）
+Abstract CorrespondenceEstimationBase class.	抽象 <b><a class="el" href="classpcl_1_1registration_1_1_correspondence_estimation_base.html" title="Abstract CorrespondenceEstimationBase class.">CorrespondenceEstimationBase</a></b> 类。
+Provide a pointer to the input source (e.g., the point cloud that we want to align to the target)	设置输入源点云指针（例如希望与目标对齐的点云）
+Get a pointer to the input point cloud dataset target.	获取指向目标输入点云数据集的指针。
+Provide a pointer to the input target (e.g., the point cloud that we want to align the input source to)	设置输入目标点云指针（例如希望将输入源对齐到的点云）
+Set the number of threads to use.	设置使用的线程数。
+See if this rejector requires source normals.	检查该拒绝器是否需要源点法线。
+Abstract method for setting the source normals.	设置源法线的抽象方法。
+See if this rejector requires target normals.	检查该拒绝器是否需要目标点法线。
+Abstract method for setting the target normals.	设置目标法线的抽象方法。
+Get a pointer to the search method used to find correspondences in the target cloud.	获取用于在目标点云中查找对应关系的搜索方法指针。
+Provide a pointer to the search object used to find correspondences in the source cloud (usually used by reciprocal correspondence finding).	设置用于在源点云中查找对应关系的搜索对象指针（通常用于双向对应关系查找）。
+Get a pointer to the search method used to find correspondences in the source cloud.	获取用于在源点云中查找对应关系的搜索方法指针。
+Override PointCloud operator[] to shorten code.	重写 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的 operator[] 以简化代码。
+Abstract class get name method.	抽象类的 get name 方法。
+Internal computation initialization.	内部计算初始化。
+The input point cloud dataset target.	目标输入点云数据集。
+Variable that stores whether we have a new target cloud, meaning we need to pre-process it again.	保存是否获得新目标点云的变量，为真时需要重新对其进行预处理。
+Variable that stores whether we have a new source cloud, meaning we need to pre-process it again.	保存是否获得新源点云的变量，为真时需要重新对其进行预处理。
+A flag which, if set, means the tree operating on the target cloud will never be recomputed.	若置位，表示作用于目标点云的树永不重新计算。
+A flag which, if set, means the tree operating on the source cloud will never be recomputed.	若置位，表示作用于源点云的树永不重新计算。
+If no set of indices are given, we construct a set of fake indices that mimic the input PointCloud.	若未给出索引集合，则构造一组模拟输入 <a class="el" href="classpcl_1_1_point_cloud.html" title="PointCloud represents the base class in PCL for storing collections of 3D points.">PointCloud</a> 的虚拟索引。
+If set to true, this tree will NEVER be recomputed, regardless of calls to setInputTarget. Only use if you are confident that the tree will be set correctly.	若设为 true，无论是否调用 setInputTarget，该树都绝不会重新计算。仅当你确信该树会被正确设置时才使用。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

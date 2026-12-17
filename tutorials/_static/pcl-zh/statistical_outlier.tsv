@@ -1,0 +1,22 @@
+# statistical_outlier.html 中文翻译
+__title__	使用 StatisticalOutlierRemoval 滤波器去除离群点 — Point Cloud Library 1.15.1-dev 文档
+Removing outliers using a StatisticalOutlierRemoval filter	使用 StatisticalOutlierRemoval 滤波器去除离群点
+In this tutorial we will learn how to remove noisy measurements, e.g. outliers, from a point cloud dataset using statistical analysis techniques.	本教程将介绍如何使用统计分析技术从点云数据集中去除噪声测量值（例如离群点）。
+Background	背景
+Laser scans typically generate point cloud datasets of varying point densities. Additionally, measurement errors lead to sparse outliers which corrupt the results even more. This complicates the estimation of local point cloud characteristics such as surface normals or curvature changes, leading to erroneous values, which in turn might cause point cloud registration failures. Some of these irregularities can be solved by performing a statistical analysis on each point’s neighborhood, and trimming those which do not meet a certain criterion. Our sparse outlier removal is based on the computation of the distribution of point to neighbors distances in the input dataset. For each point, we compute the mean distance from it to all its neighbors. By assuming that the resulted distribution is Gaussian with a mean and a standard deviation, all points whose mean distances are outside an interval defined by the global distances mean and standard deviation can be considered as outliers and trimmed from the dataset.	激光扫描生成的点云数据集通常具有不同的点密度。此外，测量误差会产生稀疏离群点，使结果进一步受到污染。这会增加局部点云特征（如表面法线或曲率变化）估计的难度，产生错误的估计值，进而可能导致点云配准失败。其中一些不规则性可以通过对每个点的邻域进行统计分析，并剔除不满足特定准则的点来解决。我们的稀疏离群点去除方法基于对输入数据集中点到邻点距离分布的计算。对于每个点，我们计算它到所有邻点的平均距离。假设所得分布为具有均值和标准差的高斯分布，则所有平均距离落在由全局距离均值和标准差定义的区间之外的点都可视为离群点并从数据集中剔除。
+The following picture shows the effects of the sparse outlier analysis and removal: the original dataset is shown on the left, while the resultant one on the right. The graphic shows the mean k-nearest neighbor distances in a point neighborhood before and after filtering.	下图展示了稀疏离群点分析与去除的效果：左侧为原始数据集，右侧为处理结果。图中显示滤波前后点邻域的平均 k 近邻距离。
+The code	代码
+First, download the dataset table_scene_lms400.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_lms400.pcd">table_scene_lms400.pcd</a> 并保存到磁盘上的某个位置。
+Then, create a file, let’s say, statistical_removal.cpp in your favorite editor, and place the following inside it:	然后，使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">statistical_removal.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段解析这段代码。
+The following lines of code will read the point cloud data from disk.	以下几行代码将从磁盘读取点云数据。
+Then, a pcl::StatisticalOutlierRemoval filter is created. The number of neighbors to analyze for each point is set to 50, and the standard deviation multiplier to 1. What this means is that all points who have a distance larger than 1 standard deviation of the mean distance to the query point will be marked as outliers and removed. The output is computed and stored in cloud_filtered.	接着，创建一个 <em>pcl::StatisticalOutlierRemoval</em> 滤波器。每个点需要分析的邻点数量设为 50，标准差倍数设为 1。这意味着：所有到查询点的平均距离大于 1 个标准差的点都会被标记为离群点并剔除。计算得到的结果存储在 <em>cloud_filtered</em> 中。
+The remaining data (inliers) is written to disk for later inspection.	剩余的数据（内点）被写入磁盘以便后续检查。
+Then, the filter is called with the same parameters, but with the output negated, to obtain the outliers (e.g., the points that were filtered).	随后，使用相同参数再次调用滤波器，但将输出取反，从而得到离群点（即被过滤掉的点）。
+And the data is written back to disk.	然后将这些数据写回磁盘。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似下面的输出：
+© Copyright .	© 版权所有。

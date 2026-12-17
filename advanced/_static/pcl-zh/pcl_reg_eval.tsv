@@ -1,0 +1,33 @@
+# pcl_reg_eval.html 中文翻译
+__title__	评估 pcl/registration — Point Cloud Library 1.15.1-dev 文档
+Evaluating pcl/registration	评估 pcl/registration
+This is a collection of ideas on how to build an evaluation framework of pcl/registration.	本文汇集了关于如何为 pcl/registration 构建评估框架的一些想法。
+Data generation	数据生成
+synthetic data	合成数据
+real word data (how to get ground truth?) - Kinect - PR2 laser scanner - SICK laser data - small range 3D scanner - mid range 3D scanner (Faro) - high end 3D scanner (Riegl, Velodyne)	真实世界数据（如何获取真值？） - Kinect - PR2 激光扫描仪 - SICK 激光数据 - 近距 3D 扫描仪 - 中距 3D 扫描仪（Faro） - 高端 3D 扫描仪（Riegl、Velodyne）
+Point Types - 2D(?) - 3D - RGB	点类型 - 2D(?) - 3D - RGB
+dynamics - static scans - scanning while driving (e.g. robots)	动态性 - 静态扫描 - 行驶中扫描（例如机器人）
+size - room - building - outdoor (street)	规模 - 房间 - 建筑 - 室外（街道）
+Architecture	架构
+some lib for polygonal data	用于多边形数据的某个库
+modeling different sensors	对不同传感器建模
+modeling noise	对噪声建模
+add a trajectory file	添加轨迹文件
+output a pile of .pcd files	输出一堆 .pcd 文件
+integrate command line tools from PCL grandfather	集成来自 PCL grandfather 的命令行工具
+Evaluating different algorithms	评估不同算法
+ICP	ICP
+how does the algorithm cope with outliers	算法如何处理离群点
+how are the point pairs evaluated:	如何评估点对：
+does it use normal or RGB information	是否使用法线或 RGB 信息
+does it weight the pairs differently	是否对点对赋予不同的权重
+which kind of point pairs are used:	使用了哪种类型的点对：
+one-to-one	一对一
+one-to-many	一对多
+many-to-many	多对多
+Similar Projects	类似项目
+GICP	<a class="reference external" href="http://stanford.edu/~avsegal/resources/papers/Generalized_ICP.pdf">GICP</a>
+Gazebo	Gazebo
+slam benchmarking	<a class="reference external" href="http://kaspar.informatik.uni-freiburg.de/~slamEvaluation/index.php">SLAM 基准测试</a>
+Automated SLAM Evaluation	<a class="reference external" href="http://slameval.willowgarage.com/workshop/">自动化 SLAM 评估</a>
+© Copyright .	© 版权所有。

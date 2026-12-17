@@ -1,0 +1,22 @@
+# concatenate_fields.html 中文翻译
+__title__	拼接两个点云的字段 — Point Cloud Library 1.15.1-dev 文档
+Concatenate the fields of two Point Clouds	拼接两个点云的字段
+In this tutorial we will learn how to concatenating the fields (e.g., dimensions) of two different point clouds. The constraint imposed here is that the number of points in the two datasets has to be equal.	在本教程中，我们将学习如何拼接两个不同点云的字段（例如维度）。这里施加的约束是：两个数据集中的点数必须相等。
+The code	代码
+First, create a file, let’s say, concatenate_fields.cpp in your favorite editor, and place the following code inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">concatenate_fields.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，让我们逐段分析这段代码。
+define the three Point Clouds: two inputs (cloud_a and cloud_b), one output (cloud_c).	定义三个点云：两个输入（cloud_a 和 cloud_b）和一个输出（cloud_c）。
+The lines:	这几行：
+fill in the data for the two input point clouds.	为两个输入点云填入数据。
+Then, lines:	然后，这几行：
+display the content of cloud_a and cloud_b to screen.	将 cloud_a 和 cloud_b 的内容显示到屏幕上。
+In line:	在以下行中：
+we create cloud_c by concatenating the fields of cloud_a and cloud_b together.	我们通过将 cloud_a 和 cloud_b 的字段拼接在一起来创建 cloud_c。
+Finally:	最后：
+is used to show the content of cloud_c.	用于显示 cloud_c 的内容。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，你就可以运行它了。只需执行：
+You will see something similar to:	你将看到类似如下的输出：
+© Copyright .	© 版权所有。

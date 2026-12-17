@@ -1,0 +1,15 @@
+# model_outlier_removal.html 中文翻译
+__title__	使用 ModelOutlierRemoval 对 PointCloud 进行滤波 — Point Cloud Library 1.15.1-dev 文档
+Filtering a PointCloud using ModelOutlierRemoval	使用 ModelOutlierRemoval 对 PointCloud 进行滤波
+This tutorial demonstrates how to extract parametric models for example for planes or spheres out of a PointCloud by using SAC_Models with known coefficients. If you don’t know the models coefficients take a look at the How to use Random Sample Consensus model tutorial.	本教程演示如何使用具有已知系数的 SAC_Models 从 PointCloud 中提取参数化模型，例如平面或球体。如果你不知道模型系数，请查看<a class="reference internal" href="random_sample_consensus.html#random-sample-consensus"><span class="std std-ref">如何使用随机采样一致性模型</span></a>教程。
+The code	代码
+First, create a file, let’s call it model_outlier_removal.cpp, in your favorite editor, and place the following inside it:	首先，在你喜欢的编辑器中创建一个文件，我们称之为 <code class="docutils literal notranslate"><span class="pre">model_outlier_removal.cpp</span></code>，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+In the following lines, we define the PointClouds structures, fill in noise, random points on a plane as well as random points on a sphere and display its content to screen.	在以下几行中，我们定义了 PointClouds 结构，填入噪声、平面上的随机点以及球面上的随机点，并将其内容显示到屏幕上。
+Finally we extract the sphere using ModelOutlierRemoval.	最后，我们使用 ModelOutlierRemoval 提取球体。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

@@ -1,0 +1,22 @@
+# group__npps.html 中文翻译（页面专属条目）
+Calculates the size of the temporary buffer for vector compaction.	计算向量压缩所需的临时缓冲区大小。
+Compacts the input vector by removing elements of specified value.	通过移除指定值的元素来压缩输入向量。
+32-bit float values	32 位浮点值
+32-bit float values. Host implementation	32 位浮点值。主机端实现
+32-bit signed values	32 位有符号值
+32-bit signed values. Host implementation	32 位有符号值。主机端实现
+32-bit unsigned values	32 位无符号值
+[IN] Source vector pointer (CUDA device memory)	[IN] 源向量指针（CUDA 设备内存）
+[IN] Source vector length	[IN] 源向量长度
+[OUT] Destination vector pointer (CUDA device memory)	[OUT] 目标向量指针（CUDA 设备内存）
+[OUT] Pointer to the destination vector length (Pinned memory or NULL)	[OUT] 指向目标向量长度的指针（锁页内存或 NULL）
+[IN] The value to be removed	[IN] 要移除的值
+[IN] Pointer to the pre-allocated temporary buffer (CUDA device memory)	[IN] 指向预分配临时缓冲区的指针（CUDA 设备内存）
+[IN] Size of the pBuffer in bytes	[IN] pBuffer 的大小（字节）
+[IN] CUDA device properties structure, containing texture alignment information	[IN] CUDA 设备属性结构体，包含纹理对齐信息
+NCV status code	NCV 状态码
+32-bit unsigned values. Host implementation	32 位无符号值。主机端实现
+[OUT] Pointer to the destination vector length (can be NULL)	[OUT] 指向目标向量长度的指针（可为 NULL）
+[IN] Length of the input vector in elements	[IN] 输入向量的长度（按元素计）
+[OUT] Pointer to host variable that returns the size of the temporary buffer (in bytes)	[OUT] 指向返回临时缓冲区大小（字节）的主机变量的指针
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

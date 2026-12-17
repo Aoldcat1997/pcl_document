@@ -1,0 +1,15 @@
+# convex_hull_2d.html 中文翻译
+__title__	为平面模型构建凸包多边形 — Point Cloud Library 1.15.1-dev 文档
+Construct a convex hull polygon for a plane model	为平面模型构建凸包多边形
+In this tutorial we will learn how to calculate a simple 2D convex hull polygon for a set of points supported by a plane.	在本教程中，我们将学习如何为平面所支持的一组点计算简单的 2D 凸包多边形。
+The following video shows a demonstration of the code given below on the test dataset table_scene_mug_stereo_textured.pcd.	以下视频展示了对下方代码在测试数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_mug_stereo_textured.pcd">table_scene_mug_stereo_textured.pcd</a> 上的演示。
+The code	代码
+First, download the dataset table_scene_mug_stereo_textured.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_mug_stereo_textured.pcd">table_scene_mug_stereo_textured.pcd</a> 并将其保存到磁盘的某个位置。
+Then, create a file, let’s say, convex_hull_2d.cpp in your favorite editor, and place the following inside it:	然后，在你喜欢的编辑器中创建一个文件，比如命名为 <code class="docutils literal notranslate"><span class="pre">convex_hull_2d.cpp</span></code>，并将以下内容放入其中：
+The explanation	代码解析
+The only interesting part is in the lines below, where the ConvexHull object gets created and the reconstruction is performed:	唯一有趣的部分是下面这几行，其中创建了 ConvexHull 对象并执行重建：
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	创建可执行文件后，你可以运行它。只需执行：
+You will see something similar to:	你将看到<em>类似</em>以下的内容：
+© Copyright .	© 版权所有。

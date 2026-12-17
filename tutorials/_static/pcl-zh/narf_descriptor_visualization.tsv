@@ -1,0 +1,14 @@
+# narf_descriptor_visualization.html 中文翻译
+__title__	NARF 描述子及描述子距离的可视化 — Point Cloud Library 1.15.1-dev 文档
+Visualization of the NARF descriptor and descriptor distances	NARF 描述子及描述子距离的可视化
+This tutorial is about the visualization of how the NARF descriptor is calculated and to test how the descriptor distances between certain points in a range image behave. Compared to the other tuturials, this one is not really about the code, but about trying the program and looking at the visualization. Of course, nothing keeps you from having a look at it anyway.	本教程介绍如何可视化 NARF 描述子的计算过程，并测试距离图像中某些点之间的描述子距离表现如何。与其他教程相比，本教程并不真正关注代码，而是关于试用程序并观察可视化结果。当然，这并不妨碍你顺便看看代码。
+The code	代码
+First, create a file called, let’s say, narf_descriptor_visualization.cpp in your favorite editor, and place the following code inside it:	首先，在你喜欢的编辑器中创建一个文件，比如命名为 <code class="docutils literal notranslate"><span class="pre">narf_descriptor_visualization.cpp</span></code>，并将以下代码放入其中：
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+You can now try it with a point cloud file from your hard drive:	现在你可以使用硬盘上的点云文件来尝试它：
+It will take a few second, during which you will see the status in the terminal. During this time, a NARF feature is extracted in every point of the range image created from the given point cloud. When it is done, a widget showing the range image pops up. Now click on a point in the range image. If it is a valid image point, three additional widgets will pop up. One visualizing the actual descriptor as a row of gray values, one showing a local range image patch of the area on which you clicked, overlaid with a star shaped pattern. Each beam corresponds to one of the cells in the descriptor. The one facing upwards to the first cell and then going clockwise. The basic intuition is, that the more the surface changes under the beam, the higher (brighter) the value of the corresponding descriptor cell. There is also one or more red beams, which mark the extracted dominant orientations of the image patch, which, together with the normal, is used to create a unique orientation for the feature coordinate frame. The last image visualizes the descriptor distances to every other point in the scene. The darker the value, the more similar the point is to the clicked image point.	这将需要几秒钟，在此期间你会在终端中看到状态。在这段时间内，会为根据给定点云创建的距离图像中的每个点提取一个 NARF 特征。完成后，会弹出一个显示距离图像的部件。现在点击距离图像中的一个点。如果它是有效的图像点，将弹出三个额外的部件。一个将实际描述子可视化为一行灰度值，一个显示你点击区域的局部距离图像块，其上叠加有星形图案。每条射线对应描述子中的一个单元。朝上的射线对应第一个单元，然后顺时针依次排列。基本直觉是，射线下方表面变化越大，对应描述子单元的值就越高（越亮）。还有一条或多条红色射线，标记提取出的图像块的主导方向，它与法线一起用于为特征坐标系创建唯一方向。最后一张图像可视化到场景中每个其他点的描述子距离。值越暗，该点与所点击的图像点越相似。
+The result should look similar to this:	结果应类似于：
+Also have a look at:	另请查看：
+for a list of parameters.	以获取参数列表。
+© Copyright .	© 版权所有。

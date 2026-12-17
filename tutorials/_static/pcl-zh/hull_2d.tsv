@@ -1,0 +1,18 @@
+# hull_2d.html 中文翻译
+__title__	为平面模型构建凹包或凸包多边形 — Point Cloud Library 1.15.1-dev 文档
+Construct a concave or convex hull polygon for a plane model	为平面模型构建凹包或凸包多边形
+In this tutorial we will learn how to calculate a simple 2D hull polygon (concave or convex) for a set of points supported by a plane.	在本教程中，我们将学习如何为一组由平面支持的点计算简单的二维包多边形（凹包或凸包）。
+The code	代码
+First, download the dataset table_scene_mug_stereo_textured.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_mug_stereo_textured.pcd">table_scene_mug_stereo_textured.pcd</a> 并将其保存到磁盘上的某个位置。
+Then, create a file, let’s say, concave_hull_2d.cpp or convex_hull_2d.cpp in your favorite editor and place the following inside:	然后，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">concave_hull_2d.cpp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">convex_hull_2d.cpp</span></code>，并将以下内容放入其中：
+Note	注意
+This tutorial is written for assuming you are looking for the CONCAVE hull. If you would like the CONVEX hull for a plane model, just replace concave with convex at EVERY point in this tutorial, including the source file, file names and the CMakeLists.txt file. You will also need to comment out setAlpha(), as this is not applicable to convex hulls.	本教程假定你正在寻找<strong>凹包</strong>（CONCAVE）。如果你想要平面模型的<strong>凸包</strong>（CONVEX），只需将本教程中每一处的 concave 替换为 convex，包括源文件、文件名和 CMakeLists.txt 文件。你还需要注释掉 setAlpha()，因为它不适用于凸包。
+The explanation	代码解析
+In the following lines of code, a segmentation object is created and some parameters are set. We use the SACMODEL_PLANE to segment this PointCloud, and the method used to find this model is SAC_RANSAC. The actual segmentation takes place when seg.segment (*inliers, *coefficients); is called. This function stores all of the inlying points (on the plane) to inliers, and it stores the coefficients to the plane (a * x + b * y + c * z = d) in coefficients.	在以下代码行中，创建了一个分割对象并设置了一些参数。我们使用 SACMODEL_PLANE 对该 PointCloud 进行分割，用于查找此模型的方法是 SAC_RANSAC。实际的分割发生在调用 <cite>seg.segment (*inliers, *coefficients);</cite> 时。该函数将所有内点（位于平面上的点）存储到 <cite>inliers</cite> 中，并将平面 <cite>(a * x + b * y + c * z = d)</cite> 的系数存储到 <cite>coefficients</cite> 中。
+The next bit of code projects the inliers onto the plane model and creates another cloud. One way that we could do this is by just extracting the inliers that we found before, but in this case we are going to use the coefficients we found before. We set the model type we are looking for and then set the coefficients, and from that the object knows which points to project from cloud_filtered to cloud_projected.	接下来的代码将内点投影到平面模型上并创建另一个点云。我们做到这一点的一种方法是仅提取之前找到的内点，但在本例中我们将使用之前找到的系数。我们设置要查找的模型类型，然后设置系数，由此该对象就知道要从 cloud_filtered 中投影哪些点到 cloud_projected。
+The real interesting part is in the lines below, where the ConcaveHull object gets created and the reconstruction is performed:	真正有趣的部分在下面的代码行中，其中创建了 ConcaveHull 对象并执行重建：
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+© Copyright .	© 版权所有。

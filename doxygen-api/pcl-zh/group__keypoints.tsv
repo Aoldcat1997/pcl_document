@@ -1,0 +1,6 @@
+# group__keypoints.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_keypoints library contains implementations of two point cloud keypoint detection algorithms. Keypoints (also referred to as interest points) are points in an image or point cloud that are stable, distinctive, and can be identified using a well-defined detection criterion. Typically, the number of interest points in a point cloud will be much smaller than the total number of points in the cloud, and when used in combination with local feature descriptors at each keypoint, the keypoints and descriptors can be used to form a compact—yet descriptive—representation of the original data.	<b>pcl_keypoints</b> 库包含两种点云关键点检测算法的实现。关键点（也称为<a href="https://en.wikipedia.org/wiki/Interest_point_detection">interest points</a>）是图像或点云中稳定、独特，并可用明确判据识别出的点。通常，点云中兴趣点的数量远少于点云中的点总数；当与每个关键点处的局部特征描述子结合使用时，关键点与描述子可以构成原始数据紧凑而有描述力的表示。
+Requirements	要求
+Abstract detector class for AGAST corner point detectors.	AGAST 角点检测器的抽象检测器类。
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

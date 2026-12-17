@@ -1,0 +1,9 @@
+# group__visualization.html 中文翻译（页面专属条目）
+Overview	概述
+The pcl_visualization library was built for the purpose of being able to quickly prototype and visualize the results of algorithms operating on 3D point cloud data. Similar to OpenCV's highgui routines for displaying 2D images and for drawing basic 2D shapes on screen, the library offers:	<b>pcl_visualization</b> 库的目的是快速原型化并可视化作用于三维点云数据的算法结果。类似 OpenCV 中用于显示二维图像、绘制基本二维图形的 <b>highgui</b> 例程，该库提供：
+The package makes use of the VTK library for 3D rendering for range image and 2D operations.	该软件包使用 VTK 库进行深度图像与二维操作的三维渲染。
+For implementing your own visualizers, take a look at the tests and examples accompanying the library.	若要实现自己的可视化器，请参考库附带的测试与示例。
+Requirements	要求
+Simple point cloud visualization class.	简单的点云可视化类。
+Files	文件
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

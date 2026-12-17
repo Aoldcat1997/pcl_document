@@ -1,0 +1,63 @@
+# pcl2.html 中文翻译
+__title__	PCL 2.x API 设计考量指南 — Point Cloud Library 1.15.1-dev 文档
+PCL 2.x API consideration guide	PCL 2.x API 设计考量指南
+With the PCL 1.x API locked and a few releases already underway, it’s time to consider what the next generation of libraries should look like. This document discusses a series of changes to the current API, from base classes to higher level algorithms.	随着 PCL 1.x API 锁定且已发布多个版本，是时候考虑下一代库应该是什么样子了。本文档讨论了针对当前 API 的一系列改动，从基类到更高层的算法。
+Major changes	主要改动
+1.1 pcl::PointCloud	1.1 pcl::PointCloud
+The PointCloud class represents the base class in PCL for holding nD (n dimensional) data.	The <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html">PointCloud</a> 类表示 PCL 中用于保存 <strong>nD</strong>（n 维）数据的基类。
+The 1.x API includes the following data members:	1.x API 包含以下数据成员：
+PCLHeader (coming from ROS)	<a class="reference external" href="../doxygen-api/structpcl_1_1_p_c_l_header.html">PCLHeader</a>（来自 ROS）
+std::uint32_t seq - a sequence number	<strong>std::uint32_t</strong> <a class="reference external" href="../doxygen-api/structpcl_1_1_p_c_l_header.html#a9d1a89ecb4f5e7e2a0075760dd741f2b">seq</a> - 序列号
+std::uint64_t stamp - a timestamp associated with the time when the data was acquired	<strong>std::uint64_t</strong> <a class="reference external" href="../doxygen-api/structpcl_1_1_p_c_l_header.html#a79f0c4917abfc7e89ce64174907aea9c">stamp</a> - 与数据采集时间相关联的时间戳
+std::string frame_id - a TF frame ID	<strong>std::string</strong> <a class="reference external" href="../doxygen-api/structpcl_1_1_p_c_l_header.html#a21ef5399c3f81709f3cf48989607e698">frame_id</a> - 一个 TF 坐标系 ID
+std::vector<T> points - a std C++ vector of T data. T can be a structure of any of the types defined in point_types.h.	<strong>std::vector&lt;T&gt;</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#af16a62638198313b9c093127c492c884">points</a> - T 数据的 std C++ 向量。T 可以是 <cite>point_types.h</cite> 中定义的任意类型所构成的结构体。
+std::uint32_t width - the width (for organized datasets) of the data. Set to the number of points for unorganized data.	<strong>std::uint32_t</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a644dc7161c2e3f23bc4d36d36c58e7b4">width</a> - 数据的宽度（针对有序数据集）。对于无序数据，设置为点的数量。
+std::uint32_t height - the height (for organized datasets) of the data. Set to 1 for unorganized data.	<strong>std::uint32_t</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a917b6eb0ef204836c56a2334ddd703fe">height</a> - 数据的高度（针对有序数据集）。对于无序数据，设置为 1。
+bool is_dense - true if the data contains only valid numbers (e.g., no NaN or -/+Inf, etc). False otherwise.	<strong>bool</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a3ca88d8ebf6f4f35acbc31cdfb38aa94">is_dense</a> - 如果数据只包含有效数值（例如不含 NaN 或 -/+Inf 等）则为 true，否则为 false。
+Eigen::Vector4f sensor_origin_ - the origin (pose) of the acquisition sensor in the current data coordinate system.	<strong>Eigen::Vector4f</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#aad7c2cd4b0d1c7f0fbc096276b5e2230">sensor_origin_</a> - 当前数据坐标系中采集传感器的原点（位姿）。
+Eigen::Quaternionf sensor_orientation_ - the origin (orientation) of the acquisition sensor in the current data coordinate system.	<strong>Eigen::Quaternionf</strong> <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html#a5de17e88bdf15e1c4fd1bcc6b85b1941">sensor_orientation_</a> - 当前数据坐标系中采集传感器的原点（朝向）。
+Proposals for the 2.x API:	对 2.x API 的建议：
+drop templating on point types, thus making PointCloud template free	取消对点类型的模板化，从而使 <a class="reference external" href="../doxygen-api/classpcl_1_1_point_cloud.html">PointCloud</a> 不再是模板
+drop the PCLHeader structure, or consolidate all the above information (width, height, is_dense, sensor_origin, sensor_orientation) into a single struct	去掉 <a class="reference external" href="../doxygen-api/structpcl_1_1_p_c_l_header.html">PCLHeader</a> 结构，或将上述所有信息（width、height、is_dense、sensor_origin、sensor_orientation）合并到一个结构体中
+make sure we can access a slice of the data as a 2D image, thus allowing fast 2D displaying, [u, v] operations, etc	确保能够将数据的一个切片作为<em>二维图像</em>访问，从而实现快速的二维显示、[u, v] 操作等
+make sure we can access a slice of the data as a subpoint cloud: only certain points are chosen from the main point cloud	确保能够将数据的一个切片作为子点云访问：只从主点云中选取特定的点
+implement channels (of a single type!) as data holders, e.g.: * cloud[“xyz”] => gets all 3D x,y,z data * cloud[“normals”] => gets all surface normal data * etc	实现通道（单一类型！）作为数据容器，例如： * cloud[“xyz”] => 获取所有三维 x,y,z 数据 * cloud[“normals”] => 获取所有表面法线数据 * 等等
+internals should be hidden : only accessors (begin, end …) are public, this facilitating the change of the underlying structure	内部实现应当隐藏：只有访问器（begin、end 等）是 public 的，这样便于更换底层结构
+Capability to construct point cloud types containing the necessary channels at runtime. This will be particularly useful for run-time configuration of input sensors and for reading point clouds from files, which may contain a variety of point cloud layouts not known until the file is opened.	能够在<em>运行时</em>构造包含所需通道的点云类型。这对于输入传感器的运行时配置以及从文件读取点云特别有用，因为文件中可能包含直到打开文件时才知晓的各种点云布局。
+Complete traits system to identify what data/channels a cloud stores at runtime, facilitating decision making in software that uses PCL. (e.g. generic component wrappers.)	完善的 traits 系统，用于在运行时识别点云存储了哪些数据/通道，从而便于使用 PCL 的软件做出决策。（例如通用组件封装器。）
+Stream-based IO sub-system to allow developers to load a stream of point clouds and “play” them through their algorithm(s), as well as easily capture a stream of point clouds (e.g. from a Kinect). Perhaps based on Boost::Iostreams.	基于流的 IO 子系统，使开发者能够加载点云流并通过其算法“播放”它们，同时也能够轻松捕获点云流（例如来自 Kinect）。或许可以基于 Boost::Iostreams 实现。
+Given the experience on libpointmatcher, we (François Pomerleau and Stéphane Magnenat) propose the following data structures:	基于在 <a class="reference external" href="https://github.com/ethz-asl/libpointmatcher">libpointmatcher</a> 上的经验，我们（François Pomerleau 和 Stéphane Magnenat）提出以下数据结构：
+For instance, a simple point + color scenario could be:	例如，一个简单的点 + 颜色场景可以是：
+1.2 PointTypes	1.2 PointTypes
+Eigen::Vector4f or Eigen::Vector3f ??	Eigen::Vector4f 还是 Eigen::Vector3f ??
+Large points cause significant performance penalty for GPU. Let’s assume that point sizes up to 16 bytes are suitable. This is some compromise between SOA and AOS. Structures like pcl::Normal (size = 32) is not desirable. SOA is better in this case.	较大的点会给 GPU 带来显著的性能开销。我们假设最大 16 字节的点大小是合适的。这是在 SOA 与 AOS 之间的一种折中。像 pcl::Normal（size = 32）这样的结构并不理想。在这种情况下 SOA 更好。
+1.3 GPU support	1.3 GPU 支持
+Containers for GPU memory. pcl::gpu::DeviceMemory/DeviceMemory2D/DeviceArray<T>/DeviceArray2D<T> (Thrust containers are incinvinient).	用于 GPU 内存的容器。pcl::gpu::DeviceMemory/DeviceMemory2D/DeviceArray<T>/DeviceArray2D<T>（Thrust 容器不太方便）。
+DeviceArray2D<T> is container for organized point cloud data (supports row alignment)	DeviceArray2D<T> 是用于有序点云数据的容器（支持行对齐）
+PointCloud Channels for GPU memory. Say, with “_gpu” postfix.	用于 GPU 内存的 PointCloud 通道。例如使用 “_gpu” 后缀。
+cloud[“xyz_gpu”] => gets channel with 3D x,y,z data allocated on GPU.	cloud[“xyz_gpu”] => 获取在 GPU 上分配了三维 x,y,z 数据的通道。
+GPU functions (ex. gpu::computeNormals) create new channel in cloud (ex. “normals_gpu”) and write there. Users can preallocate the channel and data inside it in order to save time on allocations.	GPU 函数（例如 gpu::computeNormals）在点云中创建新通道（例如 “normals_gpu”）并写入其中。用户可以预先分配该通道及其中的数据，以节省分配时间。
+Users must manually invoke uploading/downloading data to/from GPU. This provides better understanding how much each operation costs.	用户必须手动调用向 GPU 上传/从 GPU 下载数据的操作。这样可以更好地理解每次操作的开销。
+Two layers in GPU part: host layer(nvcc-independent interface) and device(for advanced use, for sharing code compiled by nvcc):	GPU 部分分为两层：主机层（与 nvcc 无关的接口）和设备层（供高级使用，用于共享由 nvcc 编译的代码）：
+namespace pcl::cuda (can depend on CUDA headers) or pcl::gpu (completely independent from CUDA, OpenCL support in future?).	命名空间 pcl::cuda（可依赖 CUDA 头文件）或 pcl::gpu（完全独立于 CUDA，未来是否支持 OpenCL？）。
+namespace pcl::device for device layer, only headers.	设备层使用命名空间 pcl::device，仅包含头文件。
+Async operation support???	异步操作支持？？？
+1.4 Keypoints and features	1.4 关键点与特征
+The name Feature is a bit misleading, since it has tons of meanings. Alternatives are Descriptor or FeatureDescription.	Feature 这个名称有些误导，因为它有太多含义。备选名称是 Descriptor 或 FeatureDescription。
+In the feature description, there is no need in separate FeatureFromNormals class and setNormals() method, since all the required channels are contained in one input. We still need separate setSearchSurface() though.	在特征描述中，不需要单独的 FeatureFromNormals 类和 setNormals() 方法，因为所有必需的通道都包含在一个输入中。不过我们仍然需要单独的 setSearchSurface()。
+There exist different types of keypoints (corners, blobs, regions), so keypoint detector might return some meta-information besides the keypoint locations (scale, orientation etc.). Some channels of that meta-information are required by some descriptors. There are options how to deliver that information from keypoints to descriptor, but it should be easy to pass it if a user doesn’t change anything. This interface should be uniform to allow for switching implementations and automated benchmarking. Still one might want to set, say, custom orientations, different from what detector returned.	存在不同类型的关键点（角点、斑块、区域），因此关键点检测器除了关键点位置之外，还可能返回一些元信息（尺度、朝向等）。某些描述子需要这些元信息中的某些通道。有多种方式可以将这些信息从关键点传递到描述子，但如果用户不做任何修改，传递应当很方便。该接口应当统一，以便切换实现和进行自动化基准测试。不过，用户可能仍希望设置自定义的朝向等，使其不同于检测器返回的结果。
+to be continued…	未完待续……
+1.5 Data slices	1.5 数据切片
+Anything involving a slice of data should use std::size_t for indices and not int. E.g the indices of the inliers in RANSAC, the focused points in RANSAC …	任何涉及数据切片的地方都应使用 std::size_t 而非 int 作为索引。例如 RANSAC 中内点的索引、RANSAC 中聚焦的点……
+1.6 RANSAC	1.6 RANSAC
+Renaming the functions and internal variables: everything should be named with _src and _tgt: we have confusing names like indices_ and indices_tgt_ (and no indices_src_), setInputCloud and setInputTarget (duuh, everything is an input, it should be setTarget, setSource), in the code, a sample is named: selection, model_ and samples. getModelCoefficients is confusing with getModel (this one should be getBestSample).	重命名函数和内部变量：所有名称都应使用 _src 和 _tgt：我们有一些令人困惑的名称，如 indices_ 和 indices_tgt_（却没有 indices_src_）、setInputCloud 和 setInputTarget（显然，一切都是输入，应该叫 setTarget、setSource）；在代码中，一个样本被命名为 selection、model_ 和 samples。getModelCoefficients 与 getModel 容易混淆（后者应该叫 getBestSample）。
+no const-correctness all over, it’s pretty scary: all the get should be const, selectWithinDistance and so on too.	处处缺乏 const 正确性，这相当可怕：所有 get 都应该是 const，selectWithinDistance 等也是如此。
+the getModel, getInliers function should not force you to fill a vector: you should just return a const reference to the internal vector: that could allow you to save a useless copy	getModel、getInliers 函数不应强迫你填充一个向量：你应该只需返回对内部向量的 const 引用，这样可以节省一次无用的拷贝
+some private members should be made protected in the sub sac models (like sac_model_registration) so that we can inherit from them.	在子采样一致性模型（如 sac_model_registration）中，应将某些 private 成员改为 protected，以便我们可以从它们继承。
+the SampleConsensusModel should be independent from point clouds so that we can create our own model for whatever library. Then, the one used in the specialize models (like sac_model_registration and so on) should inherit from it and have constructors based on PointClouds like now. Maybe we should name those PclSampleConsensusModel or something (or have SampleConsensusModelBase and keep the naming for SampleConsensusModel).	SampleConsensusModel 应当独立于点云，这样我们就能为任意库创建自己的模型。然后，专用模型（如 sac_model_registration 等）中使用的模型应继承自它，并像现在一样提供基于 PointClouds 的构造函数。也许我们应该把这些命名为 PclSampleConsensusModel 之类的（或者使用 SampleConsensusModelBase，并保留 SampleConsensusModel 的命名）。
+Minor changes	次要改动
+Concepts	概念
+See http://dev.pointclouds.org/issues/567.	参见 <a class="reference external" href="http://dev.pointclouds.org/issues/567">http://dev.pointclouds.org/issues/567</a>。
+References	参考文献
+The Little Manual of API Design	<a class="reference external" href="www4.in.tum.de/~blanchet/api-design.pdf">API 设计简明手册（The Little Manual of API Design）</a>
+© Copyright .	© 版权所有。

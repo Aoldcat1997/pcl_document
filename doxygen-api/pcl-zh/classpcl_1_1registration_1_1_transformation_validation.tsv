@@ -1,0 +1,6 @@
+# classpcl_1_1registration_1_1_transformation_validation.html 中文翻译（页面专属条目）
+The class is templated on the source and target point types as well as on the output scalar of the transformation matrix (i.e., float or double). Default: float.	该类以源点类型、目标点类型以及变换矩阵的输出标量类型（即 float 或 double）为模板参数。默认：float。
+Pure virtual.	纯虚函数。
+the source point cloud dataset	源点云数据集
+the target point cloud dataset	目标点云数据集
+Except where otherwise noted, the PointClouds.org web pages are licensed under Creative Commons Attribution 3.0.	除特别注明外，PointClouds.org 网页内容采用 <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a> 许可协议。

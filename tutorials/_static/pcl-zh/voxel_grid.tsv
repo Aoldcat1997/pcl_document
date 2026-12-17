@@ -1,0 +1,18 @@
+# voxel_grid.html 中文翻译
+__title__	使用 VoxelGrid 滤波器对点云降采样 — Point Cloud Library 1.15.1-dev 文档
+Downsampling a PointCloud using a VoxelGrid filter	使用 VoxelGrid 滤波器对点云降采样
+In this tutorial we will learn how to downsample – that is, reduce the number of points – a point cloud dataset, using a voxelized grid approach.	本教程将介绍如何使用体素化网格方法对点云数据集进行降采样——即减少点的数量。
+The VoxelGrid class that we’re about to present creates a 3D voxel grid (think about a voxel grid as a set of tiny 3D boxes in space) over the input point cloud data. Then, in each voxel (i.e., 3D box), all the points present will be approximated (i.e., downsampled) with their centroid. This approach is a bit slower than approximating them with the center of the voxel, but it represents the underlying surface more accurately.	接下来介绍的 <code class="docutils literal notranslate"><span class="pre">VoxelGrid</span></code> 类会在输入点云数据上创建一个<em>三维体素网格</em>（可以把体素网格想象为空间中一组细小的三维盒子）。然后，在每个<em>体素</em>（即三维盒子）中，其中所有点都用其质心来近似（即<em>降采样</em>）。这种方法比用体素中心来近似略慢，但能更准确地表示底层曲面。
+The code	代码
+First, download the dataset table_scene_lms400.pcd and save it somewhere to disk.	首先，下载数据集 <a class="reference external" href="https://raw.github.com/PointCloudLibrary/data/master/tutorials/table_scene_lms400.pcd">table_scene_lms400.pcd</a> 并保存到磁盘上的某个位置。
+Then, create a file, let’s say, voxel_grid.cpp in your favorite editor, and place the following inside it:	然后，使用你常用的编辑器创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">voxel_grid.cpp</span></code>，并将以下代码放入其中：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们逐段解析这段代码。
+The following lines of code will read the point cloud data from disk.	以下几行代码将从磁盘读取点云数据。
+Then, a pcl::VoxelGrid filter is created with a leaf size of 1cm, the input data is passed, and the output is computed and stored in cloud_filtered.	接着，创建一个叶节点尺寸为 1cm 的 <em>pcl::VoxelGrid</em> 滤波器，传入输入数据，然后计算输出并存储到 <em>cloud_filtered</em> 中。
+Finally, the data is written to disk for later inspection.	最后，将数据写入磁盘以便后续检查。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	在 CMakeLists.txt 文件中添加以下几行：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似下面的输出：
+© Copyright .	© 版权所有。

@@ -1,0 +1,27 @@
+# octree_change.html 中文翻译
+__title__	无序点云数据的空间变化检测 — Point Cloud Library 1.15.1-dev 文档
+Spatial change detection on unorganized point cloud data	无序点云数据的空间变化检测
+An octree is a tree-based data structure for organizing sparse 3-D data. In this tutorial we will learn how to use the octree implementation for detecting spatial changes between multiple unorganized point clouds which could vary in size, resolution, density and point ordering. By recursively comparing the tree structures of octrees, spatial changes represented by differences in voxel configuration can be identified. Additionally, we explain how to use the pcl octree “double buffering” technique allows us to efficiently process multiple point clouds over time.	八叉树是一种用于组织稀疏 3-D 数据的树形数据结构。在本教程中，我们将学习如何使用八叉树实现来检测多个无序点云之间的空间变化，这些点云在大小、分辨率、密度和点顺序上可能各不相同。通过递归比较八叉树的树结构，可以识别出由体素配置差异所表示的空间变化。此外，我们还将解释如何使用 pcl 八叉树的“双缓冲”技术，使我们能够随着时间高效地处理多个点云。
+The code:	代码：
+First, create a file, let’s say, octree_change_detection.cpp and place the following inside it:	首先，创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">octree_change_detection.cpp</span></code>，并将以下内容放入其中：
+The explanation	代码解析
+Now, let’s discuss the code in detail.	现在，让我们详细讨论这段代码。
+We first instantiate the OctreePointCloudChangeDetector class and define its voxel resolution.	我们首先实例化 OctreePointCloudChangeDetector 类并定义其体素分辨率。
+Then we create a point cloud instance cloudA which is initialized with random point data. The generated point data is used to build an octree structure.	然后我们创建一个点云实例 cloudA，用随机点数据对其进行初始化。生成的点数据用于构建八叉树结构。
+Point cloud cloudA is our reference point cloud and the octree structure describe its spatial distribution. The class OctreePointCloudChangeDetector inherits from class Octree2BufBase which enables to keep and manage two octrees in the memory at the same time. In addition, it implements a memory pool that reuses already allocated node objects and therefore reduces expensive memory allocation and deallocation operations when generating octrees of multiple point clouds. By calling “octree.switchBuffers()”, we reset the octree class while keeping the previous octree structure in memory.	点云 cloudA 是我们的参考点云，八叉树结构描述了它的空间分布。OctreePointCloudChangeDetector 类继承自 Octree2BufBase 类，后者能够同时在内存中保存和管理两棵八叉树。此外，它还实现了一个内存池，用于复用已经分配的节点对象，从而在生成多个点云的八叉树时减少昂贵的内存分配和释放操作。通过调用“octree.switchBuffers()”，我们在内存中保留前一棵八叉树结构的同时重置八叉树类。
+Now we instantiate a second point cloud “cloudB” and fill it with random point data. This point cloud is used to build a new octree structure.	现在我们实例化第二个点云“cloudB”，并用随机点数据填充它。该点云用于构建一棵新的八叉树结构。
+In order to retrieve points that are stored at voxels of the current octree structure (based on cloudB) which did not exist in the previous octree structure (based on cloudA), we can call the method “getPointIndicesFromNewVoxels” which return a vector of the result point indices.	为了获取存储在当前八叉树结构（基于 cloudB）的体素中、而前一棵八叉树结构（基于 cloudA）中不存在的点，我们可以调用方法“getPointIndicesFromNewVoxels”，它返回结果点索引的向量。
+Finally, we output the results to the std::cout stream.	最后，我们将结果输出到 std::cout 流。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，你就可以运行它了。只需执行：
+You will see something similar to:	你将看到类似如下的输出：
+Another example application: OpenNI change viewer	另一个示例应用：OpenNI 变化查看器
+The pcl visualization component contains an openNI change detector example. It displays grabbed point clouds from the OpenNI interface and displays detected spatial changes in red.	pcl 可视化组件包含一个 openNI 变化检测器示例。它显示从 OpenNI 接口采集到的点云，并以红色显示检测到的空间变化。
+Simply execute:	只需执行：
+And you should see something like this:	你应该会看到类似如下内容：
+Conclusion	结论
+This octree-based change detection enables to analyse “unorganized” point clouds for spatial changes.	这种基于八叉树的变化检测能够分析“无序”点云的空间变化。
+Additional Details	更多细节
+“Unorganized” point clouds are characterized by non-existing point references between points from different point clouds due to varying size, resolution, density and/or point ordering. In case of “organized” point clouds often based on a single 2D depth/disparity images with fixed width and height, a differential analysis of the corresponding 2D depth data might be faster.	“无序”点云的特点是：由于大小、分辨率、密度和/或点顺序的变化，不同点云中的点之间不存在对应的点引用。对于通常基于固定宽度和高度的单个 2D 深度/视差图像的“有组织”点云，对相应 2D 深度数据进行差分分析可能会更快。
+© Copyright .	© 版权所有。

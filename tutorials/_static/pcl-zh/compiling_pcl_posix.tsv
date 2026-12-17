@@ -1,0 +1,55 @@
+# compiling_pcl_posix.html 中文翻译
+__title__	在 POSIX 兼容系统上从源码编译 PCL — Point Cloud Library 1.15.1-dev 文档
+Compiling PCL from source on POSIX compliant systems	在 POSIX 兼容系统上从源码编译 PCL
+Though not a dependency per se, don’t forget that you also need the CMake build system, at least version 3.5.0. Additional help on how to use the CMake build system is available here.	虽然严格来说不算依赖项，但不要忘记你还需要 <a class="reference external" href="http://www.cmake.org/download/">CMake 构建系统</a>，版本至少为 3.5.0。有关如何使用 CMake 构建系统的更多帮助可在<a class="reference external" href="building_pcl.html#building-pcl">此处</a>找到。
+Please note that the following installation instructions are only valid for POSIX systems (e.g., Linux, MacOS) with an already installed make/gnu toolchain. For instructions on how to download and compile PCL in Windows (which uses a slightly different process), please visit our tutorials page.	请注意，以下安装说明仅适用于已安装 make/gnu 工具链的 POSIX 系统（例如 Linux、MacOS）。有关在 Windows 上下载和编译 PCL 的说明（其流程略有不同），请访问<a class="reference external" href="index.html">我们的教程页面</a>。
+Contents	目录
+Stable	<a class="reference internal" href="#stable" id="id3">稳定版</a>
+Experimental	<a class="reference internal" href="#experimental" id="id4">实验版</a>
+Dependencies	<a class="reference internal" href="#dependencies" id="id5">依赖项</a>
+Mandatory	<a class="reference internal" href="#mandatory" id="id6">必需依赖</a>
+Optional	<a class="reference internal" href="#optional" id="id7">可选依赖</a>
+Troubleshooting	<a class="reference internal" href="#troubleshooting" id="id8">故障排除</a>
+MacOS X	<a class="reference internal" href="#macos-x" id="id9">MacOS X</a>
+For systems for which we do not offer precompiled binaries, you need to compile Point Cloud Library (PCL) from source. Here are the steps that you need to take: Go to Github and download the version number of your choice. Uncompress the tar-gzip archive, e.g. (replace 1.7.2 with the correct version number):	对于我们不提供预编译二进制文件的系统，你需要从源码编译点云库（PCL）。以下是你需要执行的步骤：前往 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/releases">Github</a> 下载你选择的版本号。解压 tar-gzip 归档，例如（将 1.7.2 替换为正确的版本号）：
+Change the directory to the pcl-pcl-1.7.2 (replace 1.7.2 with the correct version number) directory, and create a build directory in there:	将目录切换到 pcl-pcl-1.7.2（将 1.7.2 替换为正确的版本号）目录，并在其中创建一个 build 目录：
+Run the CMake build system using the default options:	使用默认选项运行 CMake 构建系统：
+Or change them (uses cmake-curses-gui):	或者修改这些选项（使用 cmake-curses-gui）：
+Please note that cmake might default to a debug build. If you want to compile a release build of PCL with enhanced compiler optimizations, you can change the build target to “Release” with “-DCMAKE_BUILD_TYPE=Release”:	请注意，cmake 可能默认进行 debug 构建。如果你希望编译具有增强编译器优化的 PCL release 构建，可以使用 “-DCMAKE_BUILD_TYPE=Release” 将构建目标更改为“Release”：
+Finally compile everything (see compiler_optimizations):	最后编译所有内容（参见 <a class="reference external" href="../advanced/compiler_optimizations.html">compiler_optimizations</a>）：
+And install the result:	并安装编译结果：
+Or alternatively, if you did not change the variable which declares where PCL should be installed, do:	或者，如果你没有更改声明 PCL 安装位置的变量，请执行：
+Here’s everything again, in case you want to copy & paste it:	这里再次列出全部内容，以备你想复制粘贴：
+Again, for a detailed tutorial on how to compile and install PCL and its dependencies in Microsoft Windows, please visit our tutorials page. Additional information for developers is available at the Github PCL Wiki.	同样，如需关于如何在 Microsoft Windows 上编译和安装 PCL 及其依赖项的详细教程，请访问<a class="reference external" href="index.html">我们的教程页面</a>。面向开发者的更多信息可在 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/wiki">Github PCL Wiki</a> 上获取。
+If you are eager to try out a certain feature of PCL that is currently under development (or you plan on developing and contributing to PCL), we recommend you try checking out our source repository, as shown below. If you’re just interested in browsing our source code, you can do so by visiting https://github.com/PointCloudLibrary/pcl.	如果你急于试用 PCL 当前正在开发的某项功能（或者你计划开发和为 PCL 做贡献），我们建议你尝试检出的源码仓库，如下所示。如果你只是想浏览我们的源代码，可以访问 <a class="reference external" href="https://github.com/PointCloudLibrary/pcl">https://github.com/PointCloudLibrary/pcl</a>。
+Clone the repository:	克隆仓库：
+Please note that above steps (3-5) are almost identical for compiling the experimental PCL trunk code:	请注意，上述步骤（3-5）对于编译实验性的 PCL 主干代码几乎完全相同：
+Because PCL is split into a list of code libraries, the list of dependencies differs based on what you need to compile. The difference between mandatory and optional dependencies, is that a mandatory dependency is required in order for that particular PCL library to compile and function, while an optional dependency disables certain functionality within a PCL library but compiles the rest of the library that does not require the dependency.	由于 PCL 被划分为一系列代码库，依赖项列表会根据你需要编译的内容而有所不同。必需依赖项与可选依赖项的区别在于：必需依赖项是编译和使用特定 PCL 库所必需的，而可选依赖项被禁用时，会关闭 PCL 库中的某些功能，但仍可编译该库中不需要该依赖项的其余部分。
+The following code libraries are required for the compilation and usage of the PCL libraries shown below:	以下代码库是编译和使用下方所示 PCL 库所<strong>必需的</strong>：
+Note	注意
+pcl_* denotes all PCL libraries, meaning that the particular dependency is a strict requirement for the usage of anything in PCL.	pcl_* 表示所有 PCL 库，意味着该依赖项是使用 PCL 中任何内容的严格必需项。
+Logo	徽标
+Library	库
+Minimum version	最低版本
+Boost	Boost
+1.65	1.65
+pcl_*	pcl_*
+Eigen	Eigen
+3.3	3.3
+FLANN	FLANN
+1.9.1	1.9.1
+VTK	VTK
+6.2	6.2
+pcl_visualization	pcl_visualization
+The following code libraries enable certain additional features for the PCL libraries shown below, and are thus optional:	以下代码库为下方所示的 PCL 库启用某些额外功能，因此是<strong>可选的</strong>：
+Qhull	Qhull
+2011.1	2011.1
+pcl_surface	pcl_surface
+OpenNI	OpenNI
+1.3	1.3
+pcl_io	pcl_io
+CUDA	CUDA
+9.2	9.2
+In certain situations, the instructions above might fail, either due to custom versions of certain library dependencies installed, or different operating systems than the ones we usually develop on, etc. This section here contains links to discussions held in our community regarding such cases. Please read it before posting new questions on the mailing list, and also use the search features provided by our forums - there’s no point in starting a new thread if an older one that discusses the same issue already exists.	在某些情况下，上述说明可能会失败，原因可能是安装了某些库依赖项的自定义版本，或者操作系统与我们通常开发的系统不同，等等。本节包含指向我们社区中针对此类情况所进行讨论的链接。在向邮件列表发布新问题之前，请先阅读本节，并<strong>使用我们论坛提供的搜索功能</strong>——如果已经存在讨论相同问题的旧帖子，那么再开一个新帖子是没有意义的。
+libGL issue when running visualization apps on OSX	<a class="reference external" href="http://www.pcl-users.org/libGL-issue-when-running-visualization-apps-on-OSX-td3574302.html#a3574775">在 OSX 上运行可视化应用时的 libGL 问题</a>
+© Copyright .	© 版权所有。

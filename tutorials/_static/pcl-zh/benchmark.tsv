@@ -1,0 +1,55 @@
+# benchmark.html 中文翻译
+__title__	三维基准测试 — Point Cloud Library 1.15.1-dev 文档
+Benchmarking 3D	三维基准测试
+This document introduces benchmarking concepts for 3D algorithms. By benchmarking here we refer to the possibility of testing different computational pipelines in an easy manner. The goal is to test their reproductibility with respect to a particular problem of general interest.	本文档介绍 3D 算法的基准测试概念。在这里，<em>基准测试</em>指的是能够以<strong>简单的方式</strong>测试不同的计算流程。其目标是针对某个普遍关注的具体问题测试它们的可复现性。
+Benchmarking Object Recognition	目标识别基准测试
+For the general problem of Object Recognition (identification, categorization, detection, etc – all fall in the same category here), we identify the following steps:	对于目标识别这一通用问题（识别、分类、检测等——在这里都属于同一类别），我们确定了以下步骤：
+1. Training	1. 训练
+Users should be able to acquire training data from different inputs, including but not limited to:	用户应能够从不同的输入获取训练数据，包括但不限于：
+full triangle meshes (CAD models);	完整的三角网格（CAD 模型）；
+360-degree full point cloud models;	360 度的完整点云模型；
+partial point cloud views:	部分点云视图：
+in clutter;	处于杂波中的；
+cleanly segmented.	干净分割的。
+2. Keypoints	2. 关键点
+Computing higher level representation from the object’s appearance (texture + depth) should be done:	从物体外观（纹理 + 深度）计算更高层次的表示应在以下位置进行：
+densely - at every point/vertex in the input data;	<strong>稠密地</strong>——在输入数据中的每个点/顶点处；
+at certain interest points (i.e., keypoints).	在特定<strong>兴趣点</strong>（即关键点）处。
+The detected keypoint might also contain some meta-information required by some descriptors, like scale or orientation.	检测到的关键点还可能包含某些描述子所需的元信息，如尺度或方向。
+3. Descriptors	3. 描述子
+A higher level representation as mentioned before will be herein represented by a feature descriptor. Feature descriptors can be:	前面提到的更高层次表示在本文中由<strong>特征描述子</strong>表示。特征描述子可以是：
+2D (two-dimensional) – here we refer to those descriptors estimated solely from RGB texture data;	2D（二维）——这里指仅根据 RGB 纹理数据估计的描述子；
+3D (three-dimensional) – here we refer to those descriptors estimated solely from XYZ/depth data;	3D（三维）——这里指仅根据 XYZ/深度数据估计的描述子；
+a combination of the above.	上述两者的组合。
+In addition, feature descriptors can be:	此外，特征描述子还可以是：
+local - estimated only at a set of discrete keypoints, using the information from neighboring pixels/points;	<strong>局部</strong>的——仅在一组离散关键点处估计，使用相邻像素/点的信息；
+global, or meta-local - estimated on entire objects or the entire input dataset.	<strong>全局</strong>的，或元局部的——在整个物体或整个输入数据集上估计。
+4. Classification	4. 分类
+The distribution of features should be classifiable into distinct, separable classes. For local features, we identify two sets of techniques:	特征的分布应能够被划分为不同且可分离的类别。对于局部特征，我们确定了两类技术：
+bag of words;	<strong>词袋</strong>；
+voting;	<strong>投票</strong>；
+supervised voting (regression from the description to the relative 3D location, e.g. Hough forest).	<strong>监督投票</strong>（从描述到相对 3D 位置的回归，例如 Hough 森林）。
+For global features, any general purpose classification technique should work (e.g., SVMs, nearest neighbors, etc).	对于全局特征，任何通用分类技术都应该适用（例如 SVM、最近邻等）。
+In addition to classification, a substep of it could be considered Registration. Here we refine the classification results using iterative closest point techniques for example.	除了分类之外，其子步骤还可以视为<strong>配准</strong>。在这里，我们使用例如迭代最近点技术来细化分类结果。
+5. Evaluation	5. 评估
+This pipeline should be able to evaluate the algorithm’s performance at different tasks. Here are some requested tasks to support:	该流程应能够在不同任务上评估算法的性能。以下是一些需要支持的任务：
+object id and pose	物体 id 和位姿
+object id and segmentation	物体 id 和分割
+object id and bounding box	物体 id 和包围盒
+category and segmentation	类别和分割
+category and bounding box	类别和包围盒
+5.1 Metrics	5.1 指标
+This pipeline should provide different metrics, since algorithms excel in different areas. Here are some requested metrics:	该流程应提供不同的指标，因为算法擅长不同的方面。以下是一些需要的指标：
+precision-recall	精确率-召回率
+time	时间
+average rank of correct id	正确 id 的平均排名
+area under curve of cumulative histogram of rank of correct id	正确 id 排名的累积直方图曲线下面积
+Object Recognition API	目标识别 API
+Here we describe a proposed set of classes that could be easily extended and used for the purpose of benchmarking object recognition tasks.	这里我们描述一组建议的类，它们可以轻松扩展，并用于对目标识别任务进行基准测试。
+The evaluation output needs to be one of the following:	评估输出需要是以下之一：
+object id	物体 id
+object pose	物体位姿
+object category	物体类别
+object bounding box	物体包围盒
+object mask	物体掩膜
+© Copyright .	© 版权所有。

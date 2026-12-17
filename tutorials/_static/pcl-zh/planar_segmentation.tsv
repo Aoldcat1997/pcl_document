@@ -1,0 +1,23 @@
+# planar_segmentation.html 中文翻译
+__title__	平面模型分割 — Point Cloud Library 1.15.1-dev 文档
+Plane model segmentation	平面模型分割
+In this tutorial we will learn how to do a simple plane segmentation of a set of points, that is to find all the points within a point cloud that support a plane model. This tutorial supports the Extracting indices from a PointCloud tutorial, presented in the filtering section.	本教程我们将学习如何对一组点进行简单的平面分割，即找出点云中所有支持某个平面模型的点。本教程与在<strong>滤波</strong>章节中介绍的<a class="reference internal" href="extract_indices.html#extract-indices"><span class="std std-ref">从 PointCloud 中提取索引</span></a>教程相配合。
+The code	代码
+First, create a file, let’s say, planar_segmentation.cpp in your favorite editor, and place the following inside it:	首先，在你喜欢的编辑器中创建一个文件，例如 <code class="docutils literal notranslate"><span class="pre">planar_segmentation.cpp</span></code>，并在其中放入以下内容：
+The explanation	代码解析
+Now, let’s break down the code piece by piece.	现在，我们将逐段分解代码。
+Lines:	代码行：
+Important	重要
+Please visit https://pointclouds.org/documentation/group__sample__consensus.html for more information on various other implemented Sample Consensus models and robust estimators.	请访问 <a class="reference external" href="../doxygen-api/group__sample__consensus.html">https://pointclouds.org/documentation/group__sample__consensus.html</a> 以获取有关其他已实现的采样一致性模型和稳健估计器的更多信息。
+create the point cloud structure, fill in the respective values, and display the content on screen. Note that for the purpose of this tutorial, we manually added a few outliers in the data, by setting their z values different from 0.	创建点云结构，填入相应的值，并在屏幕上显示内容。注意，出于本教程的目的，我们通过将一些点的 z 值设置为不等于 0，手动在数据中添加了几个离群点。
+Then, lines:	然后，以下代码行：
+create the SACSegmentation object and set the model and method type. This is also where we specify the “distance threshold”, which determines how close a point must be to the model in order to be considered an inlier. In this tutorial, we will use the RANSAC method (pcl::SAC_RANSAC) as the robust estimator of choice. Our decision is motivated by RANSAC’s simplicity (other robust estimators use it as a base and add additional, more complicated concepts). For more information about RANSAC, check its Wikipedia page.	创建 <a class="reference external" href="../doxygen-api/classpcl_1_1_s_a_c_segmentation.html">SACSegmentation</a> 对象并设置模型和方法类型。这里也是我们指定“距离阈值”的地方，它决定了一个点必须与模型多接近才能被视为内点。在本教程中，我们将选择 RANSAC 方法（pcl::SAC_RANSAC）作为稳健估计器。我们的决定源于 RANSAC 的简洁性（其他稳健估计器都以它为基础，并添加了额外的、更复杂的概念）。有关 RANSAC 的更多信息，请查看其<a class="reference external" href="https://en.wikipedia.org/wiki/RANSAC">维基百科页面</a>。
+Finally:	最后：
+are used to show the contents of the inlier set, together with the estimated plane parameters (in form).	用于显示内点集的内容，以及估计的平面参数（以 <img class="math" src="_images/math/08365824f7a1614f9d83f808664ebe8afd0590fc.png" alt="ax + by + cz + d = 0"> 形式）。
+Compiling and running the program	编译并运行程序
+Add the following lines to your CMakeLists.txt file:	将以下代码行添加到你的 CMakeLists.txt 文件中：
+After you have made the executable, you can run it. Simply do:	生成可执行文件后，即可运行它。只需执行：
+You will see something similar to:	你将看到类似以下内容：
+A graphical display of the segmentation process is shown below.	下图展示了分割过程的图形化显示。
+Note that the coordinate axes are represented as red (x), green (y), and blue (z). The points are represented with red as the outliers, and green as the inliers of the plane model found.	注意，坐标轴分别用红色（x）、绿色（y）和蓝色（z）表示。点用红色表示离群点，绿色表示找到的平面模型的内点。
+© Copyright .	© 版权所有。
