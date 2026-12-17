@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-label="翻译覆盖率条形图">
+  <rect width="920" height="300" rx="16" fill="#f8fafc"/>
+  <text x="30" y="34" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">翻译覆盖情况</text>
+
+  <!-- row1 -->
+  <text x="30" y="82" font-family="Arial, sans-serif" font-size="13" fill="#334155">教程 Tutorials</text>
+  <rect x="210" y="66" width="520" height="22" rx="6" fill="#e2e8f0"/>
+  <rect x="210" y="66" width="520" height="22" rx="6" fill="#2ea44f"/>
+  <text x="748" y="82" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">100% · 100/100 页</text>
+
+  <!-- row2 -->
+  <text x="30" y="126" font-family="Arial, sans-serif" font-size="13" fill="#334155">进阶文档 Advanced</text>
+  <rect x="210" y="110" width="520" height="22" rx="6" fill="#e2e8f0"/>
+  <rect x="210" y="110" width="520" height="22" rx="6" fill="#2ea44f"/>
+  <text x="748" y="126" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">100% · 14/14 页</text>
+
+  <!-- row3 -->
+  <text x="30" y="170" font-family="Arial, sans-serif" font-size="13" fill="#334155">API 文档（文本条目）</text>
+  <rect x="210" y="154" width="520" height="22" rx="6" fill="#e2e8f0"/>
+  <rect x="210" y="154" width="340" height="22" rx="6" fill="#f59e0b"/>
+  <text x="748" y="170" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#92400e">65.4% · 25,505/38,988</text>
+
+  <!-- row4 -->
+  <text x="30" y="214" font-family="Arial, sans-serif" font-size="13" fill="#334155">API 模块页 / 文件页</text>
+  <rect x="210" y="198" width="520" height="22" rx="6" fill="#e2e8f0"/>
+  <rect x="210" y="198" width="494" height="22" rx="6" fill="#2ea44f"/>
+  <text x="748" y="214" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">95%+ · 模块 302/318</text>
+
+  <!-- row5 -->
+  <text x="30" y="258" font-family="Arial, sans-serif" font-size="13" fill="#334155">线上文档链接本地化</text>
+  <rect x="210" y="242" width="520" height="22" rx="6" fill="#e2e8f0"/>
+  <rect x="210" y="242" width="520" height="22" rx="6" fill="#0284c7"/>
+  <text x="748" y="258" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">100% · 115/115 URL</text>
+</svg>

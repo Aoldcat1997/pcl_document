@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" role="img" aria-label="PCL 文档中文版镜像架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" rx="16" fill="#f8fafc"/>
+  <text x="460" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#0f172a">PCL 文档中文版镜像 · 三层结构</text>
+
+  <!-- 入口 -->
+  <rect x="40" y="66" width="180" height="64" rx="10" fill="#1f6feb"/>
+  <text x="130" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">入口 index.html</text>
+  <text x="130" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbeafe">统一导航 · 相对路径</text>
+
+  <!-- 三棵树 -->
+  <rect x="300" y="66" width="190" height="64" rx="10" fill="#e6f4ea" stroke="#2ea44f"/>
+  <text x="395" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14532d">tutorials/</text>
+  <text x="395" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#166534">100 篇教程 · 100% 中文</text>
+
+  <rect x="540" y="66" width="190" height="64" rx="10" fill="#e6f4ea" stroke="#2ea44f"/>
+  <text x="635" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#14532d">advanced/</text>
+  <text x="635" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#166534">14 篇进阶 · 100% 中文</text>
+
+  <rect x="300" y="164" width="430" height="64" rx="10" fill="#fff7e6" stroke="#f59e0b"/>
+  <text x="515" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#92400e">doxygen-api/</text>
+  <text x="515" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#b45309">6266 个 API 页面 · 3052 个页面词典 + 全局词典</text>
+
+  <!-- 箭头 入口→三棵树 -->
+  <path d="M 220 98 C 260 98, 260 98, 296 98" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 220 98 C 400 40, 500 40, 536 90" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 220 98 C 260 150, 270 190, 296 190" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- overlay -->
+  <rect x="40" y="270" width="300" height="72" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="190" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#4c1d95">overlay 覆盖层（静态注入）</text>
+  <text x="190" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b21b6">中文 / EN 切换 · 规则层 · 词典层</text>
+  <text x="190" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b21b6">不改原 HTML，不依赖后端服务</text>
+
+  <!-- data -->
+  <rect x="380" y="270" width="270" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="515" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">TSV 译文数据层</text>
+  <text x="515" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0369a1">英文原文 → 中文 HTML 映射</text>
+  <text x="515" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0369a1">页面级 &lt;page&gt;.tsv + dict.tsv</text>
+
+  <!-- link -->
+  <rect x="690" y="270" width="190" height="72" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  <text x="785" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#831843">本地链接跳转</text>
+  <text x="785" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#9d174d">304 处链接本地化</text>
+  <text x="785" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#9d174d">跨文档树相对路径</text>
+
+  <!-- 箭头 中间层→底层 -->
+  <path d="M 515 228 C 515 245, 190 245, 190 266" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 515 228 L 515 266" stroke="#0284c7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 515 228 C 515 245, 785 245, 785 266" stroke="#db2777" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+</svg>
